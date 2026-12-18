@@ -173,22 +173,22 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ## 7. Casos de uso y vídeos demostrativos
 
-| Vídeo | Enlace |
-| :--- | :---: |
-| **Vídeo general comercial** | [Ver vídeo](URL_GENERAL_COMERCIAL) |
-| **Vídeo general técnico** | [Ver vídeo](URL_GENERAL_TECNICO) |
-| Vídeo comercial — Nodo central | [Ver vídeo](URL_CENTRAL_COMERCIAL) |
-| Vídeo técnico — Nodo central | [Ver vídeo](URL_CENTRAL_TECNICO) |
-| Vídeo comercial — Nodo caídas | [Ver vídeo](URL_CAIDAS_COMERCIAL) |
-| Vídeo técnico — Nodo caídas | [Ver vídeo](URL_CAIDAS_TECNICO) |
-| Vídeo comercial — Nodo inundación | [Ver vídeo](URL_INUNDACION_COMERCIAL) |
-| Vídeo técnico — Nodo inundación | [Ver vídeo](URL_INUNDACION_TECNICO) |
-| Vídeo comercial — Nodo puerta | [Ver vídeo](URL_PUERTA_COMERCIAL) |
-| Vídeo técnico — Nodo puerta | [Ver vídeo](URL_PUERTA_TECNICO) |
-| Vídeo comercial — Nodo voz | [Ver vídeo](URL_VOZ_COMERCIAL) |
-| Vídeo técnico — Nodo voz | [Ver vídeo](URL_VOZ_TECNICO) |
-| Vídeo comercial — Nodo pastillero | [Ver vídeo](URL_PASTILLERO_COMERCIAL) |
-| Vídeo técnico — Nodo pastillero | [Ver vídeo](URL_PASTILLERO_TECNICO) |
+| ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual | Enlace |
+| :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| CU-01 | **Vídeo general comercial** | | | | | [Ver vídeo](URL_GENERAL_COMERCIAL) |
+| CU-02 | **Vídeo general técnico** | | | | | [Ver vídeo](URL_GENERAL_TECNICO) |
+| CU-03 | Vídeo comercial — Nodo central | | | | | [Ver vídeo](URL_CENTRAL_COMERCIAL) |
+| CU-04 | Vídeo técnico — Nodo central | | | | | [Ver vídeo](URL_CENTRAL_TECNICO) |
+| CU-05 | Vídeo comercial — Nodo caídas | | | | | [Ver vídeo](URL_CAIDAS_COMERCIAL) |
+| CU-06 | Vídeo técnico — Nodo caídas | | | | | [Ver vídeo](URL_CAIDAS_TECNICO) |
+| CU-07 | Vídeo comercial — Nodo inundación | | | | | [Ver vídeo](URL_INUNDACION_COMERCIAL) |
+| CU-08 | Vídeo técnico — Nodo inundación | | | | | [Ver vídeo](URL_INUNDACION_TECNICO) |
+| CU-09 | Vídeo comercial — Nodo puerta | | | | | [Ver vídeo](URL_PUERTA_COMERCIAL) |
+| CU-10 | Vídeo técnico — Nodo puerta | | | | | [Ver vídeo](URL_PUERTA_TECNICO) |
+| CU-11 | Vídeo comercial — Nodo voz | | | | | [Ver vídeo](URL_VOZ_COMERCIAL) |
+| CU-12 | Vídeo técnico — Nodo voz | | | | | [Ver vídeo](URL_VOZ_TECNICO) |
+| CU-13 | Vídeo comercial — Nodo pastillero | | | | | [Ver vídeo](URL_PASTILLERO_COMERCIAL) |
+| CU-14 | Vídeo técnico — Nodo pastillero | | | | | [Ver vídeo](URL_PASTILLERO_TECNICO) |
 
 ## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
 
