@@ -208,6 +208,73 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ### 8.0. Trazabilidad de los retos en el código fuente
 
+#### 8.0.1. Nodo central (ESP32-WROOM-32)
+
+| Funcionalidad | Implementación documentada | Evidencia |
+| :--- | :--- | :--- |
+| Sensores | | |
+| Red / comunicaciones entre nodos | | |
+| IoT | | |
+| Paneles y reglas | | |
+| Access Point | | |
+| Telegram uni/bidireccional | | |
+| OTA | | |
+| Bajo consumo | | |
+
+#### 8.0.2. Nodo caídas (ESP32-C3 SuperMini)
+
+| Funcionalidad | Implementación documentada | Evidencia |
+| :--- | :--- | :--- |
+| Sensores | | |
+| Red / comunicaciones entre nodos | | |
+| IoT | | |
+| Paneles y reglas | | |
+| Access Point | | |
+| Telegram uni/bidireccional | | |
+| OTA | | |
+| Bajo consumo | | |
+
+#### 8.0.3. Nodo inundación (ESP32-WROOM-32)
+
+| Funcionalidad | Implementación documentada | Evidencia |
+| :--- | :--- | :--- |
+| Sensores | | |
+| Red / comunicaciones entre nodos | | |
+| IoT | | |
+| Paneles y reglas | | |
+| Access Point | | |
+| Telegram uni/bidireccional | | |
+| OTA | | |
+| Bajo consumo | | |
+
+#### 8.0.4. Nodo puerta (ESP32-C3 SuperMini)
+
+| Funcionalidad | Implementación documentada | Evidencia |
+| :--- | :--- | :--- |
+| Sensores | | |
+| Red / comunicaciones entre nodos | | |
+| IoT | | |
+| Paneles y reglas | | |
+| Access Point | | |
+| Telegram uni/bidireccional | | |
+| OTA | | |
+| Bajo consumo | | |
+
+#### 8.0.5. Nodo voz (ESP32-WROOM-32)
+
+| Funcionalidad | Implementación documentada | Evidencia |
+| :--- | :--- | :--- |
+| Sensores | | |
+| Red / comunicaciones entre nodos | | |
+| IoT | | |
+| Paneles y reglas | | |
+| Access Point | | |
+| Telegram uni/bidireccional | | |
+| OTA | | |
+| Bajo consumo | | |
+
+#### 8.0.6. Nodo pastillero (ESP32-C3 SuperMini)
+
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
 | Sensores | | |
@@ -227,6 +294,88 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ### 8.4. Actualización remota del firmware (OTA)
 
+#### 8.4.1. Nodo central (ESP32-WROOM-32)
+
+| Característica | Implementación |
+| :--- | :--- |
+| Plataforma de alojamiento del binario | |
+| URL o repositorio del firmware | |
+| Protocolo de descarga | |
+| Actualización automática periódica | |
+| Frecuencia u horario de comprobación | |
+| Actualización automática por evento | |
+| Actualización manual por el usuario | |
+| Mecanismo de activación manual | |
+| Control de versiones | |
+
+**Política de actualización:**
+
+#### 8.4.2. Nodo caídas (ESP32-C3 SuperMini)
+
+| Característica | Implementación |
+| :--- | :--- |
+| Plataforma de alojamiento del binario | |
+| URL o repositorio del firmware | |
+| Protocolo de descarga | |
+| Actualización automática periódica | |
+| Frecuencia u horario de comprobación | |
+| Actualización automática por evento | |
+| Actualización manual por el usuario | |
+| Mecanismo de activación manual | |
+| Control de versiones | |
+
+**Política de actualización:**
+
+#### 8.4.3. Nodo inundación (ESP32-WROOM-32)
+
+| Característica | Implementación |
+| :--- | :--- |
+| Plataforma de alojamiento del binario | |
+| URL o repositorio del firmware | |
+| Protocolo de descarga | |
+| Actualización automática periódica | |
+| Frecuencia u horario de comprobación | |
+| Actualización automática por evento | |
+| Actualización manual por el usuario | |
+| Mecanismo de activación manual | |
+| Control de versiones | |
+
+**Política de actualización:**
+
+#### 8.4.4. Nodo puerta (ESP32-C3 SuperMini)
+
+| Característica | Implementación |
+| :--- | :--- |
+| Plataforma de alojamiento del binario | |
+| URL o repositorio del firmware | |
+| Protocolo de descarga | |
+| Actualización automática periódica | |
+| Frecuencia u horario de comprobación | |
+| Actualización automática por evento | |
+| Actualización manual por el usuario | |
+| Mecanismo de activación manual | |
+| Control de versiones | |
+
+**Política de actualización:**
+
+#### 8.4.5. Nodo voz (ESP32-WROOM-32)
+
+| Característica | Implementación |
+| :--- | :--- |
+| Plataforma de alojamiento del binario | |
+| URL o repositorio del firmware | |
+| Protocolo de descarga | |
+| Actualización automática periódica | |
+| Frecuencia u horario de comprobación | |
+| Actualización automática por evento | |
+| Actualización manual por el usuario | |
+| Mecanismo de activación manual | |
+| Control de versiones | |
+
+**Política de actualización:**
+
+#### 8.4.6. Nodo pastillero (ESP32-C3 SuperMini)
+
 | Característica | Implementación |
 | :--- | :--- |
 | Plataforma de alojamiento del binario | |
@@ -242,6 +391,18 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 **Política de actualización:**
 
 ### 8.5. Política de ahorro energético
+
+#### 8.5.1. Nodo central (ESP32-WROOM-32)
+
+#### 8.5.2. Nodo caídas (ESP32-C3 SuperMini)
+
+#### 8.5.3. Nodo inundación (ESP32-WROOM-32)
+
+#### 8.5.4. Nodo puerta (ESP32-C3 SuperMini)
+
+#### 8.5.5. Nodo voz (ESP32-WROOM-32)
+
+#### 8.5.6. Nodo pastillero (ESP32-C3 SuperMini)
 
 ## 9. Limitaciones y aspectos de mejora
 
