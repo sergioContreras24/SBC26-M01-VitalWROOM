@@ -81,6 +81,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | Batería pequeña 5 V | — | — | 1 | Alimentación autónoma | Pastillero | [Pendiente](URL) |
 | Cable USB | — | — | 3 | Programación y/o alimentación | Central, Inundación, Voz | [Pendiente](URL) |
 | Filamento PLA | — | — | ~ 1/1.5 kg| Impresión 3D de carcasas | Todos (6) | [Pendiente](URL) |
+| Tornillos | — | — | ~ 30| Sujección | Todos (6) | [Pendiente](URL) |
 
 <details>
 <summary><strong>Ver desglose de componentes por nodo</strong></summary>
@@ -245,29 +246,30 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 | Componente | Cantidad | Origen | Coste unitario real (€) | Importe pagado (€) | Reposición estimada (€) |
 | :--- | ---: | :--- | ---: | ---: | ---: |
-| ESP32-WROOM-32 | 3 | | | | |
-| ESP32-C3 SuperMini | 3 | | | | |
-| Pmod HYGRO (HDC1080) | 1 | | | | |
-| iAQ-Core C | 1 | | | | |
-| LDR (fotorresistencia) | 1 | | | | |
-| MPU6050 | 1 | | | | |
-| Sensor de agua Grove | 1 | | | | |
-| Sensor magnético | 1 | | | | |
-| Pmod MIC3 | 1 | | | | |
-| Pantalla OLED | 2 | | | | |
-| Servomotor | 1 | | | | |
-| Botón (pulsador) | 1 | | | | |
-| LED | 1 | | | | |
-| Protoboard pequeña | 1 | | | | |
-| Resistencia 10 kΩ | 1 | | | | |
-| Resistencia 100 kΩ | 12 | | | | |
-| Condensador 100 nF | 6 | | | | |
-| Cables Dupont macho-hembra | Por concretar | | | | |
-| Portapilas (pack de 4 pilas) | 5 | | | | |
-| Pila recargable 1,2 V NiMH | 20 | | | | |
-| Batería pequeña 5 V | 1 | | | | |
-| Cable USB | 3 | | | | |
-| Filamento PLA | Por concretar | | | | |
+| ESP32-WROOM-32 | 3 | Inventario SBC (2) / Sergio Contreras Álvarez (1) | | | |
+| ESP32-C3 SuperMini | 3 | Jorge Sánchez Campelo | | | |
+| Pmod HYGRO (HDC1080) | 1 | Inventario SBC | | | |
+| iAQ-Core C | 1 | Inventario SBC | | | |
+| LDR (fotorresistencia) | 1 | Inventario SBC | | | |
+| MPU6050 | 1 | Inventario SBC | | | |
+| Sensor de agua Grove | 1 | Inventario SBC | | | |
+| Sensor magnético | 1 | Inventario SBC | | | |
+| Pmod MIC3 | 1 | Inventario SBC | | | |
+| Pantalla OLED | 2 | Inventario SBC | | | |
+| Servomotor | 1 | Jorge Sánchez Campelo | | | |
+| Pulsador | 1 | Jorge Sánchez Campelo | | | |
+| LED | 1 | Inventario SBC | | | |
+| Protoboard pequeña | 1 | Sergio Contreras Álvarez | | | |
+| Resistencia 10 kΩ | 1 | Jorge Sánchez Campelo | | | |
+| Resistencia 100 kΩ | 12 | Jorge Sánchez Campelo | | | |
+| Condensador 100 nF | 6 | Jorge Sánchez Campelo | | | |
+| Cables Dupont macho-hembra | ~ 50 | Inventario SBC / Sergio Contreras Álvarez / Jorge Sánchez Campelo | | | |
+| Portapilas (pack de 4 pilas) | 5 | Grupo SBC26-M01 | | | |
+| Pila recargable 1,2 V NiMH | 20 | Inventario SBC | | | |
+| Batería pequeña 5 V | 1 | Inventario SBC | | | |
+| Cable USB | 3 | Inventario SBC / Grupo SBC26-M01 | | | |
+| Filamento PLA | ~ 1 /1.5 kg | Grupo SBC26-M01 / Diego Pirajno Muñoz | | | |
+| Tornillos | ~ 30 | Inventario SBC / Yasser M'harek M'harek | | | |
 | **Total** | | | | | |
 
 ### 10.2. Horas de trabajo reales (horas-persona)
