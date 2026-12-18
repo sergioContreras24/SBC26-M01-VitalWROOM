@@ -49,3 +49,7 @@ Nuestro objetivo era ayudar a estos tres grupos de personas:
 Desde el punto de vista de la asignatura, nuestro objetivo ha sido **seguir con rigor la teoría vista durante las primeras semanas** y trasladarla de forma fiel a un proyecto real. **La teoría ha sido la base sobre la que hemos cimentado nuestro proyecto**, guiándonos a la hora de **estructurar, diseñar y validar** cada parte del sistema y cuidando el encaje entre lo estudiado en clase y las exigencias de un caso de uso cotidiano.
 
 En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo del código ni en una comprobación aislada sobre una *protoboard*. Nos propusimos dar el salto completo y construir un **primer prototipo físico y funcional**, integrando los distintos nodos para demostrar que la solución es **viable y operativa en un entorno real**.
+
+## 3. Prototipo final
+
+(Incluir foto de los 6 nodos en un collage donde ponga el nombre de cada nodo debajo)
