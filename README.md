@@ -93,3 +93,13 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 * **Nodo pastillero:** `ESP32-C3 SuperMini`, servomotor, pantalla `OLED`, botón, `LED`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, batería pequeña 5 V y carcasa en filamento PLA.
 
 </details>
+
+## 5. Arquitectura del sistema (SysML)
+
+### 5.1. Diagrama de definición de bloques (BDD)
+
+### 5.2. Diagrama de bloques internos (IBD)
+
+### 5.3. Arquitectura lógica del firmware
+
+### 5.4. Parámetros técnicos del firmware
