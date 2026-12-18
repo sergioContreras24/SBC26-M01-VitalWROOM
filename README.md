@@ -448,21 +448,22 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 #### 10.2.1. Desglose según tareas
 
-| Actividad | Alumno1 | Alumno2 | Alumno3 | Alumno4 | Total (h) |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| **Total** | | | | | |
+| Alumno | Tarea 1 | Tarea 2 | Tarea 3 | Total (h) |
+| :--- | ---: | ---: | ---: | ---: |
+| Alumno1 | | | | |
+| Alumno2 | | | | |
+| Alumno3 | | | | |
+| Alumno4 | | | | |
+| **Total** | | | | |
 
 #### 10.2.2. Desglose según modalidad y entorno de trabajo
 
-| Modalidad / entorno | Alumno1 | Alumno2 | Alumno3 | Alumno4 | Total (h) |
+| Alumno | Laboratorio | Laboratorios extra | Trabajo propio | Trabajo telemático | Total (h) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Laboratorio | | | | | |
-| Laboratorios extra | | | | | |
-| Trabajo propio | | | | | |
-| Trabajo telemático | | | | | |
+| Alumno1 | | | | | |
+| Alumno2 | | | | | |
+| Alumno3 | | | | | |
+| Alumno4 | | | | | |
 | **Total** | | | | | |
 
 ## 11. Especificar versiones de software y librerías utilizadas
