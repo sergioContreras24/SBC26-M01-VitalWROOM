@@ -446,11 +446,23 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ### 10.2. Horas de trabajo reales (horas-persona)
 
+#### 10.2.1. Desglose según tareas
+
 | Actividad | Alumno1 | Alumno2 | Alumno3 | Alumno4 | Total (h) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | | | | | | |
 | | | | | | |
 | | | | | | |
+| **Total** | | | | | |
+
+#### 10.2.2. Desglose según modalidad y entorno de trabajo
+
+| Modalidad / entorno | Alumno1 | Alumno2 | Alumno3 | Alumno4 | Total (h) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Laboratorio | | | | | |
+| Laboratorios extra | | | | | |
+| Trabajo propio | | | | | |
+| Trabajo telemático | | | | | |
 | **Total** | | | | | |
 
 ## 11. Especificar versiones de software y librerías utilizadas
