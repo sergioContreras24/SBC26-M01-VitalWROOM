@@ -189,6 +189,8 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | CU-12 | Vídeo técnico — Nodo voz | | | | | [Ver vídeo](URL_VOZ_TECNICO) |
 | CU-13 | Vídeo comercial — Nodo pastillero | | | | | [Ver vídeo](URL_PASTILLERO_COMERCIAL) |
 | CU-14 | Vídeo técnico — Nodo pastillero | | | | | [Ver vídeo](URL_PASTILLERO_TECNICO) |
+| CU-15 | Vídeo comercial — Nodo Thingsboard | | | | | [Ver vídeo](URL_PASTILLERO_COMERCIAL) |
+| CU-16 | Vídeo técnico — Nodo Thingsboard | | | | | [Ver vídeo](URL_PASTILLERO_TECNICO) |
 
 ## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
 
