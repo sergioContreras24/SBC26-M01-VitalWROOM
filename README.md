@@ -448,22 +448,22 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 #### 10.2.1. Desglose según tareas
 
-| Alumno | Tarea 1 | Tarea 2 | Tarea 3 | Total (h) |
-| :--- | ---: | ---: | ---: | ---: |
-| Alumno1 | | | | |
-| Alumno2 | | | | |
-| Alumno3 | | | | |
-| Alumno4 | | | | |
-| **Total** | | | | |
+| Alumno | Ideación y mejoras | Código | ThingsBoard | Impresión 3D | Documentación | Grabación y edición de vídeos | Total (h) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sergio Contreras Álvarez | | | | | | | |
+| Yasser M'harek M'harek | | | | | | | |
+| Diego Pirajno Muñoz | | | | | | | |
+| Jorge Sánchez Campelo | | | | | | | |
+| **Total** | | | | | | | |
 
 #### 10.2.2. Desglose según modalidad y entorno de trabajo
 
 | Alumno | Laboratorio | Laboratorios extra | Trabajo propio | Trabajo telemático | Total (h) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Alumno1 | | | | | |
-| Alumno2 | | | | | |
-| Alumno3 | | | | | |
-| Alumno4 | | | | | |
-| **Total** | | | | | |
+| Sergio Contreras Álvarez | 22 | 5 | | 57 | |
+| Yasser M'harek M'harek | 20 | 5 | | 57 | |
+| Diego Pirajno Muñoz | 20| 5 | | 57 | |
+| Jorge Sánchez Campelo | 20 | 5 | | 57 | |
+| **Total** | 22 | 5 | | 57| |
 
 ## 11. Especificar versiones de software y librerías utilizadas
