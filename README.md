@@ -16,7 +16,7 @@ ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
 ## 2. Objetivo del proyecto
 
-El objetivo principal de este proyecto es diseñar y construir un **sistema distribuido de monitorización y asistencia** orientado al cuidado de personas mayores, basado en una **arquitectura maestro-esclavo** compuesta por **6 nodos** (`3 × ESP32-WROOM` y `3 × ESP32-C3 SuperMini`). A diferencia de una solución doméstica convencional, el sistema está concebido desde el inicio para ser **tolerante a fallos** y mantener su operatividad ante dos de los problemas más habituales en entornos reales: **caídas del suministro eléctrico** y **pérdidas de conexión Wi-Fi**.
+El objetivo principal de este proyecto es diseñar y construir un **sistema distribuido de monitorización y asistencia** orientado al cuidado de personas mayores, compuesto por **6 nodos** (`3 × ESP32-WROOM` y `3 × ESP32-C3 SuperMini`). En condiciones normales **todos los nodos funcionan de forma independiente**, y solo adoptan una **arquitectura maestro-esclavo** en situaciones concretas para garantizar que el sistema siga siendo **tolerante a fallos** y resistente ante dos de los problemas más habituales en entornos reales: **caídas del suministro eléctrico** y **pérdidas de conexión Wi-Fi**.
 
 ### ¿Por qué este proyecto?
 
@@ -33,7 +33,10 @@ Aunque nuestro prototipo parte de una escala controlada de seis nodos, la arquit
 * **Centros de día:** apoyando al equipo en la atención simultánea de múltiples salas durante los tramos de mayor actividad.
 * **Atención domiciliaria:** permitiendo extender este tipo de asistencia al hogar para personas mayores que viven solas o acompañadas por cuidadores no profesionales.
 
-A nivel operativo, la arquitectura **maestro-esclavo** permite **coordinar de forma ordenada los nodos repartidos por las distintas estancias** y organizar el flujo de información dentro de la red. Gracias al diseño **tolerante a fallos**, una incidencia puntual —como una caída del suministro eléctrico o una desconexión temporal de la red Wi-Fi— no invalida el funcionamiento del sistema, que está preparado para sostener la operativa y recuperarse al restablecerse el servicio.
+A nivel operativo, **en situación normal todos los nodos trabajan de forma independiente**. La **arquitectura maestro-esclavo** únicamente entra en acción en dos escenarios concretos:
+
+1. **Envío y actualización de credenciales:** si algún nodo se encuentra dormido, las nuevas credenciales se introducen a través del **Bluetooth** o de la **página web del nodo central**. Cuando ese nodo despierta, pregunta al nodo central si existe algún cambio de credenciales para ponerse al día.
+2. **Caída de Wi-Fi o de electricidad:** durante el tiempo que se haya perdido el servicio, el **nodo central** recibe todos los avisos ocurridos. En esa situación puede ejecutar funciones propias o **pedir a otros nodos que realicen funciones excepcionales** que en condiciones normales no llevarían a cabo —por ejemplo, hacer que **parpadee la luz del pastillero** o **cambiar el contenido de la pantalla OLED del pastillero** en caso de emergencia—.
 
 ### Impacto social y destinatarios
 
@@ -47,6 +50,6 @@ Nuestro objetivo era ayudar a estos tres grupos de personas:
 
 ### Enfoque académico y de ingeniería
 
-Desde el punto de vista de la asignatura, nuestro objetivo ha sido **seguir con rigor la teoría vista durante las primeras semanas** y trasladarla de forma fiel a un proyecto real. En lugar de dejar esos conceptos en el plano abstracto, los hemos utilizado como base directa para **estructurar, diseñar y validar** cada parte del sistema, cuidando el encaje entre lo estudiado en clase y las exigencias de un caso de uso cotidiano.
+Desde el punto de vista de la asignatura, nuestro objetivo ha sido **seguir con rigor la teoría vista durante las primeras semanas** y trasladarla de forma fiel a un proyecto real. **La teoría ha sido la base sobre la que hemos cimentado nuestro proyecto**, guiándonos a la hora de **estructurar, diseñar y validar** cada parte del sistema y cuidando el encaje entre lo estudiado en clase y las exigencias de un caso de uso cotidiano.
 
 En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo del código ni en una comprobación aislada sobre una *protoboard*. Nos propusimos dar el salto completo y construir un **primer prototipo físico y funcional**, integrando los distintos nodos para demostrar que la solución es **viable y operativa en un entorno real**.
