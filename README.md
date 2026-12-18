@@ -169,3 +169,114 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | | | | |
 | | | | |
 | | | | |
+
+## 7. Casos de uso y vídeos demostrativos
+
+| ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| CU-01 | | | | | |
+| CU-02 | | | | | |
+| CU-03 | | | | | |
+
+## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
+
+| Funcionalidad | ¿Implementado? | Descripción / evidencia |
+| :--- | :---: | :--- |
+| Sensores | Sí | Pmod HYGRO, iAQ-Core C, LDR, MPU6050, sensor de agua Grove, sensor magnético y Pmod MIC3 |
+| Actuadores | Sí | Servomotor y LED en el nodo pastillero (además de pantallas OLED en central y pastillero) |
+| Plataforma IoT | | |
+| ↳ Paneles de monitorización de datos | | |
+| ↳ Alarmas y reglas | | |
+| Punto de acceso para configurar Wi-Fi y/u otros parámetros | | Página web en el nodo central para cambio de credenciales (detallar si funciona como AP y resto de parámetros) |
+| Telegram unidireccional | | |
+| Telegram bidireccional | | |
+| Bluetooth | Sí | Introducción y actualización de credenciales en el nodo central (incluyendo nodos dormidos) |
+| Actualización remota de firmware (OTA) | | |
+| Estrategias de ahorro de consumo | Sí | Nodos con modo dormido / reposo (detallar técnica y tiempos) |
+
+### 8.0. Trazabilidad de los retos en el código fuente
+
+| Funcionalidad | Implementación documentada | Evidencia |
+| :--- | :--- | :--- |
+| Sensores | | |
+| Red / comunicaciones entre nodos | | |
+| IoT | | |
+| Paneles y reglas | | |
+| Access Point | | |
+| Telegram uni/bidireccional | | |
+| OTA | | |
+| Bajo consumo | | |
+
+### 8.1. Punto de acceso y configuración
+
+### 8.2. Plataforma IoT: paneles y reglas
+
+### 8.3. Telegram
+
+### 8.4. Actualización remota del firmware (OTA)
+
+| Característica | Implementación |
+| :--- | :--- |
+| Plataforma de alojamiento del binario | |
+| URL o repositorio del firmware | |
+| Protocolo de descarga | |
+| Actualización automática periódica | |
+| Frecuencia u horario de comprobación | |
+| Actualización automática por evento | |
+| Actualización manual por el usuario | |
+| Mecanismo de activación manual | |
+| Control de versiones | |
+
+**Política de actualización:**
+
+### 8.5. Política de ahorro energético
+
+## 9. Limitaciones y aspectos de mejora
+
+| Limitación / mejora | Impacto | Mejora propuesta |
+| :--- | :--- | :--- |
+| | | |
+| | | |
+| | | |
+
+## 10. Coste y dedicación reales
+
+### 10.1. Coste en materiales
+
+| Componente | Cantidad | Origen | Coste unitario real (€) | Importe pagado (€) | Reposición estimada (€) |
+| :--- | ---: | :--- | ---: | ---: | ---: |
+| ESP32-WROOM-32 | 3 | | | | |
+| ESP32-C3 SuperMini | 3 | | | | |
+| Pmod HYGRO (HDC1080) | 1 | | | | |
+| iAQ-Core C | 1 | | | | |
+| LDR (fotorresistencia) | 1 | | | | |
+| MPU6050 | 1 | | | | |
+| Sensor de agua Grove | 1 | | | | |
+| Sensor magnético | 1 | | | | |
+| Pmod MIC3 | 1 | | | | |
+| Pantalla OLED | 2 | | | | |
+| Servomotor | 1 | | | | |
+| Botón (pulsador) | 1 | | | | |
+| LED | 1 | | | | |
+| Protoboard pequeña | 1 | | | | |
+| Resistencia 10 kΩ | 1 | | | | |
+| Resistencia 100 kΩ | 12 | | | | |
+| Condensador 100 nF | 6 | | | | |
+| Cables Dupont macho-hembra | Por concretar | | | | |
+| Portapilas (pack de 4 pilas) | 5 | | | | |
+| Pila recargable 1,2 V NiMH | 20 | | | | |
+| Batería pequeña 5 V | 1 | | | | |
+| Cable USB | 3 | | | | |
+| Filamento PLA | Por concretar | | | | |
+| **Total** | | | | | |
+
+### 10.2. Horas de trabajo reales (horas-persona)
+
+| Actividad | Alumno1 | Alumno2 | Alumno3 | Alumno4 | Total (h) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| **Total** | | | | | |
+
+## 11. Especificar versiones de software y librerías utilizadas
