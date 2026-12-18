@@ -53,3 +53,43 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 ## 3. Prototipo final
 
 (Incluir foto de los 6 nodos en un collage donde ponga el nombre de cada nodo debajo)
+
+## 4. Lista de componentes (Bill of Materials, BOM)
+
+| Componente / modelo | Fabricante | Ref. fabricante | Cantidad | Función | Nodo(s) | Proveedor |
+| :--- | :--- | :--- | ---: | :--- | :--- | :--- |
+| ESP32-WROOM-32 (placa de desarrollo) | — | — | 3 | Procesamiento y comunicaciones | Central, Inundación, Voz | [Pendiente](URL) |
+| ESP32-C3 SuperMini | — | — | 3 | Procesamiento y comunicaciones | Caídas, Puerta, Pastillero | [Pendiente](URL) |
+| Pmod HYGRO (HDC1080) | Digilent | — | 1 | Temperatura y humedad (I<sup>2</sup>C) | Central | [Pendiente](URL) |
+| iAQ-Core C | — | — | 1 | Calidad del aire (CO<sub>2</sub> / TVOC) | Central | [Pendiente](URL) |
+| LDR (fotorresistencia) | — | — | 1 | Medición de luminosidad | Central | [Pendiente](URL) |
+| MPU6050 | — | — | 1 | Detección de caídas (acelerómetro / giroscopio) | Caídas | [Pendiente](URL) |
+| Sensor de agua Grove | — | — | 1 | Detección de inundación / presencia de agua | Inundación | [Pendiente](URL) |
+| Sensor magnético | — | — | 1 | Detección de apertura y cierre de puerta | Puerta | [Pendiente](URL) |
+| Pmod MIC3 | Digilent | — | 1 | Captación de ruido / voz ambiental (SPI) | Voz | [Pendiente](URL) |
+| Pantalla OLED | — | — | 2 | Visualización de estado y avisos | Central, Pastillero | [Pendiente](URL) |
+| Servomotor | — | — | 1 | Accionamiento mecánico del pastillero | Pastillero | [Pendiente](URL) |
+| Botón (pulsador) | — | — | 1 | Interacción del usuario | Pastillero | [Pendiente](URL) |
+| LED | — | — | 1 | Señalización visual y alertas | Pastillero | [Pendiente](URL) |
+| Protoboard pequeña | — | — | 1 | Montaje y conexiones | Central | [Pendiente](URL) |
+| Resistencia 10 kΩ | — | — | 1 | Circuito auxiliar (p. ej. divisor / *pull-down*) | Central | [Pendiente](URL) |
+| Resistencia 100 kΩ | — | — | 12 | Acondicionamiento / divisor de tensión (2 por nodo) | Todos (6) | [Pendiente](URL) |
+| Condensador 100 nF | — | — | 6 | Desacoplo / filtrado (1 por nodo) | Todos (6) | [Pendiente](URL) |
+| Cables Dupont macho-hembra | — | — | Por concretar | Interconexión | Todos (6) | [Pendiente](URL) |
+| Portapilas (pack de 4 pilas) | — | — | 5 | Soporte de alimentación | Central, Caídas, Inundación, Puerta, Voz | [Pendiente](URL) |
+| Pila recargable 1,2 V NiMH | — | — | 20 | Alimentación autónoma (4 por nodo) | Central, Caídas, Inundación, Puerta, Voz | [Pendiente](URL) |
+| Batería pequeña 5 V | — | — | 1 | Alimentación autónoma | Pastillero | [Pendiente](URL) |
+| Cable USB | — | — | 3 | Programación y/o alimentación | Central, Inundación, Voz | [Pendiente](URL) |
+| Filamento PLA | — | — | Por concretar | Impresión 3D de carcasas | Todos (6) | [Pendiente](URL) |
+
+<details>
+<summary><strong>Ver desglose de componentes por nodo</strong></summary>
+
+* **Nodo central:** `ESP32-WROOM-32`, `Pmod HYGRO`, `iAQ-Core C`, `LDR`, pantalla `OLED`, protoboard pequeña, `1 ×` resistencia 10 kΩ, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB y carcasa en filamento PLA.
+* **Nodo caídas:** `ESP32-C3 SuperMini`, `MPU6050`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH y carcasa en filamento PLA.
+* **Nodo inundación:** `ESP32-WROOM-32`, sensor de agua Grove, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB y carcasa en filamento PLA.
+* **Nodo puerta:** `ESP32-C3 SuperMini`, sensor magnético, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH y carcasa en filamento PLA.
+* **Nodo voz:** `ESP32-WROOM-32`, `Pmod MIC3`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB y carcasa en filamento PLA.
+* **Nodo pastillero:** `ESP32-C3 SuperMini`, servomotor, pantalla `OLED`, botón, `LED`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, batería pequeña 5 V y carcasa en filamento PLA.
+
+</details>
