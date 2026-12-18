@@ -173,11 +173,22 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ## 7. Casos de uso y vídeos demostrativos
 
-| ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| CU-01 | | | | | |
-| CU-02 | | | | | |
-| CU-03 | | | | | |
+| Vídeo | Enlace |
+| :--- | :---: |
+| **Vídeo general comercial** | [Ver vídeo](URL_GENERAL_COMERCIAL) |
+| **Vídeo general técnico** | [Ver vídeo](URL_GENERAL_TECNICO) |
+| Vídeo comercial — Nodo central | [Ver vídeo](URL_CENTRAL_COMERCIAL) |
+| Vídeo técnico — Nodo central | [Ver vídeo](URL_CENTRAL_TECNICO) |
+| Vídeo comercial — Nodo caídas | [Ver vídeo](URL_CAIDAS_COMERCIAL) |
+| Vídeo técnico — Nodo caídas | [Ver vídeo](URL_CAIDAS_TECNICO) |
+| Vídeo comercial — Nodo inundación | [Ver vídeo](URL_INUNDACION_COMERCIAL) |
+| Vídeo técnico — Nodo inundación | [Ver vídeo](URL_INUNDACION_TECNICO) |
+| Vídeo comercial — Nodo puerta | [Ver vídeo](URL_PUERTA_COMERCIAL) |
+| Vídeo técnico — Nodo puerta | [Ver vídeo](URL_PUERTA_TECNICO) |
+| Vídeo comercial — Nodo voz | [Ver vídeo](URL_VOZ_COMERCIAL) |
+| Vídeo técnico — Nodo voz | [Ver vídeo](URL_VOZ_TECNICO) |
+| Vídeo comercial — Nodo pastillero | [Ver vídeo](URL_PASTILLERO_COMERCIAL) |
+| Vídeo técnico — Nodo pastillero | [Ver vídeo](URL_PASTILLERO_TECNICO) |
 
 ## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
 
