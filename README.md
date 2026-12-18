@@ -103,3 +103,69 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 ### 5.3. Arquitectura lógica del firmware
 
 ### 5.4. Parámetros técnicos del firmware
+
+## 6. Diseño electrónico y conexiones
+
+### 6.1. Circuito esquemático
+
+#### 6.1.1. Nodo central (ESP32-WROOM-32)
+
+#### 6.1.2. Nodo caídas (ESP32-C3 SuperMini)
+
+#### 6.1.3. Nodo inundación (ESP32-WROOM-32)
+
+#### 6.1.4. Nodo puerta (ESP32-C3 SuperMini)
+
+#### 6.1.5. Nodo voz (ESP32-WROOM-32)
+
+#### 6.1.6. Nodo pastillero (ESP32-C3 SuperMini)
+
+### 6.2. Pinout de conexiones
+
+#### 6.2.1. Nodo central (ESP32-WROOM-32)
+
+| Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
+| :--- | :--- | :--- | :--- |
+| | | | |
+| | | | |
+| | | | |
+
+#### 6.2.2. Nodo caídas (ESP32-C3 SuperMini)
+
+| Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
+| :--- | :--- | :--- | :--- |
+| | | | |
+| | | | |
+| | | | |
+
+#### 6.2.3. Nodo inundación (ESP32-WROOM-32)
+
+| Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
+| :--- | :--- | :--- | :--- |
+| | | | |
+| | | | |
+| | | | |
+
+#### 6.2.4. Nodo puerta (ESP32-C3 SuperMini)
+
+| Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
+| :--- | :--- | :--- | :--- |
+| | | | |
+| | | | |
+| | | | |
+
+#### 6.2.5. Nodo voz (ESP32-WROOM-32)
+
+| Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
+| :--- | :--- | :--- | :--- |
+| | | | |
+| | | | |
+| | | | |
+
+#### 6.2.6. Nodo pastillero (ESP32-C3 SuperMini)
+
+| Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
+| :--- | :--- | :--- | :--- |
+| | | | |
+| | | | |
+| | | | |
