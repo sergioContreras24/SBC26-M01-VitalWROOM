@@ -33,10 +33,6 @@ Aunque nuestro prototipo parte de una escala controlada de seis nodos, la arquit
 * **Centros de día:** apoyando al equipo en la atención simultánea de múltiples salas durante los tramos de mayor actividad.
 * **Atención domiciliaria:** permitiendo extender este tipo de asistencia al hogar para personas mayores que viven solas o acompañadas por cuidadores no profesionales.
 
-A nivel operativo, **en situación normal todos los nodos trabajan de forma independiente**. La **arquitectura maestro-esclavo** únicamente entra en acción en dos escenarios concretos:
-
-1. **Envío y actualización de credenciales:** si algún nodo se encuentra dormido, las nuevas credenciales se introducen a través del **Bluetooth** o de la **página web del nodo central**. Cuando ese nodo despierta, pregunta al nodo central si existe algún cambio de credenciales para ponerse al día.
-2. **Caída de Wi-Fi o de electricidad:** durante el tiempo que se haya perdido el servicio, el **nodo central** recibe todos los avisos ocurridos. En esa situación puede ejecutar funciones propias o **pedir a otros nodos que realicen funciones excepcionales** que en condiciones normales no llevarían a cabo —por ejemplo, hacer que **parpadee la luz del pastillero** o **cambiar el contenido de la pantalla OLED del pastillero** en caso de emergencia—.
 
 ### Impacto social y destinatarios
 
