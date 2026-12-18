@@ -9,7 +9,7 @@ ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
 | Miembro | Nombre y apellidos | Líder |
 | :--- | :--- | :---: |
-| 1 | Alumno1 | X |
-| 2 | Alumno2 | |
-| 3 | Alumno3 | |
-| 4 | Alumno4 | |
+| 1 | Sergio Contreras Álvarez | X |
+| 2 | Yasser M'harek M'harek | |
+| 3 | Diego Pirajno Muñoz | |
+| 4 | Jorge Sánchez Campelo | |
