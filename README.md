@@ -175,7 +175,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 | ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual | Enlace |
 | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
-| CU-01 | **Vídeo general comercial** | | | | | [Ver vídeo]((https://upm365.sharepoint.com/:f:/s/SBC26M01/IgC-xKTFXKHeR6jT5ClIQLo7AcxxeBEgX4XwbcelvH9af7Y?e=64ofsQ)) |
+| CU-01 | **Vídeo general comercial** | | | | | [Ver vídeo](https://upm365.sharepoint.com/:f:/s/SBC26M01/IgC-xKTFXKHeR6jT5ClIQLo7AcxxeBEgX4XwbcelvH9af7Y?e=64ofsQ) |
 | CU-02 | **Vídeo general técnico** | | | | | [Ver vídeo](URL_GENERAL_TECNICO) |
 | CU-03 | Vídeo comercial — Nodo central | | | | | [Ver vídeo](URL_CENTRAL_COMERCIAL) |
 | CU-04 | Vídeo técnico — Nodo central | | | | | [Ver vídeo](URL_CENTRAL_TECNICO) |
