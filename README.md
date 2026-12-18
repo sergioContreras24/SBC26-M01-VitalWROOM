@@ -177,19 +177,19 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
 | CU-01 | **Vídeo general comercial** | | | | | [Ver vídeo](https://upm365.sharepoint.com/:f:/s/SBC26M01/IgC-xKTFXKHeR6jT5ClIQLo7AcxxeBEgX4XwbcelvH9af7Y?e=64ofsQ) |
 | CU-02 | **Vídeo general técnico** | | | | | [Ver vídeo](URL_GENERAL_TECNICO) |
-| CU-03 | Vídeo comercial — Nodo central | | | | | [Ver vídeo](URL_CENTRAL_COMERCIAL) |
+| CU-03 | Vídeo comercial — Nodo central | | | | | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQC_v3tKJ5P4Q6DPwduyk6MyAcH5Qh4ywgiscf0f4BvcAdw?e=fBEzP9) |
 | CU-04 | Vídeo técnico — Nodo central | | | | | [Ver vídeo](URL_CENTRAL_TECNICO) |
-| CU-05 | Vídeo comercial — Nodo caídas | | | | | [Ver vídeo](URL_CAIDAS_COMERCIAL) |
+| CU-05 | Vídeo comercial — Nodo caídas | | | | | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQDfjhmgRFHwRJkENG2NQOcHATywn19PtJgl5VNJTBJapQQ?e=zapQWn) |
 | CU-06 | Vídeo técnico — Nodo caídas | | | | | [Ver vídeo](URL_CAIDAS_TECNICO) |
-| CU-07 | Vídeo comercial — Nodo inundación | | | | | [Ver vídeo](URL_INUNDACION_COMERCIAL) |
+| CU-07 | Vídeo comercial — Nodo inundación | | | | | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQA1NfOVNcbiQZ4onXBe4XIhAY9vjIZcDGibLJpXPmfRVn0?e=uA6oHc) |
 | CU-08 | Vídeo técnico — Nodo inundación | | | | | [Ver vídeo](URL_INUNDACION_TECNICO) |
-| CU-09 | Vídeo comercial — Nodo puerta | | | | | [Ver vídeo](URL_PUERTA_COMERCIAL) |
+| CU-09 | Vídeo comercial — Nodo puerta | | | | | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQCOUb-REInxSJ5JP92xix6jAZcYUMONr-ppxqGKFx_-Kf0?e=6113NF) |
 | CU-10 | Vídeo técnico — Nodo puerta | | | | | [Ver vídeo](URL_PUERTA_TECNICO) |
-| CU-11 | Vídeo comercial — Nodo voz | | | | | [Ver vídeo](URL_VOZ_COMERCIAL) |
+| CU-11 | Vídeo comercial — Nodo voz | | | | | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQAMz544pzELRrLbndRlDOHAAQG27FUwotvbyK5JmSUuq-w?e=RQhd8r) |
 | CU-12 | Vídeo técnico — Nodo voz | | | | | [Ver vídeo](URL_VOZ_TECNICO) |
-| CU-13 | Vídeo comercial — Nodo pastillero | | | | | [Ver vídeo](URL_PASTILLERO_COMERCIAL) |
+| CU-13 | Vídeo comercial — Nodo pastillero | | | | | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQClMmAtYTWNSIoOSP4a7DZZASd9w_6XTJkMZFH2Vox7aDQ?e=kFYSxJ) |
 | CU-14 | Vídeo técnico — Nodo pastillero | | | | | [Ver vídeo](URL_PASTILLERO_TECNICO) |
-| CU-15 | Vídeo comercial — Nodo Thingsboard | | | | | [Ver vídeo](URL_PASTILLERO_COMERCIAL) |
+| CU-15 | Vídeo comercial — Nodo Thingsboard | | | | | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQA5yW8yUu7-Sa7ehWwr7_0iAW3wxjf3gnz5y9NA5v_7UwE?e=z94QyC) |
 | CU-16 | Vídeo técnico — Nodo Thingsboard | | | | | [Ver vídeo](URL_PASTILLERO_TECNICO) |
 
 ## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
