@@ -75,12 +75,12 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | Resistencia 10 kΩ | — | — | 1 | Circuito auxiliar (p. ej. divisor / *pull-down*) | Central | [Pendiente](URL) |
 | Resistencia 100 kΩ | — | — | 12 | Acondicionamiento / divisor de tensión (2 por nodo) | Todos (6) | [Pendiente](URL) |
 | Condensador 100 nF | — | — | 6 | Desacoplo / filtrado (1 por nodo) | Todos (6) | [Pendiente](URL) |
-| Cables Dupont macho-hembra | — | — | Por concretar | Interconexión | Todos (6) | [Pendiente](URL) |
+| Cables Dupont macho-hembra | — | — |~ 50 | Interconexión | Todos (6) | [Pendiente](URL) |
 | Portapilas (pack de 4 pilas) | — | — | 5 | Soporte de alimentación | Central, Caídas, Inundación, Puerta, Voz | [Pendiente](URL) |
 | Pila recargable 1,2 V NiMH | — | — | 20 | Alimentación autónoma (4 por nodo) | Central, Caídas, Inundación, Puerta, Voz | [Pendiente](URL) |
 | Batería pequeña 5 V | — | — | 1 | Alimentación autónoma | Pastillero | [Pendiente](URL) |
 | Cable USB | — | — | 3 | Programación y/o alimentación | Central, Inundación, Voz | [Pendiente](URL) |
-| Filamento PLA | — | — | Por concretar | Impresión 3D de carcasas | Todos (6) | [Pendiente](URL) |
+| Filamento PLA | — | — | ~ 1/1.5 kg| Impresión 3D de carcasas | Todos (6) | [Pendiente](URL) |
 
 <details>
 <summary><strong>Ver desglose de componentes por nodo</strong></summary>
