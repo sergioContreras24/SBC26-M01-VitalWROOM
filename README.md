@@ -71,7 +71,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | Servomotor | — | — | 1 | Accionamiento mecánico del pastillero | Pastillero | [Pendiente](URL) |
 | Botón (pulsador) | — | — | 1 | Interacción del usuario | Pastillero | [Pendiente](URL) |
 | LED | — | — | 1 | Señalización visual y alertas | Pastillero | [Pendiente](URL) |
-| Protoboard pequeña | — | — | 1 | Montaje y conexiones | Central | [Pendiente](URL) |
+| Protoboard pequeña (170 puntos) | — | — | 1 | Montaje y conexiones | Central | [Pendiente](URL) |
 | Resistencia 10 kΩ | — | — | 1 | Circuito auxiliar (p. ej. divisor / *pull-down*) | Central | [Pendiente](URL) |
 | Resistencia 100 kΩ | — | — | 12 | Acondicionamiento / divisor de tensión (2 por nodo) | Todos (6) | [Pendiente](URL) |
 | Condensador 100 nF | — | — | 6 | Desacoplo / filtrado (1 por nodo) | Todos (6) | [Pendiente](URL) |
@@ -85,7 +85,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 <details>
 <summary><strong>Ver desglose de componentes por nodo</strong></summary>
 
-* **Nodo central:** `ESP32-WROOM-32`, `Pmod HYGRO`, `iAQ-Core C`, `LDR`, pantalla `OLED`, protoboard pequeña, `1 ×` resistencia 10 kΩ, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB y carcasa en filamento PLA.
+* **Nodo central:** `ESP32-WROOM-32`, `Pmod HYGRO`, `iAQ-Core C`, `LDR`, pantalla `OLED`, protoboard pequeña (170 puntos) , `1 ×` resistencia 10 kΩ, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB y carcasa en filamento PLA.
 * **Nodo caídas:** `ESP32-C3 SuperMini`, `MPU6050`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH y carcasa en filamento PLA.
 * **Nodo inundación:** `ESP32-WROOM-32`, sensor de agua Grove, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB y carcasa en filamento PLA.
 * **Nodo puerta:** `ESP32-C3 SuperMini`, sensor magnético, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH y carcasa en filamento PLA.
