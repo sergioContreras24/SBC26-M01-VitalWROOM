@@ -123,54 +123,78 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ### 6.2. Pinout de conexiones
 
+### 6.2. Pinout de conexiones
+
 #### 6.2.1. Nodo central (ESP32-WROOM-32)
 
 | Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
 | :--- | :--- | :--- | :--- |
-| | | | |
-| | | | |
-| | | | |
+| GPIO21 | OLED SSD1306 (`0x3C`), Pmod HYGRO HDC1080 (`0x40`), iAQ-Core (`0x5A`) | SDA | I<sup>2</sup>C: datos (bus compartido en paralelo) |
+| GPIO22 | OLED SSD1306 (`0x3C`), Pmod HYGRO HDC1080 (`0x40`), iAQ-Core (`0x5A`) | SCL | I<sup>2</sup>C: reloj (bus compartido en paralelo) |
+| GPIO34 | LDR (módulo analógico; o LDR suelta con 10 kΩ a GND) | AO / punto medio | Lectura analógica de luminosidad (DO sin conectar) |
+| GPIO32 | Divisor de tensión de batería (2:1, R1 = R2 = 1 MΩ) | Punto medio | Lectura ADC de batería (3,00–4,05 V; 3 NiMH) |
+| GPIO35 | Señal de presencia de fuente externa (0–3,3 V) | Señal adaptada | Detección de red (> 2 V red, < 1 V batería) |
+| 3V3 | OLED SSD1306, Pmod HYGRO, iAQ-Core, LDR | VCC | Alimentación 3,3 V |
+| GND | OLED SSD1306, Pmod HYGRO, iAQ-Core, LDR, divisor de batería | GND | Masa común |
 
 #### 6.2.2. Nodo caídas (ESP32-C3 SuperMini)
 
 | Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
 | :--- | :--- | :--- | :--- |
-| | | | |
-| | | | |
-| | | | |
+| GPIO4 | GY-521 (MPU6050 / ICM-20689) | SDA | I<sup>2</sup>C: datos |
+| GPIO5 | GY-521 (MPU6050 / ICM-20689) | SCL | I<sup>2</sup>C: reloj |
+| GPIO3 | GY-521 (MPU6050 / ICM-20689) | INT | Interrupción |
+| 3V3 | GY-521 (MPU6050 / ICM-20689) | VCC | Alimentación 3,3 V |
+| GND | GY-521 (MPU6050 / ICM-20689) | GND, AD0 | Masa común y dirección I<sup>2</sup>C `0x68` (si existe AD0) |
+| — | GY-521 (MPU6050 / ICM-20689) | XDA, XCL | Sin conectar (si existen) |
 
 #### 6.2.3. Nodo inundación (ESP32-WROOM-32)
 
 | Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
 | :--- | :--- | :--- | :--- |
-| | | | |
-| | | | |
-| | | | |
+| GPIO27 | Water Sensor tipo Grove | SIG | Señal digital 0–3,3 V (seco = 1, mojado = 0) |
+| GPIO36 (VP/SVP) | Divisor de tensión de batería (2:1) | Punto medio | Lectura ADC de batería (3,30–4,20 V) |
+| 3V3\* | Water Sensor tipo Grove | VCC | Alimentación 3,3 V (si la versión requiere 5 V, adaptar SIG a 3,3 V) |
+| GND | Water Sensor tipo Grove, divisor de batería | GND | Masa común |
+| — | Water Sensor tipo Grove | NC | Sin conectar |
+
+\* Confirmar la versión del módulo Grove Water Sensor (si es V1.1 de 5 V, no conectar 5 V directos al GPIO).
 
 #### 6.2.4. Nodo puerta (ESP32-C3 SuperMini)
 
 | Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
 | :--- | :--- | :--- | :--- |
-| | | | |
-| | | | |
-| | | | |
+| GPIO4 | Sensor magnético de contacto seco | Cable 1 | Apertura y cierre (*pull-up* interna; cerrado = 0, abierto = 1) |
+| GPIO0 | Divisor de tensión de batería (2:1) | Punto medio | Lectura ADC de batería (3,30–4,20 V) |
+| GND | Sensor magnético, divisor de batería | Cable 2 / − | Masa común (no requiere VCC) |
 
 #### 6.2.5. Nodo voz (ESP32-WROOM-32)
 
 | Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
 | :--- | :--- | :--- | :--- |
-| | | | |
-| | | | |
-| | | | |
+| GPIO27 | Pmod MIC3 (digital) | Pin 1 (CS) | SPI: selección del micrófono |
+| GPIO19 | Pmod MIC3 (digital) | Pin 3 (MISO / DATO) | SPI: datos hacia ESP32 |
+| GPIO18 | Pmod MIC3 (digital) | Pin 4 (SCK) | SPI: reloj |
+| GPIO25 | Zumbador | Señal (S / IN) | Activación a nivel alto (no aplicar 5 V al GPIO) |
+| 3V3 | Pmod MIC3 (digital) | Pin 6 (VCC) | Alimentación 3,3 V |
+| Según módulo | Zumbador | VCC | Alimentación (usar transistor/controlador si es de dos terminales) |
+| GND | Pmod MIC3, zumbador | Pin 5 (GND) / GND | Masa común |
+| — | Pmod MIC3 (digital) | Pin 2 (NC) | Sin conectar |
 
 #### 6.2.6. Nodo pastillero (ESP32-C3 SuperMini)
 
 | Pin ESP32 | Componente(s) | Pin periférico | Señal / función |
 | :--- | :--- | :--- | :--- |
-| | | | |
-| | | | |
-| | | | |
-
+| GPIO4 | Servomotor | Señal (naranja) | Control PWM |
+| GPIO5 | Pantalla OLED | SDA | I<sup>2</sup>C: datos |
+| GPIO6 | Pantalla OLED | SCL | I<sup>2</sup>C: reloj |
+| GPIO7 | LED 1 | Ánodo (+ 330 Ω en serie) | Salida digital / aviso luminoso |
+| GPIO10 | LED 2 | Ánodo (+ 330 Ω en serie) | Salida digital / aviso luminoso |
+| GPIO9 | Pulsador | Terminal 1 | Entrada digital (*pull-up* interna; no pulsar al arrancar si coincide con BOOT) |
+| GPIO0 | Divisor de tensión de batería (2:1, R1 = R2 = 1 MΩ) | Punto medio | Lectura ADC de batería (3,30–4,20 V) |
+| 3V3 | Pantalla OLED | VCC | Alimentación 3,3 V |
+| Fuente 5 V | Servomotor | Positivo (rojo) | Alimentación 5 V (no usar el pin 3V3) |
+| GND | Servomotor, OLED, LED 1, LED 2, pulsador, divisor de batería | GND / cátodos / marrón | Masa común (unir masa de fuente 5 V y ESP32) |
 ## 7. Casos de uso y vídeos demostrativos
 
 | ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual | Enlace |
