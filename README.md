@@ -320,15 +320,15 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 | Característica | Implementación |
 | :--- | :--- |
-| Plataforma de alojamiento del binario | |
-| URL o repositorio del firmware | |
-| Protocolo de descarga | |
-| Actualización automática periódica | |
-| Frecuencia u horario de comprobación | |
-| Actualización automática por evento | |
-| Actualización manual por el usuario | |
-| Mecanismo de activación manual | |
-| Control de versiones | |
+| Plataforma de alojamiento del binario | GitLab ETSISI (referenciado mediante enlace desde ThingsBoard) |
+| URL o repositorio del firmware |  |
+| Protocolo de descarga |  |
+| Actualización automática periódica |  |
+| Frecuencia u horario de comprobación |  |
+| Actualización automática por evento |  |
+| Actualización manual por el usuario | Sí |
+| Mecanismo de activación manual | Botón RPC en ThingsBoard y actualización del parámetro `target_version` |
+| Control de versiones | Comparación entre la versión actual y `target_version` (actualiza si son distintas) |
 
 **Política de actualización:**
 
