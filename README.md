@@ -86,12 +86,12 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 <details>
 <summary><strong>Ver desglose de componentes por nodo</strong></summary>
 
-* **Nodo central:** `ESP32-WROOM-32`, `Pmod HYGRO`, `iAQ-Core C`, `LDR`, pantalla `OLED`, protoboard pequeña (170 puntos) , `1 ×` resistencia 10 kΩ, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB y carcasa en filamento PLA.
-* **Nodo caídas:** `ESP32-C3 SuperMini`, `MPU6050`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH y carcasa en filamento PLA.
-* **Nodo inundación:** `ESP32-WROOM-32`, sensor de agua Grove, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB y carcasa en filamento PLA.
-* **Nodo puerta:** `ESP32-C3 SuperMini`, sensor magnético, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH y carcasa en filamento PLA.
-* **Nodo voz:** `ESP32-WROOM-32`, `Pmod MIC3`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB y carcasa en filamento PLA.
-* **Nodo pastillero:** `ESP32-C3 SuperMini`, servomotor, pantalla `OLED`, botón, `LED`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, batería pequeña 5 V y carcasa en filamento PLA.
+* **Nodo central:** `ESP32-WROOM-32`, `Pmod HYGRO`, `iAQ-Core C`, `LDR`, pantalla `OLED`, protoboard pequeña (170 puntos) , `1 ×` resistencia 10 kΩ, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB, tornillos y carcasa en filamento PLA.
+* **Nodo caídas:** `ESP32-C3 SuperMini`, `MPU6050`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, tornillos y carcasa en filamento PLA.
+* **Nodo inundación:** `ESP32-WROOM-32`, sensor de agua Grove, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB, tornillos y carcasa en filamento PLA.
+* **Nodo puerta:** `ESP32-C3 SuperMini`, sensor magnético, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, tornillos y carcasa en filamento PLA.
+* **Nodo voz:** `ESP32-WROOM-32`, `Pmod MIC3`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, portapilas (4 pilas), `4 ×` pilas 1,2 V NiMH, cable USB, tornillos y carcasa en filamento PLA.
+* **Nodo pastillero:** `ESP32-C3 SuperMini`, servomotor, pantalla `OLED`, botón, `LED`, `2 ×` resistencia 100 kΩ, `1 ×` condensador 100 nF, cables Dupont M-H, batería pequeña 5 V, tornillos y carcasa en filamento PLA.
 
 </details>
 
