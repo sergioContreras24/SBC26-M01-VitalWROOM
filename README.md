@@ -58,10 +58,10 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 | Componente / modelo | Fabricante | Ref. fabricante | Cantidad | Función | Nodo(s) | Proveedor |
 | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
-| ESP32-WROOM-32 (placa de desarrollo) | — | — | 3 | Procesamiento y comunicaciones | Central, Inundación, Voz | [Pendiente](URL) |
-| ESP32-C3 SuperMini | — | — | 3 | Procesamiento y comunicaciones | Caídas, Puerta, Pastillero | [Pendiente](URL) |
-| Pmod HYGRO (HDC1080) | Digilent | — | 1 | Temperatura y humedad (I<sup>2</sup>C) | Central | [Pendiente](URL) |
-| iAQ-Core P | Ams | IAQ-CORE P | 1 | Calidad del aire (CO<sub>2</sub> / TVOC) | Central | [RS 102-4163](https://es.rs-online.com/web/p/circuitos-integrados-de-sensores-ambientales/1024163) |
+| ESP32-WROOM-32 (placa de desarrollo) | Seeit | ESP32-DEV-30P | 3 | Procesamiento y comunicaciones | Central, Inundación, Voz | [RS 286-3990](https://es.rs-online.com/web/p/kits-de-desarrollo-de-microcontroladores/2863990) |
+| ESP32-C3 SuperMini | Espressif Systems | ESP32-C3FH4 | 3 | Procesamiento y comunicaciones | Caídas, Puerta, Pastillero | [Electrohobby](https://www.electrohobby.es/esp32/936-esp32-c3-super-mini.html?srsltid=AY6E961Zps8m1oEWqJyL32iF3HLhYUNTwltfHhzSF8AyQsv1qXSd1Ol6) |
+| Pmod HYGRO (HDC1080) | Digilent | 410-347 | 1 | Temperatura y humedad (I<sup>2</sup>C) | Central | [RS 136-8072](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1368072) |
+| iAQ-Core P | ams OSRAM | IAQ-CORE P | 1 | Calidad del aire (CO<sub>2</sub> / TVOC) | Central | [RS 102-4163](https://es.rs-online.com/web/p/circuitos-integrados-de-sensores-ambientales/1024163) |
 | LDR (fotorresistencia) | — | — | 1 | Medición de luminosidad | Central | [Pendiente](URL) |
 | MPU6050 | — | — | 1 | Detección de caídas (acelerómetro / giroscopio) | Caídas | [Pendiente](URL) |
 | Sensor de agua Grove | — | — | 1 | Detección de inundación / presencia de agua | Inundación | [Pendiente](URL) |
