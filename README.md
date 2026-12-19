@@ -114,6 +114,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 #### 6.1.2. Nodo caídas (ESP32-C3 SuperMini)
 
 #### 6.1.3. Nodo inundación (ESP32-WROOM-32)
+![**Herramienta:** Cirkit Designer IDE](docs/img/vwrm-nodo-inundacion.png)
 
 #### 6.1.4. Nodo puerta (ESP32-C3 SuperMini)
 
