@@ -112,6 +112,8 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 #### 6.1.1. Nodo central (ESP32-WROOM-32)
 
 #### 6.1.2. Nodo caídas (ESP32-C3 SuperMini)
+![Circuito esquemático nodo caídas](docs/img/vwrm-nodo-caidas.png)
+**Herramienta:** Cirkit Designer IDE
 
 #### 6.1.3. Nodo inundación (ESP32-WROOM-32)
 ![Circuito esquemático nodo inundación](docs/img/vwrm-nodo-inundacion.png)
@@ -120,6 +122,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 #### 6.1.4. Nodo puerta (ESP32-C3 SuperMini)
 ![Circuito esquemático nodo puerta](docs/img/vwrm-nodo-puerta.png)
 **Herramienta:** Cirkit Designer IDE
+
 #### 6.1.5. Nodo voz (ESP32-WROOM-32)
 
 #### 6.1.6. Nodo pastillero (ESP32-C3 SuperMini)
