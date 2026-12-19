@@ -447,31 +447,31 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 
 | Componente | Cantidad | Origen | Coste unitario real (€) | Importe pagado (€) | Reposición estimada (€) |
 | :--- | ---: | :--- | ---: | ---: | ---: |
-| ESP32-WROOM-32 | 3 | Inventario SBC (2) / Sergio Contreras Álvarez (1) | | | |
-| ESP32-C3 SuperMini | 3 | Jorge Sánchez Campelo | | | |
-| Pmod HYGRO (HDC1080) | 1 | Inventario SBC | | | |
-| iAQ-Core C | 1 | Inventario SBC | | | |
-| LDR (fotorresistencia) | 1 | Inventario SBC | | | |
-| MPU6050 | 1 | Inventario SBC | | | |
-| Sensor de agua Grove | 1 | Inventario SBC | | | |
-| Sensor magnético | 1 | Inventario SBC | | | |
-| Pmod MIC3 | 1 | Inventario SBC | | | |
-| Pantalla OLED | 2 | Inventario SBC | | | |
-| Servomotor | 1 | Jorge Sánchez Campelo | | | |
-| Pulsador | 1 | Jorge Sánchez Campelo | | | |
-| LED | 1 | Inventario SBC | | | |
-| Protoboard pequeña | 1 | Sergio Contreras Álvarez | | | |
-| Resistencia 10 kΩ | 1 | Jorge Sánchez Campelo | | | |
-| Resistencia 100 kΩ | 12 | Jorge Sánchez Campelo | | | |
-| Condensador 100 nF | 6 | Jorge Sánchez Campelo | | | |
-| Cables Dupont macho-hembra | ~ 50 | Inventario SBC / Sergio Contreras Álvarez / Jorge Sánchez Campelo | | | |
-| Portapilas (pack de 4 pilas) | 5 | Grupo SBC26-M01 / Inventario SBC | | | |
-| Pila recargable 1,2 V NiMH | 20 | Inventario SBC | | | |
-| Batería pequeña 5 V | 1 | Inventario SBC | | | |
-| Cable USB | 3 | Inventario SBC / Grupo SBC26-M01 | | | |
-| Filamento PLA | ~ 1 /1.5 kg | Grupo SBC26-M01 / Diego Pirajno Muñoz | | | |
-| Tornillos | ~ 30 | Inventario SBC / Yasser M'harek M'harek | | | |
-| **Total** | | | | | |
+| ESP32-WROOM-32 | 3 | Inventario SBC (2) / Sergio Contreras Álvarez (1) | 5,90 € | 0,00 € | 17,70 € |
+| ESP32-C3 SuperMini | 3 | Jorge Sánchez Campelo | 3,40 € | 0,00 € | 10,20 € |
+| Pmod HYGRO (HDC1080) | 1 | Inventario SBC | 19,50 € | 0,00 € | 19,50 € |
+| iAQ-Core C | 1 | Inventario SBC | 22,95 € | 0,00 € | 21,20 € |
+| LDR (fotorresistencia) | 1 | Inventario SBC | 0,27 € | 0,00 € | 0,27 € |
+| MPU6050 | 1 | Inventario SBC | 3,57 € | 0,00 € | 3,57 € |
+| Sensor de agua Grove | 1 | Inventario SBC | 3,94 € | 0,00 € | 3,94 € |
+| Sensor magnético | 1 | Inventario SBC | 2,00 € | 0,00 € | 2,00 € |
+| Pmod MIC3 | 1 | Inventario SBC | 20,00 € | 0,00 € | 20,00 € |
+| Pantalla OLED | 2 | Inventario SBC | 23,50 € | 0,00 € | 47,00 € |
+| Servomotor | 1 | Jorge Sánchez Campelo | 2,15 € | 0,00 € | 2,15 € |
+| Pulsador | 1 | Jorge Sánchez Campelo | 0,20 € | 0,00 € | 0,20 € |
+| LED | 1 | Inventario SBC | 0,10 € | 0,00 € | 0,10 € |
+| Protoboard pequeña | 1 | Sergio Contreras Álvarez | 2,36 € | 0,00 € | 2,36 € |
+| Resistencia 10 kΩ | 1 | Jorge Sánchez Campelo | 0,05 € | 0,00 € | 0,05 € |
+| Resistencia 100 kΩ | 12 | Jorge Sánchez Campelo | 0,05 € | 0,00 € | 0,60 € |
+| Condensador 100 nF | 6 | Jorge Sánchez Campelo | 0,10 € | 0,00 € | 0,60 € |
+| Cables Dupont macho-hembra | ~ 50 | Inventario SBC / Sergio Contreras Álvarez / Jorge Sánchez Campelo | 0,06 € | 0,00 € | 3,00 € |
+| Portapilas (pack de 4 pilas) | 5 | Grupo SBC26-M01 / Inventario SBC | 2,50 € | 12,5 € | 12,50 € |
+| Pila recargable 1,2 V NiMH | 20 | Inventario SBC | 4,70 € | 9,40 € | 94,00 € |
+| Batería pequeña 5 V | 1 | Inventario SBC | 10,00 € | 0,00 € | 10,00 € |
+| Cable USB | 3 | Inventario SBC / Grupo SBC26-M01 | 2,00 € | 0,00 € | 6,00 € |
+| Filamento PLA | ~ 1 /1.5 kg | Grupo SBC26-M01 / Diego Pirajno Muñoz | 15,00 € / kg | 10,00 € | 22,50 € |
+| Tornillos | ~ 30 | Inventario SBC / Yasser M'harek M'harek | 0,05 € | 0,00 € | 1,50 € |
+| **Total** | | | | 0,00 € | 300,94 € |
 
 ### 10.2. Horas de trabajo reales (horas-persona)
 
