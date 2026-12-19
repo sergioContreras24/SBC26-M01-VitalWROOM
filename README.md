@@ -62,13 +62,13 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | ESP32-C3 SuperMini | Espressif Systems | ESP32-C3FH4 | 3 | Procesamiento y comunicaciones | Caídas, Puerta, Pastillero | [Electrohobby](https://www.electrohobby.es/esp32/936-esp32-c3-super-mini.html?srsltid=AY6E961Zps8m1oEWqJyL32iF3HLhYUNTwltfHhzSF8AyQsv1qXSd1Ol6) |
 | Pmod HYGRO (HDC1080) | Digilent | 410-347 | 1 | Temperatura y humedad (I<sup>2</sup>C) | Central | [RS 136-8072](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1368072) |
 | iAQ-Core P | ams OSRAM | IAQ-CORE P | 1 | Calidad del aire (CO<sub>2</sub> / TVOC) | Central | [RS 102-4163](https://es.rs-online.com/web/p/circuitos-integrados-de-sensores-ambientales/1024163) |
-| LDR (fotorresistencia) | — | — | 1 | Medición de luminosidad | Central | [Pendiente](URL) |
-| MPU6050 | — | — | 1 | Detección de caídas (acelerómetro / giroscopio) | Caídas | [Pendiente](URL) |
-| Sensor de agua Grove | — | — | 1 | Detección de inundación / presencia de agua | Inundación | [Pendiente](URL) |
-| Sensor magnético | — | — | 1 | Detección de apertura y cierre de puerta | Puerta | [Pendiente](URL) |
-| Pmod MIC3 | Digilent | — | 1 | Captación de ruido / voz ambiental (SPI) | Voz | [Pendiente](URL) |
-| Pantalla OLED | — | — | 2 | Visualización de estado y avisos | Central, Pastillero | [Pendiente](URL) |
-| Servomotor | — | — | 1 | Accionamiento mecánico del pastillero | Pastillero | [Pendiente](URL) |
+| LDR (fotorresistencia) | Luna Optoelectronics | NSL-19M51 | 1 | Medición de luminosidad | Central | [RS 914-6710](https://es.rs-online.com/web/p/circuitos-integrados-de-sensores-de-luz-y-de-color/9146710) |
+| MPU6050 | TDK InvenSense | GY-521 | 1 | Detección de caídas (acelerómetro / giroscopio) | Caídas | [BricoGeek](https://tienda.bricogeek.com/acelerometros/1682-modulo-gy-521-acelerometro-y-giroscopio-mpu-6050.html) |
+| Sensor de agua Grove | Seeed Studio | 101020018 | 1 | Detección de inundación / presencia de agua | Inundación | [RS 174-3242](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1743242) |
+| Sensor magnético | Hamlin | MDRR-DT-15-20-F | 1 | Detección de apertura y cierre de puerta | Puerta | [RS 905-8893](https://es.rs-online.com/web/p/interruptores-reed/9058893) |
+| Pmod MIC3 | Digilent | 410-312 | 1 | Captación de ruido / voz ambiental (SPI) | Voz | [RS 134-6475](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1346475) |
+| Pantalla OLED | Digilent | 410-323 | 2 | Visualización de estado y avisos | Central, Pastillero | [RS 134-6481](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1346481) |
+| Servomotor | DFRobot | SER0006 | 1 | Accionamiento mecánico del pastillero | Pastillero | [RS 204-9891](https://es.rs-online.com/web/p/kits-de-robots-educativos/2049891) |
 | Botón (pulsador) | — | — | 1 | Interacción del usuario | Pastillero | [Pendiente](URL) |
 | LED | — | — | 1 | Señalización visual y alertas | Pastillero | [Pendiente](URL) |
 | Protoboard pequeña (170 puntos) | — | — | 1 | Montaje y conexiones | Central | [Pendiente](URL) |
