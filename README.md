@@ -124,6 +124,8 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 **Herramienta:** Cirkit Designer IDE
 
 #### 6.1.5. Nodo voz (ESP32-WROOM-32)
+![Circuito esquemático nodo voz](docs/img/vwrm-nodo-voz.png)
+**Herramienta:** Cirkit Designer IDE
 
 #### 6.1.6. Nodo pastillero (ESP32-C3 SuperMini)
 
