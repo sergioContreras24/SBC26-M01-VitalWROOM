@@ -61,7 +61,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | ESP32-WROOM-32 (placa de desarrollo) | — | — | 3 | Procesamiento y comunicaciones | Central, Inundación, Voz | [Pendiente](URL) |
 | ESP32-C3 SuperMini | — | — | 3 | Procesamiento y comunicaciones | Caídas, Puerta, Pastillero | [Pendiente](URL) |
 | Pmod HYGRO (HDC1080) | Digilent | — | 1 | Temperatura y humedad (I<sup>2</sup>C) | Central | [Pendiente](URL) |
-| iAQ-Core C | — | — | 1 | Calidad del aire (CO<sub>2</sub> / TVOC) | Central | [Pendiente](URL) |
+| iAQ-Core P | Ams | IAQ-CORE P | 1 | Calidad del aire (CO<sub>2</sub> / TVOC) | Central | [RS 102-4163](https://es.rs-online.com/web/p/circuitos-integrados-de-sensores-ambientales/1024163) |
 | LDR (fotorresistencia) | — | — | 1 | Medición de luminosidad | Central | [Pendiente](URL) |
 | MPU6050 | — | — | 1 | Detección de caídas (acelerómetro / giroscopio) | Caídas | [Pendiente](URL) |
 | Sensor de agua Grove | — | — | 1 | Detección de inundación / presencia de agua | Inundación | [Pendiente](URL) |
@@ -450,7 +450,7 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 | ESP32-WROOM-32 | 3 | Inventario SBC (2) / Sergio Contreras Álvarez (1) | 5,90 € | 0,00 € | 17,70 € |
 | ESP32-C3 SuperMini | 3 | Jorge Sánchez Campelo | 3,40 € | 0,00 € | 10,20 € |
 | Pmod HYGRO (HDC1080) | 1 | Inventario SBC | 19,50 € | 0,00 € | 19,50 € |
-| iAQ-Core C | 1 | Inventario SBC | 22,95 € | 0,00 € | 21,20 € |
+| iAQ-Core P | 1 | Inventario SBC | 22,95 € | 0,00 € | 21,20 € |
 | LDR (fotorresistencia) | 1 | Inventario SBC | 0,27 € | 0,00 € | 0,27 € |
 | MPU6050 | 1 | Inventario SBC | 3,57 € | 0,00 € | 3,57 € |
 | Sensor de agua Grove | 1 | Inventario SBC | 3,94 € | 0,00 € | 3,94 € |
