@@ -465,7 +465,7 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 | Resistencia 100 kΩ | 12 | Jorge Sánchez Campelo | 0,05 € | 0,00 € | 0,60 € |
 | Condensador 100 nF | 6 | Jorge Sánchez Campelo | 0,10 € | 0,00 € | 0,60 € |
 | Cables Dupont macho-hembra | ~ 50 | Inventario SBC / Sergio Contreras Álvarez / Jorge Sánchez Campelo | 0,06 € | 0,00 € | 3,00 € |
-| Portapilas (pack de 4 pilas) | 5 | Grupo SBC26-M01 / Inventario SBC | 2,50 € | 12,5 € | 12,50 € |
+| Portapilas (pack de 4 pilas) | 5 | Grupo SBC26-M01 / Inventario SBC | 2,50 € | 12,50 € | 12,50 € |
 | Pila recargable 1,2 V NiMH | 20 | Inventario SBC | 4,70 € | 9,40 € | 94,00 € |
 | Batería pequeña 5 V | 1 | Inventario SBC | 10,00 € | 0,00 € | 10,00 € |
 | Cable USB | 3 | Inventario SBC / Grupo SBC26-M01 | 2,00 € | 0,00 € | 6,00 € |
