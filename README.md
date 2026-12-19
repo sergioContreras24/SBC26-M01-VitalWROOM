@@ -443,7 +443,7 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 | Resistencia 100 kΩ | 12 | Jorge Sánchez Campelo | | | |
 | Condensador 100 nF | 6 | Jorge Sánchez Campelo | | | |
 | Cables Dupont macho-hembra | ~ 50 | Inventario SBC / Sergio Contreras Álvarez / Jorge Sánchez Campelo | | | |
-| Portapilas (pack de 4 pilas) | 5 | Grupo SBC26-M01 | | | |
+| Portapilas (pack de 4 pilas) | 5 | Grupo SBC26-M01 / Inventario SBC | | | |
 | Pila recargable 1,2 V NiMH | 20 | Inventario SBC | | | |
 | Batería pequeña 5 V | 1 | Inventario SBC | | | |
 | Cable USB | 3 | Inventario SBC / Grupo SBC26-M01 | | | |
