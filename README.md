@@ -81,7 +81,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | Batería pequeña 3 V | RS PRO | CR2032 | 1 | Alimentación autónoma | Pastillero | [RS 866-0672](https://es.rs-online.com/web/p/pilas-de-boton/8660672) |
 | Cable USB | Electrohobby | CUSBC | 3 | Programación y/o alimentación | Central, Inundación, Voz | [Electrohobby](https://www.electrohobby.es/cables-usb/590-cable-usb-tipo-c.html) |
 | Filamento PLA 1.75 mm | Smart Materials 3D | B0FG2NLM8S | ~ 1/1.5 kg| Impresión 3D de carcasas | Todos (6) | [Amazon](https://www.amazon.es/SMARTFIL-Filamento-impresi%C3%B3n-polil%C3%A1ctico-facilidad/dp/B0FG2NLM8S?th=1) |
-| Tornillos | Genérico | — | ~ 30| Sujección | Todos (6) | [Pendiente](URL) |
+| Tornillos | Genérico | DIN 7505-A | ~ 30| Sujección | Todos (6) | [Ugatu](https://www.ugatu.com/tornillos/para-madera/din-7505-a.html) |
 
 <details>
 <summary><strong>Ver desglose de componentes por nodo</strong></summary>
