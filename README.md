@@ -69,19 +69,19 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | Pmod MIC3 | Digilent | 410-312 | 1 | Captación de ruido / voz ambiental (SPI) | Voz | [RS 134-6475](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1346475) |
 | Pantalla OLED | Digilent | 410-323 | 2 | Visualización de estado y avisos | Central, Pastillero | [RS 134-6481](https://es.rs-online.com/web/p/kits-de-desarrollo-de-sensores/1346481) |
 | Servomotor | DFRobot | SER0006 | 1 | Accionamiento mecánico del pastillero | Pastillero | [RS 204-9891](https://es.rs-online.com/web/p/kits-de-robots-educativos/2049891) |
-| Botón (pulsador) | — | — | 1 | Interacción del usuario | Pastillero | [Pendiente](URL) |
-| LED | — | — | 1 | Señalización visual y alertas | Pastillero | [Pendiente](URL) |
-| Protoboard pequeña (170 puntos) | — | — | 1 | Montaje y conexiones | Central | [Pendiente](URL) |
-| Resistencia 10 kΩ | — | — | 1 | Circuito auxiliar (p. ej. divisor / *pull-down*) | Central | [Pendiente](URL) |
-| Resistencia 100 kΩ | — | — | 12 | Acondicionamiento / divisor de tensión (2 por nodo) | Todos (6) | [Pendiente](URL) |
-| Condensador 100 nF | — | — | 6 | Desacoplo / filtrado (1 por nodo) | Todos (6) | [Pendiente](URL) |
-| Cables Dupont macho-hembra | — | — |~ 50 | Interconexión | Todos (6) | [Pendiente](URL) |
-| Portapilas (pack de 4 pilas) | — | — | 5 | Soporte de alimentación | Central, Caídas, Inundación, Puerta, Voz | [Pendiente](URL) |
-| Pila recargable 1,2 V NiMH | — | — | 20 | Alimentación autónoma (4 por nodo) | Central, Caídas, Inundación, Puerta, Voz | [Pendiente](URL) |
-| Batería pequeña 5 V | — | — | 1 | Alimentación autónoma | Pastillero | [Pendiente](URL) |
-| Cable USB | — | — | 3 | Programación y/o alimentación | Central, Inundación, Voz | [Pendiente](URL) |
-| Filamento PLA | — | — | ~ 1/1.5 kg| Impresión 3D de carcasas | Todos (6) | [Pendiente](URL) |
-| Tornillos | — | — | ~ 30| Sujección | Todos (6) | [Pendiente](URL) |
+| Botón (pulsador) | Genérico | Pulsador táctil 6×6 mm | 1 | Interacción del usuario | Pastillero | [Amazon](https://www.amazon.es/DAOKAI-interruptor-moment%C3%A1neo-componentes-electr%C3%B3nicos/dp/B09WVFHMSV/ref=sxin_14_pa_sp_search_thematic_sspa?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&content-id=amzn1.sym.bb50d915-8d7e-43f9-a347-be880ac76046%3Aamzn1.sym.bb50d915-8d7e-43f9-a347-be880ac76046&crid=1ZGUQZQKUY7U4&cv_ct_cx=pulsador%2B6x6&keywords=pulsador%2B6x6&pd_rd_i=B09WVFHMSV&pd_rd_r=0ddb2922-3b66-4b48-aaa4-ceb679fb5ce5&pd_rd_w=9FE4w&pd_rd_wg=ai95y&pf_rd_p=bb50d915-8d7e-43f9-a347-be880ac76046&pf_rd_r=FW1W3Q1RQK99M2JT00GC&qid=1797713976&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&sprefix=pulsador%2B6x6%2Caps%2C95&sr=1-3-dddeab33-7095-47b2-8f68-ab1390142356-spons&aref=VgVYaj1Q34&sp_csd=d2lkZ2V0TmFtZT1zcF9zZWFyY2hfdGhlbWF0aWM&th=1) |
+| LED | Genérico | LED estándar 5 mm | 1 | Señalización visual y alertas | Pastillero | [Electrohobby](https://www.electrohobby.es/diodo-led/228-led-verde.html) |
+| Protoboard pequeña (170 puntos) | ROBOTLANDIA | SYB170TR | 1 | Montaje y conexiones | Central | [Robotlandia](https://robotlandia.es/proboards-pcb/1064-mini-protoboard-syb-170-.html) |
+| Resistencia 10 kΩ | Electrohobby | RESISTENCIA10K | 1 | Circuito auxiliar (p. ej. divisor / *pull-down*) | Central | [Electrohobby](https://www.electrohobby.es/resistencia-fija/610-resistencia-10k.html) |
+| Resistencia 100 kΩ | Electrohobby | RKIT600 | 12 | Acondicionamiento / divisor de tensión (2 por nodo) | Todos (6) | [Electrohobby](https://www.electrohobby.es/resistencia-fija/376-kit-resistencias.html) |
+| Condensador 100 nF | Electrohobby | 104CMULTI | 6 | Desacoplo / filtrado (1 por nodo) | Todos (6) | [Electrohobby](https://www.electrohobby.es/condensadores/983-condensador-multicapa-100-nf.html) |
+| Cables Dupont macho-hembra | Electrohobby | CD10MH |~ 50 | Interconexión | Todos (6) | [Electrohobby](https://www.electrohobby.es/cables-dupont/624-cable-dupont-10cm-m-h.html) |
+| Portapilas (pack de 4 pilas) | 	‎KUOQIY | K003QY01 | 5 | Soporte de alimentación | Central, Caídas, Inundación, Puerta, Voz | [Amazon](https://www.amazon.es/Interruptor-Encendido-Almacenamiento-Pl%C3%A1stico-Tornillo/dp/B09XQZ8ZQ2/ref=mp_s_a_1_17?crid=3OU6TVUG41JLP&dib=eyJ2IjoiMSJ9.efas4MtJSIHe2XfvzYzIgQHjFHiwrOsERYvJvTgciP7SEaB1mVmEZ91zi0aXnCxR87uZrw4ovaq-9s1pNugYncHsM3qUz47yJDwZQrwerFK6DGc3xB7EcSQ3uQ7IGFo-Iri8__lKnd2GlfOmp-ZT8OaOnHMSfOeTbOaigG-oz8Y.04tl82yG4MNx8S_pcAI_DohZbYVnSL8ye0CmDVk8oq0&dib_tag=se&keywords=portapilas%2Baa%2B4%2Bpilas&qid=1796847839&sprefix=portapilas%2Baa%2Caps%2C121&sr=8-17&th=1) |
+| Pila recargable 1,2 V NiMH | Ansmann | 5035442 | 20 | Alimentación autónoma (4 por nodo) | Central, Caídas, Inundación, Puerta, Voz | [RS 703-3515](https://es.rs-online.com/web/p/pilas-recargables-aa/7033515) |
+| Batería pequeña 3 V | RS PRO | CR2032 | 1 | Alimentación autónoma | Pastillero | [RS 866-0672](https://es.rs-online.com/web/p/pilas-de-boton/8660672) |
+| Cable USB | Electrohobby | CUSBC | 3 | Programación y/o alimentación | Central, Inundación, Voz | [Electrohobby](https://www.electrohobby.es/cables-usb/590-cable-usb-tipo-c.html) |
+| Filamento PLA 1.75 mm | Smart Materials 3D | B0FG2NLM8S | ~ 1/1.5 kg| Impresión 3D de carcasas | Todos (6) | [Amazon](https://www.amazon.es/SMARTFIL-Filamento-impresi%C3%B3n-polil%C3%A1ctico-facilidad/dp/B0FG2NLM8S?th=1) |
+| Tornillos | Genérico | — | ~ 30| Sujección | Todos (6) | [Pendiente](URL) |
 
 <details>
 <summary><strong>Ver desglose de componentes por nodo</strong></summary>
@@ -467,9 +467,9 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 | Cables Dupont macho-hembra | ~ 50 | Inventario SBC / Sergio Contreras Álvarez / Jorge Sánchez Campelo | 0,06 € | 0,00 € | 3,00 € |
 | Portapilas (pack de 4 pilas) | 5 | Grupo SBC26-M01 / Inventario SBC | 2,50 € | 12,50 € | 12,50 € |
 | Pila recargable 1,2 V NiMH | 20 | Inventario SBC | 4,70 € | 9,40 € | 94,00 € |
-| Batería pequeña 5 V | 1 | Inventario SBC | 10,00 € | 0,00 € | 10,00 € |
+| Batería pequeña 3 V | 1 | Inventario SBC | 10,00 € | 0,00 € | 10,00 € |
 | Cable USB | 3 | Inventario SBC / Grupo SBC26-M01 | 2,00 € | 0,00 € | 6,00 € |
-| Filamento PLA | ~ 1 /1.5 kg | Grupo SBC26-M01 / Diego Pirajno Muñoz | 15,00 € / kg | 10,00 € | 22,50 € |
+| Filamento PLA 1.75 mm | ~ 1 /1.5 kg | Grupo SBC26-M01 / Diego Pirajno Muñoz | 15,00 € / kg | 10,00 € | 22,50 € |
 | Tornillos | ~ 30 | Inventario SBC / Yasser M'harek M'harek | 0,05 € | 0,00 € | 1,50 € |
 | **Total** | | | | 0,00 € | 300,94 € |
 
