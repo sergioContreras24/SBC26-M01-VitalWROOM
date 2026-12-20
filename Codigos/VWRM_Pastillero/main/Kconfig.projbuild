@@ -1,0 +1,157 @@
+menu "Pill dispenser configuration"
+
+    menu "Hardware"
+        config SERVO_GPIO
+            int "Servo signal GPIO"
+            default 4
+
+        config OLED_SDA_GPIO
+            int "OLED SDA GPIO"
+            default 5
+
+        config OLED_SCL_GPIO
+            int "OLED SCL GPIO"
+            default 6
+
+        config STATUS_LED_GPIO
+            int "Status LED GPIO"
+            default 7
+
+        config CONFIRM_BUTTON_GPIO
+            int "Confirmation button GPIO (to GND, internal pull-up)"
+            default 9
+
+        config BATTERY_ADC_GPIO
+            int "Battery divider ADC GPIO (ADC1, GPIO 0 to 4)"
+            range 0 4
+            default 0
+
+        config BATTERY_DIVIDER_FACTOR_X100
+            int "Battery divider factor multiplied by 100 (200 = two equal resistors)"
+            default 200
+
+        config BATTERY_CELL_COUNT
+            int "Number of NiMH cells in series"
+            default 4
+
+        config BATTERY_REPORT_INTERVAL_MIN
+            int "Battery report interval (minutes)"
+            default 30
+    endmenu
+
+    menu "Servo"
+        config SERVO_PULSE_MIN_US
+            int "Pulse width at 0 degrees (microseconds)"
+            default 610
+
+        config SERVO_PULSE_MAX_US
+            int "Pulse width at 180 degrees (microseconds)"
+            default 2440
+
+        config SERVO_REST_ANGLE
+            int "Rest angle (degrees)"
+            range 0 180
+            default 180
+
+        config SERVO_PUSH_ANGLE
+            int "Push angle (degrees)"
+            range 0 180
+            default 70
+
+        config SERVO_STROKES_PER_SECTION
+            int "Strokes needed to advance one tray section"
+            default 2
+
+        config SERVO_PUSH_TIME_MS
+            int "Time to reach the push angle (ms)"
+            default 300
+
+        config SERVO_RETURN_TIME_MS
+            int "Time to return to the rest angle (ms)"
+            default 500
+    endmenu
+
+    menu "Dispenser"
+        config TRAY_SECTIONS
+            int "Sections (doses) in a full tray"
+            default 30
+
+        config DEFAULT_SCHEDULE
+            string "Default intake times (HH:MM separated by commas)"
+            default "08:00,14:00,21:00"
+
+        config DEFAULT_DOSES
+            string "Default doses per intake (separated by commas)"
+            default "1"
+
+        config CONFIRMATION_TIMEOUT_MIN
+            int "Minutes before an unconfirmed intake raises an alert"
+            default 15
+
+        config REMINDER_INTERVAL_MIN
+            int "Minutes between reminders of an unconfirmed intake"
+            default 5
+
+        config ALARM_DELAY_MIN
+            int "Minutes before an unconfirmed intake raises the alarm"
+            default 30
+
+        config LED_BLINK_PERIOD_MS
+            int "Status LED blink half-period (ms)"
+            default 400
+    endmenu
+
+    menu "Network"
+        config BACKUP_ACCESS_POINT_SSID
+            string "Default SSID of the Central backup access point"
+            default "VWRM_Central_AP"
+            help
+                The password is never part of the firmware: it is stored in SPIFFS
+                through Bluetooth (PIN;AP;ssid;password).
+
+        config INITIAL_CAREGIVER_PIN
+            string "Caregiver PIN used until it is changed by Bluetooth"
+            default "1234"
+
+        config BLUETOOTH_AUTO_OFF_MIN
+            int "Minutes with main WiFi and no phone connected before Bluetooth turns off"
+            default 5
+
+        config BLUETOOTH_LONG_PRESS_MS
+            int "Button hold time that turns Bluetooth on again (ms)"
+            default 3000
+
+        config MAILBOX_POLL_INTERVAL_MIN
+            int "Minutes between credential mailbox checks"
+            default 10
+
+        config THINGSBOARD_URI
+            string "ThingsBoard MQTT broker URI"
+            default "mqtt://mqtt.eu.thingsboard.cloud:1883"
+
+        config WIFI_MODEM_SLEEP_ENABLED
+            bool "Enable WiFi modem sleep"
+            default y
+            help
+                The radio sleeps between access point beacons. Saves power on batteries
+                at the cost of a little latency.
+
+        choice WIFI_MODEM_SLEEP_MODE
+            prompt "Modem sleep mode"
+            depends on WIFI_MODEM_SLEEP_ENABLED
+            default WIFI_MODEM_SLEEP_MINIMUM
+
+            config WIFI_MODEM_SLEEP_MINIMUM
+                bool "Minimum (wakes at every beacon)"
+
+            config WIFI_MODEM_SLEEP_MAXIMUM
+                bool "Maximum (wakes every listen interval)"
+        endchoice
+
+        config WIFI_LISTEN_INTERVAL
+            int "Listen interval in beacons (maximum mode)"
+            depends on WIFI_MODEM_SLEEP_MAXIMUM
+            default 3
+    endmenu
+
+endmenu
