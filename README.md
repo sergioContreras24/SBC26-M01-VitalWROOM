@@ -325,21 +325,15 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 ### 8.2. Plataforma IoT: paneles y reglas
 ![Thingsboard pantalla inicio](docs/img/thingsboard-inicio.png)
 
-![Thingsboard pantalla históricos](docs/img/thingsboard-historico.png)
+![Thingsboard pantalla históricos](docs/img/thingsboard-historicos.png)
 
 ![Thingsboard pantalla WiFi](docs/img/thingsboard-wifi.png)
 
-![Thingsboard pantalla inicio](docs/img/thingsboard-inicio.png)
-
 ![Thingsboard pantalla OTA](docs/img/thingsboard-ota.png)
-
-![Thingsboard pantalla inicio](docs/img/thingsboard-inicio.png)
 
 ![Thingsboard pantalla beterias](docs/img/thingsboard-baterias.png)
 
 ![Thingsboard pantalla alarmas](docs/img/thingsboard-alarmas.png)
-
-![Thingsboard pantalla inicio](docs/img/thingsboard-inicio.png)
 
 ![Thingsboard pantalla comunicación bidireccional](docs/img/thingsboard-comunicacion-bidireccional.png)
 
