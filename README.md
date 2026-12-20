@@ -312,13 +312,13 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
 | Sensores | | |
-| Red / comunicaciones entre nodos | | |
-| IoT | | |
+| Red / comunicaciones entre nodos |[Cliente del buzón de la Central (UDP + HTTP)](Codigos/VWRM-Pastillero/main/mailbox/mailbox.c), [WiFi y AP de respaldo de la Central](Codigos/VWRM-Pastillero/main/wifi/wifi.c) | |
+| IoT |[Cliente MQTT, telemetría, atributos y RPC](Codigos/VWRM-Pastillero/main/thingsboard/thingsboard.c), [hora por SNTP](Codigos/VWRM-Pastillero/main/wifi/wifi.c)| |
 | Paneles y reglas | | |
 | Access Point | | |
 | Telegram uni/bidireccional | | |
-| OTA | | |
-| Bajo consumo | | |
+| OTA |[Cliente OTA con rollback](Codigos/VWRM-Pastillero/main/ota/ota.c), [particiones](Codigos/VWRM-Pastillero/partitions.csv), [certificado](Codigos/VWRM-Pastillero/main/server_certs/ca_cert.pem), [rollback habilitado](Codigos/VWRM-Pastillero/sdkconfig.defaults)| |
+| Bajo consumo |[Modem sleep WiFi](Codigos/VWRM-Pastillero/main/wifi/wifi.c), [apagado automático del Bluetooth](Codigos/VWRM-Pastillero/main/ble/ble.c), [servo sin señal en reposo](Codigos/VWRM-Pastillero/main/servo/servo.c) | |
 
 ### 8.1. Punto de acceso y configuración
 
