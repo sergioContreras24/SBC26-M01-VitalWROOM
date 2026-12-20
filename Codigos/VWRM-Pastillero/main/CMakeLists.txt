@@ -1,0 +1,38 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "initialization/initialization.c"
+        "storage/storage.c"
+        "mailbox/mailbox.c"
+        "wifi/wifi.c"
+        "thingsboard/thingsboard.c"
+        "pill_dispenser/pill_dispenser.c"
+        "servo/servo.c"
+        "oled/oled.c"
+        "led/led.c"
+        "button/button.c"
+        "ota/ota.c"
+        "ble/ble.c"
+        "battery/battery.c"
+    INCLUDE_DIRS
+        "."
+        "common"
+        "initialization"
+        "storage"
+        "mailbox"
+        "wifi"
+        "thingsboard"
+        "pill_dispenser"
+        "servo"
+        "oled"
+        "led"
+        "button"
+        "ota"
+        "ble"
+        "battery"
+    REQUIRES
+        driver esp_adc ssd1306 spiffs nvs_flash esp_wifi esp_event esp_netif esp_timer
+        mqtt json esp_https_ota esp_http_client esp-tls app_update bt lwip
+    EMBED_TXTFILES
+        "server_certs/ca_cert.pem"
+)
