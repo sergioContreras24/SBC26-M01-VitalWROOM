@@ -110,6 +110,8 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 ### 6.1. Circuito esquemático
 
 #### 6.1.1. Nodo central (ESP32-WROOM-32)
+![Circuito esquemático nodo central](docs/img/vwrm-nodo-central.png)
+**Herramienta:** Cirkit Designer IDE
 
 #### 6.1.2. Nodo caídas (ESP32-C3 SuperMini)
 ![Circuito esquemático nodo caídas](docs/img/vwrm-nodo-caidas.png)
