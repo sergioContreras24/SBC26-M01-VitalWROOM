@@ -149,42 +149,84 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 
 ### 5.4. Parámetros técnicos del firmware
 
-| Parámetro | Valor configurado | Referencia |
-| --- | --- | --- |
-| ESP-IDF | 5.3.1 | [`sdkconfig.defaults` de Central](Codigos/VWRM-Central/sdkconfig.defaults), [`sdkconfig.defaults` de Pastillero](Codigos/VWRM-Pastillero/sdkconfig.defaults)  |
-| Memoria flash | 4 MB por nodo | [`sdkconfig.defaults` de Central](Codigos/VWRM-Central/sdkconfig.defaults), [`sdkconfig.defaults` de Caídas](Codigos/VWRM-Caidas/sdkconfig.defaults) ...|
-| Firmware | Central y Voz `V1.0.1`, Puerta `V1.0.6`, Inundación `V3`, Pastillero `V2.0.2`, Caídas `V4` | [Central](Codigos/VWRM-Central/main/ota/ota.h), [Voz](Codigos/VWRM-Voz/main/ota/ota.h), [Puerta](Codigos/VWRM-Puerta/main/ota/ota.h), [Inundación](Codigos/VWRM-Inundacion/main/ota/ota.h), [Pastillero](Codigos/VWRM-Pastillero/main/ota/ota.h), [Caídas](Codigos/VWRM-Caidas/CMakeLists.txt) |
-| Puerto MQTT | `1883` (TCP) en Central, Puerta, Inundación, Voz y Pastillero. `8883` (TLS) en Caídas. | [`sdkconfig.defaults` de Central](Codigos/VWRM-Central/sdkconfig.defaults), [`main/Kconfig.projbuild` de Caídas](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
-| Central · muestreo | 10 s para temperatura, humedad y calidad del aire. 2 s para luz y alimentación. | [`main/application/node_manager.c`](Codigos/VWRM-Central/main/application/node_manager.c) |
-| Central · envío periódico de telemetría | 15 s | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Central/main/thingsboard/thingsboard.c) |
-| Puerta · despertar por temporizador | 60 min para revisar credenciales. También despierta al abrirse la puerta. | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) |
-| Inundación · intervalo de despertar | 30 s cuando hay un envío pendiente o sigue el seguimiento de agua | [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
-| Pastillero · plazo para confirmar la toma | 15 min | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
-| Voz · frecuencia de muestreo de audio | 8 kHz | [`main/voice/voice.c`](Codigos/VWRM-Voz/main/voice/voice.c) |
-| Caídas · frecuencia de muestreo del MPU6050 | 100 Hz (una muestra cada 10 ms) | [`main/mpu6050/mpu6050.h`](Codigos/VWRM-Caidas/main/mpu6050/mpu6050.h) |
-| Particiones OTA · Central | `ota_0` y `ota_1`, 1536 KiB cada una | [`partitions.csv`](Codigos/VWRM-Central/partitions.csv) |
-| Particiones OTA · Puerta, Inundación y Pastillero | `ota_0` y `ota_1`, 1856 KiB cada una |[Puerta](Codigos/VWRM-Puerta/partitions.csv), [Inundación](Codigos/VWRM-Inundacion/partitions.csv), [Pastillero](Codigos/VWRM-Pastillero/partitions.csv) |
-| Particiones OTA · Voz y Caídas | `ota_0` y `ota_1`, 1792 KiB cada una | [Voz](Codigos/VWRM-Voz/partitions.csv), [Caídas](Codigos/VWRM-Caidas/partitions.csv) |
-
-**Sensores, actuadores y entradas de medida**
+**Parámetros comunes a los seis nodos**
 
 | Parámetro | Valor configurado | Referencia |
 | --- | --- | --- |
-| Central · Pmod HYGRO | I²C `0x40`, SDA `GPIO21` y SCL `GPIO22` | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
-| Central · iAQ-Core | I²C `0x5A`, SDA `GPIO21` y SCL `GPIO22` | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
-| Central · LDR | Entrada analógica `GPIO34` | [`main/sensors/light_sensor.c`](Codigos/VWRM-Central/main/sensors/light_sensor.c) |
-| Central · pantalla OLED SSD1306 | I²C `0x3C`, SDA `GPIO21` y SCL `GPIO22` | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
-| Central · monitor de alimentación | `GPIO32` para la medida de batería y `GPIO35` para detectar alimentación externa | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
-| Puerta · contacto magnético | Entrada digital `GPIO4`, nivel alto con la puerta abierta | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) , [`main/door/door.h`](Codigos/VWRM-Puerta/main/door/door.h)|
-| Puerta · medida de batería | Entrada analógica `GPIO0` | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) |
-| Inundación · sensor de agua Grove | Entrada digital `GPIO27`, nivel bajo al detectar agua | [`flood_detector.h`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.h), [`flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
-| Inundación · medida de batería | Entrada analógica `GPIO36` | [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
-| Pastillero · pulsador de confirmación | Entrada digital `GPIO9`, activa a nivel bajo | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults), [`main/button/button.c`](Codigos/VWRM-Pastillero/main/button/button.c) |
-| Pastillero · medida de batería | Entrada analógica `GPIO0` | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
-| Voz · micrófono Pmod MIC3 | CS `GPIO27`, reloj `GPIO18` y datos `GPIO19` | [`main/voice/voice.c`](Codigos/VWRM-Voz/main/voice/voice.c) |
-| Caídas · MPU6050 | I²C `0x68` o `0x69` (detección automática), SDA `GPIO4`, SCL `GPIO5` e INT `GPIO3` por defecto | [`main/mpu6050/mpu6050.c`](Codigos/VWRM-Caidas/main/mpu6050/mpu6050.c), [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
-| Caídas · medida de batería | Entrada analógica `GPIO0` si se habilita. Desactivada por defecto. | [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
+| ESP-IDF | 5.3.1 | [`sdkconfig.defaults` de Central](Codigos/VWRM-Central/sdkconfig.defaults), [`sdkconfig.defaults` de Pastillero](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
+| Memoria flash | 4 MB por nodo | [`sdkconfig.defaults` de Central](Codigos/VWRM-Central/sdkconfig.defaults), [`sdkconfig.defaults` de Caídas](Codigos/VWRM-Caidas/sdkconfig.defaults) |
 
+#### 5.4.1. Nodo Central (ESP32-WROOM-32)
+
+| Parámetro | Valor configurado | Referencia |
+| --- | --- | --- |
+| Firmware | `V1.0.1` | [`main/ota/ota.h`](Codigos/VWRM-Central/main/ota/ota.h) |
+| Puerto MQTT | `1883` (TCP) | [`sdkconfig.defaults`](Codigos/VWRM-Central/sdkconfig.defaults) |
+| Muestreo | 10 s para temperatura, humedad y calidad del aire. 2 s para luz y alimentación. | [`main/application/node_manager.c`](Codigos/VWRM-Central/main/application/node_manager.c) |
+| Envío periódico de telemetría | 15 s | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Central/main/thingsboard/thingsboard.c) |
+| Particiones OTA | `ota_0` y `ota_1`, 1536 KiB cada una | [`partitions.csv`](Codigos/VWRM-Central/partitions.csv) |
+| Pmod HYGRO | I²C `0x40`, SDA `GPIO21` y SCL `GPIO22` | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
+| iAQ-Core | I²C `0x5A`, SDA `GPIO21` y SCL `GPIO22` | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
+| LDR | Entrada analógica `GPIO34` | [`main/sensors/light_sensor.c`](Codigos/VWRM-Central/main/sensors/light_sensor.c) |
+| Pantalla OLED SSD1306 | I²C `0x3C`, SDA `GPIO21` y SCL `GPIO22` | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
+| Monitor de alimentación | `GPIO32` para la medida de batería y `GPIO35` para detectar alimentación externa | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
+
+#### 5.4.2. Nodo Caídas (ESP32-C3 SuperMini)
+
+| Parámetro | Valor configurado | Referencia |
+| --- | --- | --- |
+| Firmware | `V4` | [`CMakeLists.txt`](Codigos/VWRM-Caidas/CMakeLists.txt) |
+| Puerto MQTT | `8883` (TLS) | [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
+| Frecuencia de muestreo del MPU6050 | 100 Hz (una muestra cada 10 ms) | [`main/mpu6050/mpu6050.h`](Codigos/VWRM-Caidas/main/mpu6050/mpu6050.h) |
+| Particiones OTA | `ota_0` y `ota_1`, 1792 KiB cada una | [`partitions.csv`](Codigos/VWRM-Caidas/partitions.csv) |
+| MPU6050 | I²C `0x68` o `0x69` (detección automática), SDA `GPIO4`, SCL `GPIO5` e INT `GPIO3` por defecto | [`main/mpu6050/mpu6050.c`](Codigos/VWRM-Caidas/main/mpu6050/mpu6050.c), [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
+| Medida de batería | Entrada analógica `GPIO0` si se habilita. Desactivada por defecto. | [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
+
+#### 5.4.3. Nodo Inundación (ESP32-WROOM-32)
+
+| Parámetro | Valor configurado | Referencia |
+| --- | --- | --- |
+| Firmware | `V3` | [`main/ota/ota.h`](Codigos/VWRM-Inundacion/main/ota/ota.h) |
+| Puerto MQTT | `1883` (TCP) | [`main/Kconfig.projbuild`](Codigos/VWRM-Inundacion/main/Kconfig.projbuild) |
+| Intervalo de despertar | 30 s cuando hay un envío pendiente o sigue el seguimiento de agua. Despertar periódico para consultar el buzón del Central. | [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
+| Particiones OTA | `ota_0` y `ota_1`, 1856 KiB cada una | [`partitions.csv`](Codigos/VWRM-Inundacion/partitions.csv) |
+| Sensor de agua Grove | Entrada digital `GPIO27`, nivel bajo al detectar agua | [`flood_detector.h`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.h), [`flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
+| Medida de batería | Entrada analógica `GPIO36` | [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
+
+#### 5.4.4. Nodo Puerta (ESP32-C3 SuperMini)
+
+| Parámetro | Valor configurado | Referencia |
+| --- | --- | --- |
+| Firmware | `V1.0.7` | [`main/ota/ota.h`](Codigos/VWRM-Puerta/main/ota/ota.h) |
+| Puerto MQTT | `1883` (TCP) | [`main/Kconfig.projbuild`](Codigos/VWRM-Puerta/main/Kconfig.projbuild) |
+| Despertar por temporizador | 60 min para revisar credenciales. También despierta al abrirse la puerta. | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) |
+| Particiones OTA | `ota_0` y `ota_1`, 1856 KiB cada una | [`partitions.csv`](Codigos/VWRM-Puerta/partitions.csv) |
+| Contacto magnético | Entrada digital `GPIO4`, nivel alto con la puerta abierta | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c), [`main/door/door.h`](Codigos/VWRM-Puerta/main/door/door.h) |
+| Medida de batería | Entrada analógica `GPIO0` | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) |
+
+#### 5.4.5. Nodo Voz (ESP32-WROOM-32)
+
+| Parámetro | Valor configurado | Referencia |
+| --- | --- | --- |
+| Firmware | `V1.0.1` | [`main/ota/ota.h`](Codigos/VWRM-Voz/main/ota/ota.h) |
+| Puerto MQTT | `1883` (TCP) | [`main/Kconfig.projbuild`](Codigos/VWRM-Voz/main/Kconfig.projbuild) |
+| Frecuencia de muestreo de audio | 8 kHz | [`main/voice/voice.c`](Codigos/VWRM-Voz/main/voice/voice.c) |
+| Particiones OTA | `ota_0` y `ota_1`, 1792 KiB cada una | [`partitions.csv`](Codigos/VWRM-Voz/partitions.csv) |
+| Micrófono Pmod MIC3 | CS `GPIO27`, reloj `GPIO18` y datos `GPIO19` | [`main/voice/voice.c`](Codigos/VWRM-Voz/main/voice/voice.c) |
+
+#### 5.4.6. Nodo Pastillero (ESP32-C3 SuperMini)
+
+| Parámetro | Valor configurado | Referencia |
+| --- | --- | --- |
+| Firmware | `V2.0.2` | [`main/ota/ota.h`](Codigos/VWRM-Pastillero/main/ota/ota.h) |
+| Puerto MQTT | `1883` (TCP) | [`main/Kconfig.projbuild`](Codigos/VWRM-Pastillero/main/Kconfig.projbuild) |
+| Plazo para confirmar la toma | 15 min | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
+| Particiones OTA | `ota_0` y `ota_1`, 1856 KiB cada una | [`partitions.csv`](Codigos/VWRM-Pastillero/partitions.csv) |
+| Servomotor | PWM en `GPIO4` a 50 Hz, pulsos de 610 a 2440 µs | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults), [`main/servo/servo.c`](Codigos/VWRM-Pastillero/main/servo/servo.c) |
+| Pantalla OLED SSD1306 | I²C `0x3C`, SDA `GPIO5` y SCL `GPIO6` | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults), [`components/ssd1306/ssd1306.h`](Codigos/VWRM-Pastillero/components/ssd1306/ssd1306.h) |
+| LED de estado | Salida digital `GPIO7` | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
+| Pulsador de confirmación | Entrada digital `GPIO9`, activa a nivel bajo | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults), [`main/button/button.c`](Codigos/VWRM-Pastillero/main/button/button.c) |
+| Medida de batería | Entrada analógica `GPIO0` | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
 ## 6. Diseño electrónico y conexiones
 
 ### 6.1. Circuito esquemático
