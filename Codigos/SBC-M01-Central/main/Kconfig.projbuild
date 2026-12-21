@@ -2,19 +2,19 @@ menu "Central node settings (VWRM)"
 
     config VWRM_DEFAULT_WIFI_SSID
         string "Default primary Wi-Fi network name"
-        default "NombreRedWiFi"
+        default ""
         help
             Wi-Fi network name saved to /spiffs/config.txt if the file does not exist.
 
     config VWRM_DEFAULT_WIFI_PASSWORD
         string "Default primary Wi-Fi password"
-        default "PasswordWiFi"
+        default ""
         help
             Default Wi-Fi network password.
 
     config VWRM_DEFAULT_TB_TOKEN
         string "Default ThingsBoard device token"
-        default "AccessTokenThingsBoardNodo1"
+        default ""
         help
             Access token for the central node in ThingsBoard Cloud.
 

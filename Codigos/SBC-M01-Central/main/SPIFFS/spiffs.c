@@ -34,7 +34,7 @@ static void write_default_configuration(void) {
     fprintf(configuration_file, "TOKEN: %s\n", CONFIG_VWRM_DEFAULT_TB_TOKEN);
     fprintf(configuration_file, "PIN: %s\n", CONFIG_VWRM_DEFAULT_SECURITY_PIN);
     fprintf(configuration_file, "AP_SSID: %s\n", FALLBACK_ACCESS_POINT_NAME);
-    fprintf(configuration_file, "AP_PSWD: %s\n", FALLBACK_ACCESS_POINT_PASSWORD);
+    fputs("AP_PSWD:\n", configuration_file);
 
     fclose(configuration_file);
     ESP_LOGI(LOG_SOURCE, "Configuracion inicial escrita en %s", CONFIGURATION_FILE_PATH);
@@ -226,8 +226,7 @@ bool read_access_point_configuration(char *access_point_network_name, char *acce
         access_point_network_name[MAXIMUM_NETWORK_NAME_LENGTH - 1] = '\0';
     }
     if (access_point_password) {
-        strncpy(access_point_password, FALLBACK_ACCESS_POINT_PASSWORD, MAXIMUM_PASSWORD_LENGTH - 1);
-        access_point_password[MAXIMUM_PASSWORD_LENGTH - 1] = '\0';
+        access_point_password[0] = '\0';
     }
 
     FILE *file = fopen(CONFIGURATION_FILE_PATH, "r");

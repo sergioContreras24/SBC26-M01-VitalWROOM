@@ -1186,16 +1186,25 @@ static void configure_software_access_point_interface(void) {
     char access_point_password_value[MAXIMUM_PASSWORD_LENGTH] = {0};
     read_access_point_configuration(access_point_network_name, access_point_password_value);
 
+    size_t password_length = strlen(access_point_password_value);
+    if (password_length < 8 || password_length > 63) {
+        ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+        access_point_active = false;
+        ESP_LOGI(LOG_SOURCE, "SoftAP desactivado hasta recibir una clave WPA2");
+        return;
+    }
+
     wifi_config_t access_point_configuration = {0};
-    strncpy((char *)access_point_configuration.ap.ssid, access_point_network_name,
-            sizeof(access_point_configuration.ap.ssid) - 1);
-    access_point_configuration.ap.ssid_len = strlen(access_point_network_name);
+    size_t ssid_length = strlen(access_point_network_name);
+    memcpy(access_point_configuration.ap.ssid, access_point_network_name, ssid_length);
+    access_point_configuration.ap.ssid_len = ssid_length;
     strncpy((char *)access_point_configuration.ap.password, access_point_password_value,
             sizeof(access_point_configuration.ap.password) - 1);
     access_point_configuration.ap.channel = FALLBACK_ACCESS_POINT_CHANNEL;
     access_point_configuration.ap.max_connection = FALLBACK_ACCESS_POINT_MAXIMUM_CONNECTIONS;
     access_point_configuration.ap.authmode = WIFI_AUTH_WPA2_PSK;
 
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &access_point_configuration));
     access_point_active = true;
     ESP_LOGI(LOG_SOURCE, "SoftAP '%s' activo en modo hibrido WIFI_MODE_APSTA (192.168.4.1)",
@@ -1264,7 +1273,6 @@ void wifi_initialize(void) {
 }
 
 void wifi_configure_station(void) {
-    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
     configure_software_access_point_interface();
 }
 
@@ -1303,7 +1311,7 @@ void wifi_start_with_saved_configuration(void) {
         wifi_set_station_credentials(saved_network_name, saved_network_password);
         wifi_start();
     } else {
-        ESP_LOGW(LOG_SOURCE, "Sin credenciales WiFi principales. Operando solo con SoftAP y modo bateria...");
+        ESP_LOGW(LOG_SOURCE, "Sin WiFi principal. Introduzca las credenciales por Bluetooth");
         power_monitor_set_software_battery_mode(true);
         wifi_start();
     }

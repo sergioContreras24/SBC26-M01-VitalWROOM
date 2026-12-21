@@ -5,11 +5,13 @@
 #include "esp_bt.h"
 #include "esp_bt_main.h"
 #include "esp_gap_ble_api.h"
+#include "esp_gatt_common_api.h"
 #include "esp_gatts_api.h"
 #include "esp_system.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "spiffs.h"
+#include "wifi.h"
 #include "BLE.h"
 
 static const char *LOG_SOURCE = "BLUETOOTH_CENTRAL";
@@ -136,6 +138,31 @@ static void handle_profile_event(esp_gatts_cb_event_t event, esp_gatt_if_t serve
                 break;
             }
 
+            if (second_field != NULL && strncmp(second_field, "AP:", 3) == 0) {
+                const char *access_point_name = second_field + 3;
+                const char *access_point_password = strtok(NULL, "");
+                size_t password_length = access_point_password != NULL ? strlen(access_point_password) : 0;
+                esp_gatt_status_t status = ESP_GATT_INVALID_ATTR_LEN;
+                if (strlen(access_point_name) < MAXIMUM_NETWORK_NAME_LENGTH &&
+                    access_point_name[0] != ' ' && password_length >= 8 && password_length <= 63 &&
+                    access_point_password[0] != ' ' && strchr(access_point_password, ';') == NULL) {
+                    if (access_point_name[0] == '\0') {
+                        access_point_name = FALLBACK_ACCESS_POINT_NAME;
+                    }
+                    status = write_access_point_configuration(access_point_name, access_point_password)
+                                 ? ESP_GATT_OK
+                                 : ESP_GATT_ERROR;
+                }
+
+                esp_ble_gatts_send_response(server_interface, parameter->write.conn_id,
+                                            parameter->write.trans_id, status, NULL);
+                if (status == ESP_GATT_OK) {
+                    vTaskDelay(pdMS_TO_TICKS(500));
+                    esp_restart();
+                }
+                break;
+            }
+
             char normalized_node[20];
             if (second_field != NULL &&
                 normalize_node_identifier(second_field, normalized_node, sizeof(normalized_node))) {
@@ -247,6 +274,7 @@ void bluetooth_server_initialize(void) {
     ESP_ERROR_CHECK(esp_ble_gatts_register_callback(handle_server_event));
     ESP_ERROR_CHECK(esp_ble_gap_register_callback(handle_advertising_event));
     ESP_ERROR_CHECK(esp_ble_gatts_app_register(APPLICATION_IDENTIFIER));
+    ESP_ERROR_CHECK(esp_ble_gatt_set_local_mtu(185));
 
     bluetooth_active = true;
     ESP_LOGI(LOG_SOURCE, "Servidor Bluetooth VWRM_Central activo");
