@@ -53,7 +53,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 ## 3. Prototipo final
 
 ![Prototipo final](docs/img/prototipo-final.png)
-*Figura 3. Prototipo final*
+*Figura 3. Prototipo Final (6 nodos) Vital-WROOM*
 
 ## 4. Lista de componentes (Bill of Materials, BOM)
 
