@@ -693,4 +693,66 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 | Jorge Sánchez Campelo | 20 | 5 | | 57 | |
 | **Total** | 22 | 5 | | 57| |
 
-## 11. Especificar versiones de software y librerías utilizadas
+## 11. Versiones de software y librerías utilizadas
+
+**Versión del software:** ESP-IDF **5.3.1**. **IDE:** Espressif-IDE (Eclipse CDT, versión sin registrar). [Configuración de ESP-IDF](Codigos/SBC-M01-Central/sdkconfig)
+
+### 11.1. Nodo Central
+
+**Librerías utilizadas**
+
+- **ESP-MQTT y cJSON** para telemetría, atributos y comandos de ThingsBoard. [`mqtt.c`](Codigos/SBC-M01-Central/main/MQTT/mqtt.c)
+- **ESP Wi-Fi, servidor HTTP y lwIP** para la conexión al router, el punto de acceso y el portal con el buzón de credenciales. [`wifi.c`](Codigos/SBC-M01-Central/main/WIFI/wifi.c)
+- **Bluedroid (BLE)** para el aprovisionamiento. [`BLE.c`](Codigos/SBC-M01-Central/main/BLE/BLE.c)
+- **Controlador I²C y SSD1306** para los sensores ambientales y la pantalla OLED. **ADC** para luz y alimentación. [`configuration.c`](Codigos/SBC-M01-Central/main/configuration/configuration.c), [`OLED.c`](Codigos/SBC-M01-Central/main/DISPLAY/OLED.c), [`light_sensor.c`](Codigos/SBC-M01-Central/main/SENSORS/light_sensor.c), [`power_monitor.c`](Codigos/SBC-M01-Central/main/SENSORS/power_monitor.c)
+- **FreeRTOS** para las tareas del nodo, **NVS y SPIFFS** para la inicialización de la memoria persistente y **ESP HTTPS OTA** para actualizar el firmware. [`node_manager.c`](Codigos/SBC-M01-Central/main/Application/node_manager.c), [`configuration.c`](Codigos/SBC-M01-Central/main/configuration/configuration.c), [`OTA.c`](Codigos/SBC-M01-Central/main/OTA/OTA.c)
+
+### 11.2. Nodo Puerta
+
+**Librerías utilizadas**
+
+- **ESP-MQTT y cJSON** para comunicar el estado de la puerta y la batería a ThingsBoard. [`MQTT.c`](Codigos/Door_Node/main/MQTT/MQTT.c)
+- **ESP Wi-Fi** para la red principal y la conexión al punto de acceso de Central. **Cliente HTTP y lwIP** para consultar el buzón. [`WiFi.c`](Codigos/Door_Node/main/WIFI/WiFi.c), [`mailbox.c`](Codigos/Door_Node/main/Mailbox/mailbox.c)
+- **Bluedroid (BLE)** para el aprovisionamiento. [`ble.c`](Codigos/Door_Node/main/BLE/ble.c)
+- **GPIO, ADC, FreeRTOS y ESP Sleep** para leer el contacto, medir la batería y gestionar el sueño profundo. [`door_sensor.c`](Codigos/Door_Node/main/DoorSensor/door_sensor.c)
+- **NVS, SPIFFS y ESP HTTPS OTA** para inicializar el almacenamiento y actualizar el firmware. [`configuration.c`](Codigos/Door_Node/main/Configuration/configuration.c), [`OTA.c`](Codigos/Door_Node/main/OTA/OTA.c)
+
+### 11.3. Nodo Inundación
+
+**Librerías utilizadas**
+
+- **ESP-MQTT y cJSON** para publicar el estado del sensor de agua y la batería. [`MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c)
+- **ESP Wi-Fi, Bluedroid (BLE) y servidor HTTP** para la conexión de red y el aprovisionamiento. [`WiFi.c`](Codigos/SBC-M01-Flood/main/WIFI/WiFi.c), [`ble.c`](Codigos/SBC-M01-Flood/main/BLE/ble.c), [`provisioning.c`](Codigos/SBC-M01-Flood/main/Provisioning/provisioning.c)
+- **GPIO, RTC IO, ADC, FreeRTOS y ESP Sleep** para leer el sensor, medir la batería y programar el despertar del nodo. [`flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c)
+- **NVS y SPIFFS** para guardar la configuración de respaldo y montar el sistema de archivos. [`WiFi.c`](Codigos/SBC-M01-Flood/main/WIFI/WiFi.c), [`configuration.c`](Codigos/SBC-M01-Flood/main/Configuration/configuration.c)
+- **ESP HTTPS OTA** para actualizar el firmware. [`OTA.c`](Codigos/SBC-M01-Flood/main/OTA/OTA.c)
+
+### 11.4. Nodo Voz
+
+**Librerías utilizadas**
+
+- **Controlador I²S y FreeRTOS** para capturar audio del Pmod MIC3 y pasar los eventos entre tareas. **Módulo de reconocimiento de voz del proyecto** para clasificar los comandos. [`voice.c`](Codigos/SBC26-M01-Voice/main/Voice/voice.c), [`voice_recognition.c`](Codigos/SBC26-M01-Voice/main/Voice/voice_recognition.c)
+- **ESP-MQTT y cJSON** para enviar los eventos de voz a ThingsBoard. [`MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c)
+- **ESP Wi-Fi, Bluedroid (BLE) y servidor HTTP** para la conexión de red y el aprovisionamiento. [`WiFi.c`](Codigos/SBC26-M01-Voice/main/WiFi/WiFi.c), [`ble.c`](Codigos/SBC26-M01-Voice/main/BLE/ble.c), [`provisioning.c`](Codigos/SBC26-M01-Voice/main/Provisioning/provisioning.c)
+- **NVS y SPIFFS** para guardar los datos de reconocimiento y montar el sistema de archivos. [`voice.c`](Codigos/SBC26-M01-Voice/main/Voice/voice.c), [`configuration.c`](Codigos/SBC26-M01-Voice/main/Configuration/configuration.c)
+- **ESP HTTPS OTA** para actualizar el firmware. [`OTA.c`](Codigos/SBC26-M01-Voice/main/OTA/OTA.c)
+
+### 11.5. Nodo Pastillero
+
+**Librerías utilizadas**
+
+- **ESP-MQTT y cJSON** para la telemetría de las tomas y los comandos de ThingsBoard. [`thingsboard.c`](Codigos/VWRM-Pastillero/main/thingsboard/thingsboard.c)
+- **ESP Wi-Fi, cliente HTTP y lwIP** para conectarse a la red y consultar el buzón. **Bluedroid (BLE)** para el aprovisionamiento. [`wifi.c`](Codigos/VWRM-Pastillero/main/wifi/wifi.c), [`mailbox.c`](Codigos/VWRM-Pastillero/main/mailbox/mailbox.c), [`ble.c`](Codigos/VWRM-Pastillero/main/ble/ble.c)
+- **LEDC (PWM)** para accionar el servo y **SSD1306 por I²C** para la pantalla. [`servo.c`](Codigos/VWRM-Pastillero/main/servo/servo.c), [`oled.c`](Codigos/VWRM-Pastillero/main/oled/oled.c)
+- **GPIO, ADC y FreeRTOS** para el pulsador, el LED, la lectura de la batería y la coordinación de la dispensación. [`button.c`](Codigos/VWRM-Pastillero/main/button/button.c), [`led.c`](Codigos/VWRM-Pastillero/main/led/led.c), [`battery.c`](Codigos/VWRM-Pastillero/main/battery/battery.c), [`pill_dispenser.c`](Codigos/VWRM-Pastillero/main/pill_dispenser/pill_dispenser.c)
+- **NVS, SPIFFS y ESP HTTPS OTA** para la inicialización de la memoria, el almacenamiento local y las actualizaciones. [`initialization.c`](Codigos/VWRM-Pastillero/main/initialization/initialization.c), [`storage.c`](Codigos/VWRM-Pastillero/main/storage/storage.c), [`ota.c`](Codigos/VWRM-Pastillero/main/ota/ota.c)
+
+### 11.6. Nodo Caídas
+
+**Librerías utilizadas**
+
+- **Controlador I²C y controlador MPU6050 del proyecto** para adquirir aceleración y giro. **GPIO y FreeRTOS** para gestionar la interrupción del sensor y las tareas de detección. [`mpu6050.c`](Codigos/SBC26-M01-Fall/main/MPU6050/mpu6050.c), [`fall_detector.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_detector.c)
+- **ESP-MQTT, cJSON y Mbed TLS** para enviar alertas a ThingsBoard por MQTT sobre TLS. [`MQTT.c`](Codigos/SBC26-M01-Fall/main/MQTT/MQTT.c), [`main/CMakeLists.txt`](Codigos/SBC26-M01-Fall/main/CMakeLists.txt)
+- **ESP Wi-Fi, Bluedroid (BLE) y servidor HTTP** para la conexión de red y el aprovisionamiento. [`WiFi.c`](Codigos/SBC26-M01-Fall/main/WiFi/WiFi.c), [`ble.c`](Codigos/SBC26-M01-Fall/main/BLE/ble.c), [`provisioning.c`](Codigos/SBC26-M01-Fall/main/Provisioning/provisioning.c)
+- **NVS y SPIFFS** para conservar alertas pendientes y montar el sistema de archivos. [`fall_alerts.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_alerts.c), [`configuration.c`](Codigos/SBC26-M01-Fall/main/Configuration/configuration.c)
+- **ADC** para la medición opcional de batería y **ESP HTTPS OTA** para actualizar el firmware. [`battery.c`](Codigos/SBC26-M01-Fall/main/Battery/battery.c), [`OTA.c`](Codigos/SBC26-M01-Fall/main/OTA/OTA.c)
