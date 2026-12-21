@@ -357,9 +357,11 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | ↳ Alarmas y reglas | Sí | Cadenas de reglas para alarmas leves y graves en ThingsBoard. Evidencias en el apartado 8.2. |
 | Punto de acceso para configurar Wi‑Fi u otros parámetros | Sí | Central mantiene un SoftAP y un portal web para configurar su conexión y dejar credenciales pendientes para los nodos compatibles. Véase el apartado 8.1. |
 | Telegram unidireccional | Sí | El bot envía avisos automáticos de los nodos cuando se activan sus reglas de alarma en ThingsBoard. Véase el apartado 8.3. |
-| Telegram bidireccional | Sí | El usuario envía `/estado` y el bot responde con las instrucciones para elegir un nodo o consultarlo mediante `/info`. Véase la captura del apartado 8.3. || Bluetooth | Sí | Aprovisionamiento por BLE. Central también puede recibir y dejar en cola las credenciales de un satélite para que las consulte al conectarse. |
+| Telegram bidireccional | Sí | El usuario envía /estado y el bot responde con las instrucciones para elegir un nodo o consultarlo mediante /info. Véase la captura del apartado 8.3. |
+| Bluetooth | Sí | Los seis nodos incluyen un servidor BLE protegido con PIN para introducir la red Wi‑Fi, la contraseña y el token de ThingsBoard, cambiar el PIN y configurar el punto de acceso de respaldo. Central también puede recibir y dejar en cola las credenciales de un satélite para que las consulte al conectarse. Véase el apartado 8.1. |
 | Actualización remota de firmware (OTA) | Sí | Cliente OTA en los seis firmwares. En el apartado 8.4 se distingue el mecanismo de activación que implementa cada nodo y el estado del rollback. |
 | Estrategias de ahorro de consumo | Sí | Sueño profundo en Puerta e Inundación, sueño ligero cuando se cumplen las condiciones de cada nodo, y gestión de CPU, radio o actuadores según el caso. Véase el apartado 8.5. |
+
 
 ### 8.0. Trazabilidad de los retos en el código fuente
 
@@ -376,6 +378,7 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
 | OTA | Comprueba versión y URL al conectar y mediante RPC. También tiene una comprobación diaria. | [`main/application/node_manager.c`](Codigos/VWRM-Central/main/application/node_manager.c), [`main/ota/ota.c`](Codigos/VWRM-Central/main/ota/ota.c) |
 | Bajo consumo | Perfil de CPU según fuente y atenuación o apagado de OLED en oscuridad sin avisos. | [`main/sensors/power_monitor.c`](Codigos/VWRM-Central/main/sensors/power_monitor.c), [`main/display/oled.c`](Codigos/VWRM-Central/main/display/oled.c) |
+| Bluetooth | Servidor BLE protegido con PIN para configurar su conexión y dejar en el buzón las credenciales de los satélites. | [main/ble/ble.c](Codigos/VWRM-Central/main/ble/ble.c) |
 
 #### 8.0.2. Nodo Caídas (ESP32-C3 SuperMini)
 
@@ -389,6 +392,7 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
 | OTA | Descarga HTTPS, validación de la imagen y comprobación del MPU6050 antes de confirmar el arranque. | [`main/ota/ota.c`](Codigos/VWRM-Caidas/main/ota/ota.c) |
 | Bajo consumo | Sueño ligero automático, escalado de CPU e interrupción de movimiento del MPU6050. | [`main/power_management/power_management.c`](Codigos/VWRM-Caidas/main/power_management/power_management.c), [`main/fall_detection/fall_detector.c`](Codigos/VWRM-Caidas/main/fall_detection/fall_detector.c) |
+| Bluetooth | Servidor BLE `VWRM_Caidas` protegido con PIN, activo mientras el nodo funciona. Permite introducir Wi‑Fi y token, cambiar el PIN y configurar el AP de respaldo. | [`main/ble/ble.c`](Codigos/VWRM-Caidas/main/ble/ble.c) |
 
 #### 8.0.3. Nodo Inundación (ESP32-WROOM-32)
 
@@ -402,6 +406,7 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
 | OTA | Procesa automáticamente versión y URL compartidas al conectarse o al recibir una actualización de atributos. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Inundacion/main/thingsboard/thingsboard.c), [`main/ota/ota.c`](Codigos/VWRM-Inundacion/main/ota/ota.c) |
 | Bajo consumo | Sueño profundo con despertar por GPIO27 en seco, temporizador de 30 s si queda un cambio pendiente o sigue el seguimiento de agua y despertar periódico para consultar el buzón del Central. | [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
+| Bluetooth | Servidor BLE `VWRM_Inundacion` protegido con PIN. Se activa al conectar la alimentación y se apaga antes de entrar en sueño profundo. Permite introducir Wi‑Fi y token, cambiar el PIN y configurar el AP de respaldo. | [`main/ble/ble.c`](Codigos/VWRM-Inundacion/main/ble/ble.c) |
 
 #### 8.0.4. Nodo Puerta (ESP32-C3 SuperMini)
 
@@ -416,7 +421,7 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
 | OTA | Usa atributos propios del nodo y responde al RPC `start_ota` cuando MQTT está conectado. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Puerta/main/thingsboard/thingsboard.c), [`main/ota/ota.c`](Codigos/VWRM-Puerta/main/ota/ota.c)|
 | Bajo consumo | Sueño profundo al cerrar, con despertar por apertura o cada 60 min para revisar credenciales. | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c),  [`sdkconfig`](Codigos/VWRM-Puerta/sdkconfig.defaults) |
-
+| Bluetooth | Servidor BLE `VWRM_Puerta` protegido con PIN. El nodo espera a que termine una sesión BLE activa antes de volver a sueño profundo. Permite introducir Wi‑Fi y token, cambiar el PIN y configurar el AP de respaldo. | [`main/ble/ble.c`](Codigos/VWRM-Puerta/main/ble/ble.c) |
 #### 8.0.5. Nodo Voz (ESP32-WROOM-32)
 
 | Funcionalidad | Implementación documentada | Evidencia |
@@ -429,6 +434,7 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
 | OTA | Lee versión y URL de ThingsBoard. La instalación puede aplazarse mientras haya una toma pendiente. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Voz/main/thingsboard/thingsboard.c), [`main/ota/ota.c`](Codigos/VWRM-Voz/main/ota/ota.c) |
 | Bajo consumo | CPU entre 40 y 80 MHz, sueño ligero automático cuando el sistema puede entrar en reposo y ahorro de radio Wi‑Fi. | [`main/power_management/power_management.c`](Codigos/VWRM-Voz/main/power_management/power_management.c), [`sdkconfig.defaults`](Codigos/VWRM-Voz/sdkconfig.defaults) |
+| Bluetooth | Servidor BLE `VWRM_Voz` protegido con PIN, activo mientras el nodo funciona. Permite introducir Wi‑Fi y token, cambiar el PIN y configurar el AP de respaldo. | [`main/ble/ble.c`](Codigos/VWRM-Voz/main/ble/ble.c) |
 
 #### 8.0.6. Nodo Pastillero (ESP32-C3 SuperMini)
 
@@ -442,6 +448,7 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
 | OTA | Cliente OTA con particiones alternas, certificado y rollback configurado. | [`main/ota/ota.c`](Codigos/VWRM-Pastillero/main/ota/ota.c), [`partitions.csv`](Codigos/VWRM-Pastillero/partitions.csv), [`main/server_certs/ca_cert.pem`](Codigos/VWRM-Pastillero/main/server_certs/ca_cert.pem), [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
 | Bajo consumo | Ahorro de radio Wi‑Fi, apagado automático de BLE y PWM del servo a cero en reposo. | [`main/wifi/wifi.c`](Codigos/VWRM-Pastillero/main/wifi/wifi.c), [`main/ble/ble.c`](Codigos/VWRM-Pastillero/main/ble/ble.c), [`main/servo/servo.c`](Codigos/VWRM-Pastillero/main/servo/servo.c) |
+| Bluetooth | Servidor BLE protegido con PIN. Se apaga a los 5 min si la red principal está disponible y el teléfono desconectado. Se reactiva con una pulsación de 3 s o al perder la red principal. | [`main/ble/ble.c`](Codigos/VWRM-Pastillero/main/ble/ble.c) |
 
 ### 8.1. Punto de acceso y configuración
 
