@@ -1,0 +1,128 @@
+menu "Fall detection node settings"
+
+	menu "MPU6050 (ESP32-C3 SuperMini)"
+
+		config CAIDA_MPU_SDA_GPIO
+			int "Serial data pin"
+			range 0 21
+			default 4
+
+		config CAIDA_MPU_SCL_GPIO
+			int "Serial clock pin"
+			range 0 21
+			default 5
+
+		config CAIDA_MPU_INT_HABILITADA
+			bool "Wake on a motion interrupt from the sensor"
+			default y
+			help
+				Connect the MPU6050 interrupt output to the selected pin. If you have only connected
+				the data and clock lines, disable this setting to check the sample queue periodically.
+
+		config CAIDA_MPU_INT_GPIO
+			int "Interrupt input pin"
+			range 0 21
+			default 3
+			depends on CAIDA_MPU_INT_HABILITADA
+
+	endmenu
+
+	menu "ThingsBoard"
+
+		config THINGSBOARD_URI
+			string "Message broker address"
+			default "mqtts://mqtt.eu.thingsboard.cloud:8883"
+			help
+				Address of the broker. The device token is stored in flash storage
+				and can be changed over Bluetooth over Bluetooth.
+
+	endmenu
+
+	menu "Security and Central mailbox"
+
+		config INITIAL_CAREGIVER_PIN
+			string "Initial caregiver PIN (first boot only)"
+			default "1234"
+			help
+				It is stored in SPIFFS only if no PIN exists yet. Change it afterwards through
+				Bluetooth with PIN;NEWPIN:new_pin. It is not compared with any constant in the firmware.
+
+		config BACKUP_ACCESS_POINT_SSID
+			string "Default SSID of the Central backup access point"
+			default "VWRM_Central_AP"
+			help
+				The password is never part of the firmware: it is stored in SPIFFS
+				through Bluetooth (PIN;AP;ssid;password).
+
+		config MAILBOX_POLL_INTERVAL_MIN
+			int "Minutes between checks of the Central mailbox"
+			range 5 1440
+			default 60
+			help
+				The node asks the Central if it left new credentials for it.
+
+	endmenu
+
+	menu "Power management"
+
+		config AHORRO_LIGHT_SLEEP
+			bool "Automatic light sleep"
+			default y
+			help
+				The processor sleeps between tasks and wakes on an MPU6050 interrupt,
+				a backup sample queue check, or a radio event.
+				A USB connection to a computer keeps the console available.
+
+		config AHORRO_CPU_MAX_MHZ
+			int "Maximum processor frequency (MHz)"
+			range 40 160
+			default 80
+			help
+				Half of the ESP32-C3 maximum of 160 MHz.
+
+		config AHORRO_CPU_MIN_MHZ
+			int "Minimum processor frequency (MHz)"
+			range 10 80
+			default 40
+			help
+				Frequency used when no tasks need a higher processor speed.
+
+	endmenu
+
+	menu "Battery and supply voltage"
+
+		config BATERIA_HABILITADA
+			bool "Measure the battery voltage with the analog converter"
+			default n
+			help
+				Connect a 2:1 divider (two 1 megohm resistors) between battery positive and ground.
+				Connect its midpoint to the selected pin and a 100 nanofarad capacitor to ground.
+				If the pin is left unconnected under USB power, no reading is sent.
+
+		config BATERIA_GPIO
+			int "Voltage divider input (analog converter 1, pin 0 to 4)"
+			range 0 4
+			default 0
+			depends on BATERIA_HABILITADA
+
+		config BATERIA_MV_MIN
+			int "Empty battery voltage (millivolts)"
+			default 3300
+			depends on BATERIA_HABILITADA
+
+		config BATERIA_MV_MAX
+			int "Full battery voltage (millivolts)"
+			default 4200
+			depends on BATERIA_HABILITADA
+
+		config BATERIA_PERIODO_MIN
+			int "Minutes between battery readings and reports"
+			range 1 1440
+			default 10
+			depends on BATERIA_HABILITADA
+			help
+				Battery voltage changes slowly. Infrequent readings let the processor and radio sleep.
+
+	endmenu
+
+endmenu
