@@ -371,14 +371,14 @@ Carpeta `Door_Node` del ZIP definitivo.
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
-| Sensores | Contacto magnético en GPIO4 y medición de batería por ADC. | `main/DoorSensor/door_sensor.h`, `main/DoorSensor/door_sensor.c` |
-| Red / comunicaciones entre nodos | Consulta y confirma credenciales en el buzón de Central. Con el router caído intenta el SoftAP de Central en modo estación. | `main/WIFI/WiFi.c`, `main/Mailbox/mailbox.c` |
-| IoT | Arranca MQTT por la red principal y publica apertura, franja nocturna y batería. | `main/MQTT/MQTT.c` |
-| Paneles y reglas | El estado `puerta` y la marca `horario_nocturno` están disponibles para las reglas de ThingsBoard. | `main/MQTT/MQTT.c`, [Figura 8.6](docs/img/thingsboard-alarmas.png) |
-| Access Point | Utiliza como cliente el SoftAP de Central. El servidor de configuración local opcional de Puerta está desactivado en el ZIP. | `main/WIFI/WiFi.c`, `sdkconfig` |
+| Sensores | Contacto magnético en GPIO4 y medición de batería por ADC. | [`main/door/door.h`](Codigos/VWRM-Puerta/main/door/door.h), [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) |
+| Red / comunicaciones entre nodos | Consulta y confirma credenciales en el buzón de Central. Con el router caído intenta el SoftAP de Central en modo estación. | [`main/wifi/wifi.h`](Codigos/VWRM-Puerta/main/wifi/wifi.h), [`main/mailbox/mailbox.h`](Codigos/VWRM-Puerta/main/mailbox/mailbox.h) |
+| IoT | Arranca MQTT por la red principal y publica apertura, franja nocturna y batería. | [`main/thingsboard/thingsboard.h`](Codigos/VWRM-Puerta/main/thingsboard/thingsboard.h) |
+| Paneles y reglas | El estado `puerta` y la marca `horario_nocturno` están disponibles para las reglas de ThingsBoard. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Puerta/main/thingsboard/thingsboard.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
+| Access Point | Utiliza como cliente el SoftAP de Central. El servidor de configuración local opcional de Puerta está desactivado en el ZIP. | [`main/wifi/wifi.c`](Codigos/VWRM-Puerta/main/wifi/wifi.c), [`sdkconfig`](Codigos/VWRM-Puerta/sdkconfig.defaults) |
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
-| OTA | Usa atributos propios del nodo y responde al RPC `start_ota` cuando MQTT está conectado. | `main/MQTT/MQTT.c`, `main/OTA/OTA.c` |
-| Bajo consumo | Sueño profundo al cerrar, con despertar por apertura o cada 60 min para revisar credenciales. | `main/DoorSensor/door_sensor.c`, `sdkconfig` |
+| OTA | Usa atributos propios del nodo y responde al RPC `start_ota` cuando MQTT está conectado. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Puerta/main/thingsboard/thingsboard.c), [`main/ota/ota.c`](Codigos/VWRM-Puerta/main/ota/ota.c)|
+| Bajo consumo | Sueño profundo al cerrar, con despertar por apertura o cada 60 min para revisar credenciales. | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c),  [`sdkconfig`](Codigos/VWRM-Puerta/sdkconfig.defaults) |
 
 #### 8.0.5. Nodo Voz (ESP32-WROOM-32)
 
@@ -496,7 +496,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 | Característica | Implementación |
 | :--- | :--- |
 | Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
-| URL o repositorio del firmware | [Binario de Caídas]([https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/caida/app-template.bin](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/caida/SBC26-M01-Caida.bin) |
+| URL o repositorio del firmware | [´Binario de Caídas´]([https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/caida/app-template.bin](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/caida/SBC26-M01-Caida.bin) |
 | Protocolo de descarga | HTTPS para la URL documentada. |
 | Actualización automática periódica | No |
 | Frecuencia u horario de comprobación | Al establecer la sesión MQTT. |
@@ -568,7 +568,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 | Característica | Implementación |
 | :--- | :--- |
 | Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
-| URL o repositorio del firmware | [Binario de Pastillero]([https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/pastillero/app-template.bin](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/blob/main/pastillero/SBC26-M01-Pastillero.bin) |
+| URL o repositorio del firmware | [´Binario de Pastillero´]([https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/pastillero/app-template.bin](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/blob/main/pastillero/SBC26-M01-Pastillero.bin) |
 | Protocolo de descarga | HTTPS para la URL documentada. |
 | Actualización automática periódica | No |
 | Frecuencia u horario de comprobación | Al establecer la sesión MQTT en la red principal. |
@@ -607,7 +607,7 @@ En reposo entra en sueño profundo. Con el sensor seco puede despertar al recibi
 
 Espera a que la puerta se cierre y a que termine una sesión BLE activa antes de volver a sueño profundo. Despierta al abrirse el contacto o, con el valor entregado, al llegar el temporizador de 60 min para revisar credenciales.
 
-**Evidencia en el código.** `main/DoorSensor/door_sensor.c`, `sdkconfig`.
+**Evidencia en el código.** [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c),  [`sdkconfig`](Codigos/VWRM-Puerta/sdkconfig.defaults).
 
 #### 8.5.5. Nodo Voz (ESP32-WROOM-32)
 
