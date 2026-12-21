@@ -730,11 +730,11 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 
 | Alumno | Laboratorio | Laboratorios extra | Trabajo propio | Trabajo telemático | Total (h) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Sergio Contreras Álvarez | 22 | 5 | | 57 | |
-| Yasser M'harek M'harek | 20 | 5 | | 57 | |
-| Diego Pirajno Muñoz | 20| 5 | | 57 | |
-| Jorge Sánchez Campelo | 20 | 5 | | 57 | |
-| **Total** | 22 | 5 | | 57| |
+| Sergio Contreras Álvarez | 22 | 5 |70 | 57 |154 |
+| Yasser M'harek M'harek | 20 | 5 |67 | 57 |149 |
+| Diego Pirajno Muñoz | 20| 5 |62 | 57 | 144|
+| Jorge Sánchez Campelo | 20 | 5 | 65| 57 |147 |
+| **Total** | 22 | 5 |264 | 57|594 |
 
 ## 11. Versiones de software y librerías utilizadas
 
