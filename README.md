@@ -479,7 +479,7 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 
 | Componente | Cantidad | Origen | Coste unitario real (€) | Importe pagado (€) | Reposición estimada (€) |
 | :--- | ---: | :--- | ---: | ---: | ---: |
-| ESP32-WROOM-32 | 3 | Inventario SBC (2) / Sergio Contreras Álvarez (1) | 5,90 € | 0,00 € | 17,70 € |
+| ESP32-WROOM-32 | 3 | Inventario SBC (2) / Sergio Contreras Álvarez (1) | 5,90 € | 5,90 € | 17,70 € |
 | ESP32-C3 SuperMini | 3 | Jorge Sánchez Campelo | 3,40 € | 0,00 € | 10,20 € |
 | Pmod HYGRO (HDC1080) | 1 | Inventario SBC | 19,50 € | 0,00 € | 19,50 € |
 | iAQ-Core P | 1 | Inventario SBC | 22,95 € | 0,00 € | 21,20 € |
