@@ -1,0 +1,2885 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:Blocks="http://www.eclipse.org/papyrus/sysml/1.4/SysML/Blocks" xmlns:Allocations="http://www.eclipse.org/papyrus/sysml/1.4/SysML/Allocations" xmlns:ConstraintBlocks="http://www.eclipse.org/papyrus/sysml/1.4/SysML/ConstraintBlocks" xmlns:PortsAndFlows="http://www.eclipse.org/papyrus/sysml/1.4/SysML/PortsAndFlows">
+  <uml:Model name="Vital WROOM" xmi:id="_modelo">
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_vw0">
+      <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML" xmi:type="ecore:EAnnotation" xmi:id="_vw1">
+        <references href="http://www.eclipse.org/papyrus/sysml/1.4/SysML#/" xmi:type="ecore:EPackage" />
+      </eAnnotations>
+      <appliedProfile href="pathmap://SysML14_PROFILES/SysML.profile.uml#SysML" xmi:type="uml:Profile" />
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_vw2">
+      <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML" xmi:type="ecore:EAnnotation" xmi:id="_vw3">
+        <references href="http://www.eclipse.org/papyrus/sysml/1.4/SysML#//blocks" xmi:type="ecore:EPackage" />
+      </eAnnotations>
+      <appliedProfile href="pathmap://SysML14_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Blocks" xmi:type="uml:Profile" />
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_vw4">
+      <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML" xmi:type="ecore:EAnnotation" xmi:id="_vw5">
+        <references href="http://www.eclipse.org/papyrus/sysml/1.4/SysML#//allocations" xmi:type="ecore:EPackage" />
+      </eAnnotations>
+      <appliedProfile href="pathmap://SysML14_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Allocations" xmi:type="uml:Profile" />
+    </profileApplication>
+    <packagedElement name="Sistema Vital WROOM" xmi:type="uml:Class" xmi:id="_vw6">
+      <ownedAttribute name="central" type="_vw40" aggregation="composite" association="_vw45" xmi:type="uml:Property" xmi:id="_vw46" />
+      <ownedAttribute name="puerta" type="_vw87" aggregation="composite" association="_vw92" xmi:type="uml:Property" xmi:id="_vw93" />
+      <ownedAttribute name="inundacion" type="_vw119" aggregation="composite" association="_vw124" xmi:type="uml:Property" xmi:id="_vw125" />
+      <ownedAttribute name="pastillero" type="_vw151" aggregation="composite" association="_vw156" xmi:type="uml:Property" xmi:id="_vw157" />
+      <ownedAttribute name="voz" type="_vw198" aggregation="composite" association="_vw203" xmi:type="uml:Property" xmi:id="_vw204" />
+      <ownedAttribute name="caidas" type="_vw225" aggregation="composite" association="_vw230" xmi:type="uml:Property" xmi:id="_vw231" />
+      <ownedAttribute name="router" type="_vw4190" xmi:type="uml:Property" xmi:id="_vw4260" />
+      <ownedAttribute name="thingsBoard" type="_vw4192" xmi:type="uml:Property" xmi:id="_vw4261" />
+      <ownedAttribute name="navegador" type="_vw4194" xmi:type="uml:Property" xmi:id="_vw4262">
+        <lowerValue value="0" xmi:type="uml:LiteralInteger" xmi:id="_vw4263" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4264" />
+      </ownedAttribute>
+      <ownedAttribute name="telegram" type="_vw4196" xmi:type="uml:Property" xmi:id="_vw4265">
+        <lowerValue value="0" xmi:type="uml:LiteralInteger" xmi:id="_vw4266" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4267" />
+      </ownedAttribute>
+      <ownedConnector name="wifiCentral" xmi:type="uml:Connector" xmi:id="_vw4353">
+        <end role="_vw4199" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4354" />
+        <end role="_vw4268" partWithPort="_vw4260" xmi:type="uml:ConnectorEnd" xmi:id="_vw4355" />
+        <ownedComment annotatedElement="_vw4353" xmi:type="uml:Comment" xmi:id="_vw4356">
+          <body>Wi-Fi STA · LAN del hogar.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="mqttCentral" xmi:type="uml:Connector" xmi:id="_vw4360">
+        <end role="_vw4202" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4361" />
+        <end role="_vw4270" partWithPort="_vw4261" xmi:type="uml:ConnectorEnd" xmi:id="_vw4362" />
+        <ownedComment annotatedElement="_vw4360" xmi:type="uml:Comment" xmi:id="_vw4363">
+          <body>Telemetría y comandos de ThingsBoard.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="wifiPuerta" xmi:type="uml:Connector" xmi:id="_vw4375">
+        <end role="_vw4210" partWithPort="_vw93" xmi:type="uml:ConnectorEnd" xmi:id="_vw4376" />
+        <end role="_vw4268" partWithPort="_vw4260" xmi:type="uml:ConnectorEnd" xmi:id="_vw4377" />
+        <ownedComment annotatedElement="_vw4375" xmi:type="uml:Comment" xmi:id="_vw4378">
+          <body>Wi-Fi STA · LAN del hogar.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="mqttPuerta" xmi:type="uml:Connector" xmi:id="_vw4382">
+        <end role="_vw4213" partWithPort="_vw93" xmi:type="uml:ConnectorEnd" xmi:id="_vw4383" />
+        <end role="_vw4270" partWithPort="_vw4261" xmi:type="uml:ConnectorEnd" xmi:id="_vw4384" />
+        <ownedComment annotatedElement="_vw4382" xmi:type="uml:Comment" xmi:id="_vw4385">
+          <body>Telemetría y comandos de ThingsBoard.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="consultaPuerta" xmi:type="uml:Connector" xmi:id="_vw4393">
+        <end role="_vw4216" partWithPort="_vw93" xmi:type="uml:ConnectorEnd" xmi:id="_vw4394" />
+        <end role="_vw4205" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4395" />
+        <ownedComment annotatedElement="_vw4393" xmi:type="uml:Comment" xmi:id="_vw4396">
+          <body>Consulta y acuse de credenciales.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="respaldoPuerta" xmi:type="uml:Connector" xmi:id="_vw4404">
+        <end role="_vw4218" partWithPort="_vw93" xmi:type="uml:ConnectorEnd" xmi:id="_vw4405" />
+        <end role="_vw4208" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4406" />
+        <ownedComment annotatedElement="_vw4404" xmi:type="uml:Comment" xmi:id="_vw4407">
+          <body>Conexión de respaldo para consultar el buzón.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="wifiInundacion" xmi:type="uml:Connector" xmi:id="_vw4419">
+        <end role="_vw4220" partWithPort="_vw125" xmi:type="uml:ConnectorEnd" xmi:id="_vw4420" />
+        <end role="_vw4268" partWithPort="_vw4260" xmi:type="uml:ConnectorEnd" xmi:id="_vw4421" />
+        <ownedComment annotatedElement="_vw4419" xmi:type="uml:Comment" xmi:id="_vw4422">
+          <body>Wi-Fi STA · LAN del hogar.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="mqttInundacion" xmi:type="uml:Connector" xmi:id="_vw4426">
+        <end role="_vw4223" partWithPort="_vw125" xmi:type="uml:ConnectorEnd" xmi:id="_vw4427" />
+        <end role="_vw4270" partWithPort="_vw4261" xmi:type="uml:ConnectorEnd" xmi:id="_vw4428" />
+        <ownedComment annotatedElement="_vw4426" xmi:type="uml:Comment" xmi:id="_vw4429">
+          <body>Telemetría y comandos de ThingsBoard.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="accesoInundacion" xmi:type="uml:Connector" xmi:id="_vw4437">
+        <end role="_vw4226" partWithPort="_vw125" xmi:type="uml:ConnectorEnd" xmi:id="_vw4438" />
+        <end role="_vw4205" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4439" />
+        <ownedComment annotatedElement="_vw4437" xmi:type="uml:Comment" xmi:id="_vw4440">
+          <body>Acceso posible por la LAN.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="wifiPastillero" xmi:type="uml:Connector" xmi:id="_vw4453">
+        <end role="_vw4230" partWithPort="_vw157" xmi:type="uml:ConnectorEnd" xmi:id="_vw4454" />
+        <end role="_vw4268" partWithPort="_vw4260" xmi:type="uml:ConnectorEnd" xmi:id="_vw4455" />
+        <ownedComment annotatedElement="_vw4453" xmi:type="uml:Comment" xmi:id="_vw4456">
+          <body>Wi-Fi STA · LAN del hogar.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="mqttPastillero" xmi:type="uml:Connector" xmi:id="_vw4460">
+        <end role="_vw4233" partWithPort="_vw157" xmi:type="uml:ConnectorEnd" xmi:id="_vw4461" />
+        <end role="_vw4270" partWithPort="_vw4261" xmi:type="uml:ConnectorEnd" xmi:id="_vw4462" />
+        <ownedComment annotatedElement="_vw4460" xmi:type="uml:Comment" xmi:id="_vw4463">
+          <body>Telemetría y comandos de ThingsBoard.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="consultaPastillero" xmi:type="uml:Connector" xmi:id="_vw4471">
+        <end role="_vw4236" partWithPort="_vw157" xmi:type="uml:ConnectorEnd" xmi:id="_vw4472" />
+        <end role="_vw4205" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4473" />
+        <ownedComment annotatedElement="_vw4471" xmi:type="uml:Comment" xmi:id="_vw4474">
+          <body>Consulta y acuse de credenciales.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="respaldoPastillero" xmi:type="uml:Connector" xmi:id="_vw4482">
+        <end role="_vw4238" partWithPort="_vw157" xmi:type="uml:ConnectorEnd" xmi:id="_vw4483" />
+        <end role="_vw4208" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4484" />
+        <ownedComment annotatedElement="_vw4482" xmi:type="uml:Comment" xmi:id="_vw4485">
+          <body>Conexión de respaldo para consultar el buzón.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="wifiVoz" xmi:type="uml:Connector" xmi:id="_vw4497">
+        <end role="_vw4240" partWithPort="_vw204" xmi:type="uml:ConnectorEnd" xmi:id="_vw4498" />
+        <end role="_vw4268" partWithPort="_vw4260" xmi:type="uml:ConnectorEnd" xmi:id="_vw4499" />
+        <ownedComment annotatedElement="_vw4497" xmi:type="uml:Comment" xmi:id="_vw4500">
+          <body>Wi-Fi STA · LAN del hogar.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="mqttVoz" xmi:type="uml:Connector" xmi:id="_vw4504">
+        <end role="_vw4243" partWithPort="_vw204" xmi:type="uml:ConnectorEnd" xmi:id="_vw4505" />
+        <end role="_vw4270" partWithPort="_vw4261" xmi:type="uml:ConnectorEnd" xmi:id="_vw4506" />
+        <ownedComment annotatedElement="_vw4504" xmi:type="uml:Comment" xmi:id="_vw4507">
+          <body>Telemetría y comandos de ThingsBoard.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="accesoVoz" xmi:type="uml:Connector" xmi:id="_vw4515">
+        <end role="_vw4246" partWithPort="_vw204" xmi:type="uml:ConnectorEnd" xmi:id="_vw4516" />
+        <end role="_vw4205" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4517" />
+        <ownedComment annotatedElement="_vw4515" xmi:type="uml:Comment" xmi:id="_vw4518">
+          <body>Acceso posible por la LAN.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="wifiCaidas" xmi:type="uml:Connector" xmi:id="_vw4531">
+        <end role="_vw4250" partWithPort="_vw231" xmi:type="uml:ConnectorEnd" xmi:id="_vw4532" />
+        <end role="_vw4268" partWithPort="_vw4260" xmi:type="uml:ConnectorEnd" xmi:id="_vw4533" />
+        <ownedComment annotatedElement="_vw4531" xmi:type="uml:Comment" xmi:id="_vw4534">
+          <body>Wi-Fi STA · LAN del hogar.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="mqttCaidas" xmi:type="uml:Connector" xmi:id="_vw4538">
+        <end role="_vw4253" partWithPort="_vw231" xmi:type="uml:ConnectorEnd" xmi:id="_vw4539" />
+        <end role="_vw4272" partWithPort="_vw4261" xmi:type="uml:ConnectorEnd" xmi:id="_vw4540" />
+        <ownedComment annotatedElement="_vw4538" xmi:type="uml:Comment" xmi:id="_vw4541">
+          <body>Telemetría y comandos de ThingsBoard.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="accesoCaidas" xmi:type="uml:Connector" xmi:id="_vw4549">
+        <end role="_vw4256" partWithPort="_vw231" xmi:type="uml:ConnectorEnd" xmi:id="_vw4550" />
+        <end role="_vw4205" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4551" />
+        <ownedComment annotatedElement="_vw4549" xmi:type="uml:Comment" xmi:id="_vw4552">
+          <body>Acceso posible por la LAN.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="navegadorHTTP" xmi:type="uml:Connector" xmi:id="_vw4557">
+        <end role="_vw4274" partWithPort="_vw4262" xmi:type="uml:ConnectorEnd" xmi:id="_vw4558" />
+        <end role="_vw4205" partWithPort="_vw46" xmi:type="uml:ConnectorEnd" xmi:id="_vw4559" />
+        <ownedComment annotatedElement="_vw4557" xmi:type="uml:Comment" xmi:id="_vw4560">
+          <body>Portal de Central.</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="avisosPrevistos" xmi:type="uml:Connector" xmi:id="_vw4564">
+        <end role="_vw4276" partWithPort="_vw4261" xmi:type="uml:ConnectorEnd" xmi:id="_vw4565" />
+        <end role="_vw4278" partWithPort="_vw4265" xmi:type="uml:ConnectorEnd" xmi:id="_vw4566" />
+        <ownedComment annotatedElement="_vw4564" xmi:type="uml:Comment" xmi:id="_vw4567">
+          <body>Notificaciones previstas.</body>
+        </ownedComment>
+      </ownedConnector>
+    </packagedElement>
+    <packagedElement name="Nodo Vital WROOM" isAbstract="true" xmi:type="uml:Class" xmi:id="_vw8">
+      <ownedAttribute name="placa" type="_vw4666" aggregation="composite" association="_vw4670" xmi:type="uml:Property" xmi:id="_vw4671" />
+    </packagedElement>
+    <packagedElement name="ESP32-WROOM-32" xmi:type="uml:Class" xmi:id="_vw10">
+      <generalization general="_vw4666" xmi:type="uml:Generalization" xmi:id="_vw4668" />
+    </packagedElement>
+    <packagedElement name="ESP32-C3 SuperMini" xmi:type="uml:Class" xmi:id="_vw12">
+      <generalization general="_vw4666" xmi:type="uml:Generalization" xmi:id="_vw4669" />
+    </packagedElement>
+    <packagedElement name="OLED SSD1306" xmi:type="uml:Class" xmi:id="_vw14">
+      <ownedAttribute name="puertoBusI2C · 0x3C" type="_vw3198" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3242">
+        <ownedComment annotatedElement="_vw3242" xmi:type="uml:Comment" xmi:id="_vw3244">
+          <body>0x3C</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="limiteDireccionI2COLED" type="_vw801" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw3249" />
+      <ownedRule name="Direccion I2C de la OLED" constrainedElement="_vw14" xmi:type="uml:Constraint" xmi:id="_vw4781">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw4782">
+          <language>C</language>
+          <body>direccionI2C == 0x3C</body>
+        </specification>
+      </ownedRule>
+    </packagedElement>
+    <packagedElement name="Pmod HYGRO" xmi:type="uml:Class" xmi:id="_vw16">
+      <ownedAttribute name="puertoBusI2C · 0x40" type="_vw3198" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3285">
+        <ownedComment annotatedElement="_vw3285" xmi:type="uml:Comment" xmi:id="_vw3287">
+          <body>0x40</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="limiteDireccionI2CHYGRO" type="_vw815" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw3292" />
+      <ownedRule name="Direccion I2C del Pmod HYGRO" constrainedElement="_vw16" xmi:type="uml:Constraint" xmi:id="_vw4806">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw4807">
+          <language>C</language>
+          <body>direccionI2C == 0x40</body>
+        </specification>
+      </ownedRule>
+    </packagedElement>
+    <packagedElement name="iAQ-Core" xmi:type="uml:Class" xmi:id="_vw18">
+      <ownedAttribute name="puertoBusI2C · 0x5A" type="_vw3198" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3324">
+        <ownedComment annotatedElement="_vw3324" xmi:type="uml:Comment" xmi:id="_vw3326">
+          <body>0x5A</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="limiteDireccionI2CIAQ" type="_vw829" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw3331" />
+      <ownedRule name="Direccion I2C del iAQ-Core" constrainedElement="_vw18" xmi:type="uml:Constraint" xmi:id="_vw4831">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw4832">
+          <language>C</language>
+          <body>direccionI2C == 0x5A</body>
+        </specification>
+      </ownedRule>
+    </packagedElement>
+    <packagedElement name="LDR" xmi:type="uml:Class" xmi:id="_vw20">
+      <ownedAttribute name="puertoSenalADC" type="_vw3200" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3366" />
+    </packagedElement>
+    <packagedElement name="Monitor alimentación" xmi:type="uml:Class" xmi:id="_vw22">
+      <ownedAttribute name="tension" type="_vw3200" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3405">
+        <ownedComment annotatedElement="_vw3405" xmi:type="uml:Comment" xmi:id="_vw3407">
+          <body>Batería</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="presencia" type="_vw3200" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3445">
+        <ownedComment annotatedElement="_vw3445" xmi:type="uml:Comment" xmi:id="_vw3447">
+          <body>Presencia de red</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Contacto magnético" xmi:type="uml:Class" xmi:id="_vw24">
+      <ownedAttribute name="puertoSenalDigital" type="_vw3202" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3519">
+        <ownedComment annotatedElement="_vw3519" xmi:type="uml:Comment" xmi:id="_vw3521">
+          <body>Alto = abierta</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Medidor de batería" xmi:type="uml:Class" xmi:id="_vw26">
+      <ownedAttribute name="puertoSenalADC" type="_vw3200" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3559" />
+    </packagedElement>
+    <packagedElement name="Sensor de agua Grove" xmi:type="uml:Class" xmi:id="_vw28">
+      <ownedAttribute name="puertoSenalDigital" type="_vw3202" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3631">
+        <ownedComment annotatedElement="_vw3631" xmi:type="uml:Comment" xmi:id="_vw3633">
+          <body>Bajo = mojado</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Servomotor" xmi:type="uml:Class" xmi:id="_vw30">
+      <ownedAttribute name="puertoSenalPWM" type="_vw3204" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3741">
+        <ownedComment annotatedElement="_vw3741" xmi:type="uml:Comment" xmi:id="_vw3743">
+          <body>50 Hz · 610–2440 µs</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="limitePWMPastillero" type="_vw860" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw3748" />
+      <ownedRule name="PWM del servomotor" constrainedElement="_vw30" xmi:type="uml:Constraint" xmi:id="_vw5523">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw5524">
+          <language>C</language>
+          <body>frecuenciaHz == 50 &amp;&amp; 610 &lt;= pulsoUs &amp;&amp; pulsoUs &lt;= 2440</body>
+        </specification>
+      </ownedRule>
+    </packagedElement>
+    <packagedElement name="LED indicador" xmi:type="uml:Class" xmi:id="_vw32">
+      <ownedAttribute name="puertoSenalDigital" type="_vw3202" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3829">
+        <ownedComment annotatedElement="_vw3829" xmi:type="uml:Comment" xmi:id="_vw3831">
+          <body>LED de estado</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Pulsador" xmi:type="uml:Class" xmi:id="_vw34">
+      <ownedAttribute name="puertoSenalDigital" type="_vw3202" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3869" />
+    </packagedElement>
+    <packagedElement name="Pmod MIC3" xmi:type="uml:Class" xmi:id="_vw36">
+      <ownedAttribute name="puertoSerieMIC3" type="_vw3206" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw3984">
+        <ownedComment annotatedElement="_vw3984" xmi:type="uml:Comment" xmi:id="_vw3986">
+          <body>8 kHz · periférico I2S</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="MPU6050" xmi:type="uml:Class" xmi:id="_vw38">
+      <ownedAttribute name="puertoBusI2C · 0x68 / 0x69" type="_vw3198" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4055">
+        <ownedComment annotatedElement="_vw4055" xmi:type="uml:Comment" xmi:id="_vw4057">
+          <body>0x68 / 0x69</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="limiteDireccionI2CMPU6050" type="_vw843" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw4062" />
+      <ownedAttribute name="puertoSenalDigital" type="_vw3202" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4101">
+        <ownedComment annotatedElement="_vw4101" xmi:type="uml:Comment" xmi:id="_vw4103">
+          <body>Interrupción</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedRule name="Direcciones I2C del MPU6050" constrainedElement="_vw38" xmi:type="uml:Constraint" xmi:id="_vw6005">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw6006">
+          <language>C</language>
+          <body>direccionI2C == 0x68 || direccionI2C == 0x69</body>
+        </specification>
+      </ownedRule>
+    </packagedElement>
+    <packagedElement name="Nodo Central" xmi:type="uml:Class" xmi:id="_vw40">
+      <generalization general="_vw8" xmi:type="uml:Generalization" xmi:id="_vw44" />
+      <ownedAttribute name="placa" type="_vw3216" aggregation="composite" association="_vw50" xmi:type="uml:Property" xmi:id="_vw51" redefinedProperty="_vw4671" />
+      <ownedAttribute name="pantalla" type="_vw14" aggregation="composite" association="_vw60" xmi:type="uml:Property" xmi:id="_vw61" />
+      <ownedAttribute name="termohigrometro" type="_vw16" aggregation="composite" association="_vw65" xmi:type="uml:Property" xmi:id="_vw66" />
+      <ownedAttribute name="calidadAire" type="_vw18" aggregation="composite" association="_vw70" xmi:type="uml:Property" xmi:id="_vw71" />
+      <ownedAttribute name="luz" type="_vw20" aggregation="composite" association="_vw75" xmi:type="uml:Property" xmi:id="_vw76" />
+      <ownedAttribute name="alimentacion" type="_vw22" aggregation="composite" association="_vw80" xmi:type="uml:Property" xmi:id="_vw81" />
+      <ownedConnector name="i2cAmbiente" xmi:type="uml:Connector" xmi:id="_vw3278">
+        <end role="_vw3239" partWithPort="_vw51" xmi:type="uml:ConnectorEnd" xmi:id="_vw3279" />
+        <end role="_vw3242" partWithPort="_vw61" xmi:type="uml:ConnectorEnd" xmi:id="_vw3280" />
+        <ownedComment annotatedElement="_vw3278" xmi:type="uml:Comment" xmi:id="_vw3281">
+          <body>SDA 21 · SCL 22</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="i2cAmbiente" xmi:type="uml:Connector" xmi:id="_vw3317">
+        <end role="_vw3239" partWithPort="_vw51" xmi:type="uml:ConnectorEnd" xmi:id="_vw3318" />
+        <end role="_vw3285" partWithPort="_vw66" xmi:type="uml:ConnectorEnd" xmi:id="_vw3319" />
+        <ownedComment annotatedElement="_vw3317" xmi:type="uml:Comment" xmi:id="_vw3320">
+          <body>SDA 21 · SCL 22</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="i2cAmbiente" xmi:type="uml:Connector" xmi:id="_vw3356">
+        <end role="_vw3239" partWithPort="_vw51" xmi:type="uml:ConnectorEnd" xmi:id="_vw3357" />
+        <end role="_vw3324" partWithPort="_vw71" xmi:type="uml:ConnectorEnd" xmi:id="_vw3358" />
+        <ownedComment annotatedElement="_vw3356" xmi:type="uml:Comment" xmi:id="_vw3359">
+          <body>SDA 21 · SCL 22</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="adcLuz" xmi:type="uml:Connector" xmi:id="_vw3395">
+        <end role="_vw3363" partWithPort="_vw51" xmi:type="uml:ConnectorEnd" xmi:id="_vw3396" />
+        <end role="_vw3366" partWithPort="_vw76" xmi:type="uml:ConnectorEnd" xmi:id="_vw3397" />
+        <ownedComment annotatedElement="_vw3395" xmi:type="uml:Comment" xmi:id="_vw3398">
+          <body>GPIO34</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="adcAlimentacion" xmi:type="uml:Connector" xmi:id="_vw3435">
+        <end role="_vw3402" partWithPort="_vw51" xmi:type="uml:ConnectorEnd" xmi:id="_vw3436" />
+        <end role="_vw3405" partWithPort="_vw81" xmi:type="uml:ConnectorEnd" xmi:id="_vw3437" />
+        <ownedComment annotatedElement="_vw3435" xmi:type="uml:Comment" xmi:id="_vw3438">
+          <body>GPIO32</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="presenciaRed" xmi:type="uml:Connector" xmi:id="_vw3472">
+        <end role="_vw3442" partWithPort="_vw51" xmi:type="uml:ConnectorEnd" xmi:id="_vw3473" />
+        <end role="_vw3445" partWithPort="_vw81" xmi:type="uml:ConnectorEnd" xmi:id="_vw3474" />
+        <ownedComment annotatedElement="_vw3472" xmi:type="uml:Comment" xmi:id="_vw3475">
+          <body>GPIO35</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedAttribute name="wifi" type="_vw3208" xmi:type="uml:Port" xmi:id="_vw4199">
+        <ownedComment annotatedElement="_vw4199" xmi:type="uml:Comment" xmi:id="_vw4201">
+          <body>Modo estación, red Wi-Fi de 2,4 GHz.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="mqtt" type="_vw3212" xmi:type="uml:Port" xmi:id="_vw4202">
+        <ownedComment annotatedElement="_vw4202" xmi:type="uml:Comment" xmi:id="_vw4204">
+          <body>TCP, puerto 1883.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="servidorHTTP" type="_vw3210" xmi:type="uml:Port" xmi:id="_vw4205">
+        <ownedComment annotatedElement="_vw4205" xmi:type="uml:Comment" xmi:id="_vw4207">
+          <body>Central aloja el portal y el buzón compartido.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="softAP" type="_vw3208" xmi:type="uml:Port" xmi:id="_vw4208" />
+    </packagedElement>
+    <packagedElement name="Firmware Central" xmi:type="uml:Class" xmi:id="_vw42">
+      <ownedAttribute name="inicio" type="_vw880" aggregation="composite" association="_vw899" xmi:type="uml:Property" xmi:id="_vw900" />
+      <ownedAttribute name="gestor" type="_vw882" aggregation="composite" association="_vw908" xmi:type="uml:Property" xmi:id="_vw909" />
+      <ownedAttribute name="hygro" type="_vw884" aggregation="composite" association="_vw934" xmi:type="uml:Property" xmi:id="_vw935" />
+      <ownedAttribute name="iaq" type="_vw886" aggregation="composite" association="_vw943" xmi:type="uml:Property" xmi:id="_vw944" />
+      <ownedAttribute name="ldr" type="_vw888" aggregation="composite" association="_vw953" xmi:type="uml:Property" xmi:id="_vw954" />
+      <ownedAttribute name="energia" type="_vw890" aggregation="composite" association="_vw963" xmi:type="uml:Property" xmi:id="_vw964" />
+      <ownedAttribute name="oled" type="_vw892" aggregation="composite" association="_vw978" xmi:type="uml:Property" xmi:id="_vw979" />
+      <ownedAttribute name="wifi" type="_vw894" aggregation="composite" association="_vw992" xmi:type="uml:Property" xmi:id="_vw993" redefinedProperty="_vw4623" />
+      <ownedAttribute name="mqtt" type="_vw896" aggregation="composite" association="_vw1015" xmi:type="uml:Property" xmi:id="_vw1016" redefinedProperty="_vw4637" />
+      <ownedAttribute name="version" xmi:type="uml:Property" xmi:id="_vw4955">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="V1.0.1" xmi:type="uml:LiteralString" xmi:id="_vw4956" />
+      </ownedAttribute>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw4963">
+        <ownedComment annotatedElement="_vw4963" xmi:type="uml:Comment" xmi:id="_vw4964">
+          <body>Punto de entrada implementado en main/main.c del nodo.</body>
+        </ownedComment>
+      </ownedOperation>
+      <generalization general="_vw4603" xmi:type="uml:Generalization" xmi:id="_vw4979" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw46 _vw47" xmi:type="uml:Association" xmi:id="_vw45">
+      <ownedEnd type="_vw6" association="_vw45" xmi:type="uml:Property" xmi:id="_vw47">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw48" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw49" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw51 _vw52" xmi:type="uml:Association" xmi:id="_vw50">
+      <ownedEnd type="_vw40" association="_vw50" xmi:type="uml:Property" xmi:id="_vw52">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw53" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw54" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw56 _vw57" xmi:type="uml:Association" xmi:id="_vw55">
+      <ownedEnd type="_vw3216" association="_vw55" xmi:type="uml:Property" xmi:id="_vw57">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw58" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw59" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw61 _vw62" xmi:type="uml:Association" xmi:id="_vw60">
+      <ownedEnd type="_vw40" association="_vw60" xmi:type="uml:Property" xmi:id="_vw62">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw63" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw64" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw66 _vw67" xmi:type="uml:Association" xmi:id="_vw65">
+      <ownedEnd type="_vw40" association="_vw65" xmi:type="uml:Property" xmi:id="_vw67">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw68" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw69" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw71 _vw72" xmi:type="uml:Association" xmi:id="_vw70">
+      <ownedEnd type="_vw40" association="_vw70" xmi:type="uml:Property" xmi:id="_vw72">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw73" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw74" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw76 _vw77" xmi:type="uml:Association" xmi:id="_vw75">
+      <ownedEnd type="_vw40" association="_vw75" xmi:type="uml:Property" xmi:id="_vw77">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw78" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw79" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw81 _vw82" xmi:type="uml:Association" xmi:id="_vw80">
+      <ownedEnd type="_vw40" association="_vw80" xmi:type="uml:Property" xmi:id="_vw82">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw83" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw84" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw42" supplier="_vw3216" xmi:type="uml:Abstraction" xmi:id="_vw85" />
+    <packagedElement name="Nodo Puerta" xmi:type="uml:Class" xmi:id="_vw87">
+      <generalization general="_vw8" xmi:type="uml:Generalization" xmi:id="_vw91" />
+      <ownedAttribute name="placa" type="_vw3493" aggregation="composite" association="_vw97" xmi:type="uml:Property" xmi:id="_vw98" redefinedProperty="_vw4671" />
+      <ownedAttribute name="sensor" type="_vw24" aggregation="composite" association="_vw107" xmi:type="uml:Property" xmi:id="_vw108" />
+      <ownedAttribute name="bateria" type="_vw26" aggregation="composite" association="_vw112" xmi:type="uml:Property" xmi:id="_vw113" />
+      <ownedConnector name="contacto" xmi:type="uml:Connector" xmi:id="_vw3549">
+        <end role="_vw3516" partWithPort="_vw98" xmi:type="uml:ConnectorEnd" xmi:id="_vw3550" />
+        <end role="_vw3519" partWithPort="_vw108" xmi:type="uml:ConnectorEnd" xmi:id="_vw3551" />
+        <ownedComment annotatedElement="_vw3549" xmi:type="uml:Comment" xmi:id="_vw3552">
+          <body>GPIO4</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="adcBateria" xmi:type="uml:Connector" xmi:id="_vw3588">
+        <end role="_vw3556" partWithPort="_vw98" xmi:type="uml:ConnectorEnd" xmi:id="_vw3589" />
+        <end role="_vw3559" partWithPort="_vw113" xmi:type="uml:ConnectorEnd" xmi:id="_vw3590" />
+        <ownedComment annotatedElement="_vw3588" xmi:type="uml:Comment" xmi:id="_vw3591">
+          <body>GPIO0</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedAttribute name="wifi" type="_vw3208" xmi:type="uml:Port" xmi:id="_vw4210">
+        <ownedComment annotatedElement="_vw4210" xmi:type="uml:Comment" xmi:id="_vw4212">
+          <body>Modo estación, red Wi-Fi de 2,4 GHz.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="mqtt" type="_vw3212" xmi:type="uml:Port" xmi:id="_vw4213">
+        <ownedComment annotatedElement="_vw4213" xmi:type="uml:Comment" xmi:id="_vw4215">
+          <body>TCP, puerto 1883.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="clienteHTTP" type="_vw3210" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4216" />
+      <ownedAttribute name="respaldo" type="_vw3208" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4218" />
+    </packagedElement>
+    <packagedElement name="Firmware Puerta" xmi:type="uml:Class" xmi:id="_vw89">
+      <ownedAttribute name="inicio" type="_vw1366" aggregation="composite" association="_vw1377" xmi:type="uml:Property" xmi:id="_vw1378" />
+      <ownedAttribute name="detector" type="_vw1368" aggregation="composite" association="_vw1386" xmi:type="uml:Property" xmi:id="_vw1387" />
+      <ownedAttribute name="wifi" type="_vw1370" aggregation="composite" association="_vw1401" xmi:type="uml:Property" xmi:id="_vw1402" redefinedProperty="_vw4623" />
+      <ownedAttribute name="credenciales" type="_vw1372" aggregation="composite" association="_vw1419" xmi:type="uml:Property" xmi:id="_vw1420" />
+      <ownedAttribute name="mqtt" type="_vw1374" aggregation="composite" association="_vw1434" xmi:type="uml:Property" xmi:id="_vw1435" redefinedProperty="_vw4637" />
+      <ownedAttribute name="version" xmi:type="uml:Property" xmi:id="_vw5177">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="V1.0.6" xmi:type="uml:LiteralString" xmi:id="_vw5178" />
+      </ownedAttribute>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw5185">
+        <ownedComment annotatedElement="_vw5185" xmi:type="uml:Comment" xmi:id="_vw5186">
+          <body>Punto de entrada implementado en main/main.c del nodo.</body>
+        </ownedComment>
+      </ownedOperation>
+      <generalization general="_vw4603" xmi:type="uml:Generalization" xmi:id="_vw5201" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw93 _vw94" xmi:type="uml:Association" xmi:id="_vw92">
+      <ownedEnd type="_vw6" association="_vw92" xmi:type="uml:Property" xmi:id="_vw94">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw95" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw96" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw98 _vw99" xmi:type="uml:Association" xmi:id="_vw97">
+      <ownedEnd type="_vw87" association="_vw97" xmi:type="uml:Property" xmi:id="_vw99">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw100" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw101" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw103 _vw104" xmi:type="uml:Association" xmi:id="_vw102">
+      <ownedEnd type="_vw3493" association="_vw102" xmi:type="uml:Property" xmi:id="_vw104">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw105" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw106" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw108 _vw109" xmi:type="uml:Association" xmi:id="_vw107">
+      <ownedEnd type="_vw87" association="_vw107" xmi:type="uml:Property" xmi:id="_vw109">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw110" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw111" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw113 _vw114" xmi:type="uml:Association" xmi:id="_vw112">
+      <ownedEnd type="_vw87" association="_vw112" xmi:type="uml:Property" xmi:id="_vw114">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw115" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw116" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw89" supplier="_vw3493" xmi:type="uml:Abstraction" xmi:id="_vw117" />
+    <packagedElement name="Nodo Inundación" xmi:type="uml:Class" xmi:id="_vw119">
+      <generalization general="_vw8" xmi:type="uml:Generalization" xmi:id="_vw123" />
+      <ownedAttribute name="placa" type="_vw3605" aggregation="composite" association="_vw129" xmi:type="uml:Property" xmi:id="_vw130" redefinedProperty="_vw4671" />
+      <ownedAttribute name="sensor" type="_vw28" aggregation="composite" association="_vw139" xmi:type="uml:Property" xmi:id="_vw140" />
+      <ownedAttribute name="bateria" type="_vw26" aggregation="composite" association="_vw144" xmi:type="uml:Property" xmi:id="_vw145" />
+      <ownedConnector name="nivelAgua" xmi:type="uml:Connector" xmi:id="_vw3661">
+        <end role="_vw3628" partWithPort="_vw130" xmi:type="uml:ConnectorEnd" xmi:id="_vw3662" />
+        <end role="_vw3631" partWithPort="_vw140" xmi:type="uml:ConnectorEnd" xmi:id="_vw3663" />
+        <ownedComment annotatedElement="_vw3661" xmi:type="uml:Comment" xmi:id="_vw3664">
+          <body>GPIO27</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="adcBateria" xmi:type="uml:Connector" xmi:id="_vw3698">
+        <end role="_vw3668" partWithPort="_vw130" xmi:type="uml:ConnectorEnd" xmi:id="_vw3699" />
+        <end role="_vw3559" partWithPort="_vw145" xmi:type="uml:ConnectorEnd" xmi:id="_vw3700" />
+        <ownedComment annotatedElement="_vw3698" xmi:type="uml:Comment" xmi:id="_vw3701">
+          <body>GPIO36</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedAttribute name="wifi" type="_vw3208" xmi:type="uml:Port" xmi:id="_vw4220">
+        <ownedComment annotatedElement="_vw4220" xmi:type="uml:Comment" xmi:id="_vw4222">
+          <body>Modo estación, red Wi-Fi de 2,4 GHz.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="mqtt" type="_vw3212" xmi:type="uml:Port" xmi:id="_vw4223">
+        <ownedComment annotatedElement="_vw4223" xmi:type="uml:Comment" xmi:id="_vw4225">
+          <body>TCP, puerto 1883.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="clienteHTTP" type="_vw3210" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4226">
+        <lowerValue value="0" xmi:type="uml:LiteralInteger" xmi:id="_vw4227" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4228" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Firmware Inundación" xmi:type="uml:Class" xmi:id="_vw121">
+      <ownedAttribute name="inicio" type="_vw1606" aggregation="composite" association="_vw1615" xmi:type="uml:Property" xmi:id="_vw1616" />
+      <ownedAttribute name="detector" type="_vw1608" aggregation="composite" association="_vw1624" xmi:type="uml:Property" xmi:id="_vw1625" />
+      <ownedAttribute name="wifi" type="_vw1610" aggregation="composite" association="_vw1645" xmi:type="uml:Property" xmi:id="_vw1646" redefinedProperty="_vw4623" />
+      <ownedAttribute name="mqtt" type="_vw1612" aggregation="composite" association="_vw1658" xmi:type="uml:Property" xmi:id="_vw1659" redefinedProperty="_vw4637" />
+      <ownedAttribute name="version" xmi:type="uml:Property" xmi:id="_vw5379">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="V3" xmi:type="uml:LiteralString" xmi:id="_vw5380" />
+      </ownedAttribute>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw5387">
+        <ownedComment annotatedElement="_vw5387" xmi:type="uml:Comment" xmi:id="_vw5388">
+          <body>Punto de entrada implementado en main/main.c del nodo.</body>
+        </ownedComment>
+      </ownedOperation>
+      <generalization general="_vw4603" xmi:type="uml:Generalization" xmi:id="_vw5403" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw125 _vw126" xmi:type="uml:Association" xmi:id="_vw124">
+      <ownedEnd type="_vw6" association="_vw124" xmi:type="uml:Property" xmi:id="_vw126">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw127" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw128" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw130 _vw131" xmi:type="uml:Association" xmi:id="_vw129">
+      <ownedEnd type="_vw119" association="_vw129" xmi:type="uml:Property" xmi:id="_vw131">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw132" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw133" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw135 _vw136" xmi:type="uml:Association" xmi:id="_vw134">
+      <ownedEnd type="_vw3605" association="_vw134" xmi:type="uml:Property" xmi:id="_vw136">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw137" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw138" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw140 _vw141" xmi:type="uml:Association" xmi:id="_vw139">
+      <ownedEnd type="_vw119" association="_vw139" xmi:type="uml:Property" xmi:id="_vw141">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw142" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw143" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw145 _vw146" xmi:type="uml:Association" xmi:id="_vw144">
+      <ownedEnd type="_vw119" association="_vw144" xmi:type="uml:Property" xmi:id="_vw146">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw147" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw148" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw121" supplier="_vw3605" xmi:type="uml:Abstraction" xmi:id="_vw149" />
+    <packagedElement name="Nodo Pastillero" xmi:type="uml:Class" xmi:id="_vw151">
+      <generalization general="_vw8" xmi:type="uml:Generalization" xmi:id="_vw155" />
+      <ownedAttribute name="placa" type="_vw3715" aggregation="composite" association="_vw161" xmi:type="uml:Property" xmi:id="_vw162" redefinedProperty="_vw4671" />
+      <ownedAttribute name="dispensador" type="_vw30" aggregation="composite" association="_vw171" xmi:type="uml:Property" xmi:id="_vw172" />
+      <ownedAttribute name="pantalla" type="_vw14" aggregation="composite" association="_vw176" xmi:type="uml:Property" xmi:id="_vw177" />
+      <ownedAttribute name="indicadores" type="_vw32" aggregation="composite" association="_vw181" xmi:type="uml:Property" xmi:id="_vw182" />
+      <ownedAttribute name="confirmacion" type="_vw34" aggregation="composite" association="_vw186" xmi:type="uml:Property" xmi:id="_vw187" />
+      <ownedAttribute name="bateria" type="_vw26" aggregation="composite" association="_vw191" xmi:type="uml:Property" xmi:id="_vw192" />
+      <ownedConnector name="pwmServo" xmi:type="uml:Connector" xmi:id="_vw3777">
+        <end role="_vw3738" partWithPort="_vw162" xmi:type="uml:ConnectorEnd" xmi:id="_vw3778" />
+        <end role="_vw3741" partWithPort="_vw172" xmi:type="uml:ConnectorEnd" xmi:id="_vw3779" />
+        <ownedComment annotatedElement="_vw3777" xmi:type="uml:Comment" xmi:id="_vw3780">
+          <body>GPIO4</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="i2cPantalla" xmi:type="uml:Connector" xmi:id="_vw3819">
+        <end role="_vw3784" partWithPort="_vw162" xmi:type="uml:ConnectorEnd" xmi:id="_vw3820" />
+        <end role="_vw3242" partWithPort="_vw177" xmi:type="uml:ConnectorEnd" xmi:id="_vw3821" />
+        <ownedComment annotatedElement="_vw3819" xmi:type="uml:Comment" xmi:id="_vw3822">
+          <body>SDA 5 · SCL 6</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="led" xmi:type="uml:Connector" xmi:id="_vw3859">
+        <end role="_vw3826" partWithPort="_vw162" xmi:type="uml:ConnectorEnd" xmi:id="_vw3860" />
+        <end role="_vw3829" partWithPort="_vw182" xmi:type="uml:ConnectorEnd" xmi:id="_vw3861" />
+        <ownedComment annotatedElement="_vw3859" xmi:type="uml:Comment" xmi:id="_vw3862">
+          <body>GPIO7</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="pulsador" xmi:type="uml:Connector" xmi:id="_vw3898">
+        <end role="_vw3866" partWithPort="_vw162" xmi:type="uml:ConnectorEnd" xmi:id="_vw3899" />
+        <end role="_vw3869" partWithPort="_vw187" xmi:type="uml:ConnectorEnd" xmi:id="_vw3900" />
+        <ownedComment annotatedElement="_vw3898" xmi:type="uml:Comment" xmi:id="_vw3901">
+          <body>GPIO9</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="adcBateria" xmi:type="uml:Connector" xmi:id="_vw3935">
+        <end role="_vw3905" partWithPort="_vw162" xmi:type="uml:ConnectorEnd" xmi:id="_vw3936" />
+        <end role="_vw3559" partWithPort="_vw192" xmi:type="uml:ConnectorEnd" xmi:id="_vw3937" />
+        <ownedComment annotatedElement="_vw3935" xmi:type="uml:Comment" xmi:id="_vw3938">
+          <body>GPIO0</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedAttribute name="wifi" type="_vw3208" xmi:type="uml:Port" xmi:id="_vw4230">
+        <ownedComment annotatedElement="_vw4230" xmi:type="uml:Comment" xmi:id="_vw4232">
+          <body>Modo estación, red Wi-Fi de 2,4 GHz.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="mqtt" type="_vw3212" xmi:type="uml:Port" xmi:id="_vw4233">
+        <ownedComment annotatedElement="_vw4233" xmi:type="uml:Comment" xmi:id="_vw4235">
+          <body>TCP, puerto 1883.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="clienteHTTP" type="_vw3210" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4236" />
+      <ownedAttribute name="respaldo" type="_vw3208" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4238" />
+    </packagedElement>
+    <packagedElement name="Firmware Pastillero" xmi:type="uml:Class" xmi:id="_vw153">
+      <ownedAttribute name="inicio" type="_vw1813" aggregation="composite" association="_vw1836" xmi:type="uml:Property" xmi:id="_vw1837" />
+      <ownedAttribute name="inicializacion" type="_vw1815" aggregation="composite" association="_vw1849" xmi:type="uml:Property" xmi:id="_vw1850" />
+      <ownedAttribute name="dispensador" type="_vw1817" aggregation="composite" association="_vw1870" xmi:type="uml:Property" xmi:id="_vw1871" />
+      <ownedAttribute name="servo" type="_vw1819" aggregation="composite" association="_vw1896" xmi:type="uml:Property" xmi:id="_vw1897" />
+      <ownedAttribute name="oled" type="_vw1821" aggregation="composite" association="_vw1906" xmi:type="uml:Property" xmi:id="_vw1907" />
+      <ownedAttribute name="led" type="_vw1823" aggregation="composite" association="_vw1916" xmi:type="uml:Property" xmi:id="_vw1917" />
+      <ownedAttribute name="pulsador" type="_vw1825" aggregation="composite" association="_vw1925" xmi:type="uml:Property" xmi:id="_vw1926" />
+      <ownedAttribute name="bateria" type="_vw1827" aggregation="composite" association="_vw1935" xmi:type="uml:Property" xmi:id="_vw1936" />
+      <ownedAttribute name="wifi" type="_vw1829" aggregation="composite" association="_vw1944" xmi:type="uml:Property" xmi:id="_vw1945" redefinedProperty="_vw4623" />
+      <ownedAttribute name="credenciales" type="_vw1831" aggregation="composite" association="_vw1960" xmi:type="uml:Property" xmi:id="_vw1961" />
+      <ownedAttribute name="mqtt" type="_vw1833" aggregation="composite" association="_vw1975" xmi:type="uml:Property" xmi:id="_vw1976" redefinedProperty="_vw4637" />
+      <ownedAttribute name="version" xmi:type="uml:Property" xmi:id="_vw5676">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="V2.0.2" xmi:type="uml:LiteralString" xmi:id="_vw5677" />
+      </ownedAttribute>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw5684">
+        <ownedComment annotatedElement="_vw5684" xmi:type="uml:Comment" xmi:id="_vw5685">
+          <body>Punto de entrada implementado en main/main.c del nodo.</body>
+        </ownedComment>
+      </ownedOperation>
+      <generalization general="_vw4603" xmi:type="uml:Generalization" xmi:id="_vw5700" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw157 _vw158" xmi:type="uml:Association" xmi:id="_vw156">
+      <ownedEnd type="_vw6" association="_vw156" xmi:type="uml:Property" xmi:id="_vw158">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw159" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw160" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw162 _vw163" xmi:type="uml:Association" xmi:id="_vw161">
+      <ownedEnd type="_vw151" association="_vw161" xmi:type="uml:Property" xmi:id="_vw163">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw164" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw165" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw167 _vw168" xmi:type="uml:Association" xmi:id="_vw166">
+      <ownedEnd type="_vw3715" association="_vw166" xmi:type="uml:Property" xmi:id="_vw168">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw169" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw170" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw172 _vw173" xmi:type="uml:Association" xmi:id="_vw171">
+      <ownedEnd type="_vw151" association="_vw171" xmi:type="uml:Property" xmi:id="_vw173">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw174" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw175" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw177 _vw178" xmi:type="uml:Association" xmi:id="_vw176">
+      <ownedEnd type="_vw151" association="_vw176" xmi:type="uml:Property" xmi:id="_vw178">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw179" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw180" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw182 _vw183" xmi:type="uml:Association" xmi:id="_vw181">
+      <ownedEnd type="_vw151" association="_vw181" xmi:type="uml:Property" xmi:id="_vw183">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw184" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw185" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw187 _vw188" xmi:type="uml:Association" xmi:id="_vw186">
+      <ownedEnd type="_vw151" association="_vw186" xmi:type="uml:Property" xmi:id="_vw188">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw189" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw190" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw192 _vw193" xmi:type="uml:Association" xmi:id="_vw191">
+      <ownedEnd type="_vw151" association="_vw191" xmi:type="uml:Property" xmi:id="_vw193">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw194" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw195" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw153" supplier="_vw3715" xmi:type="uml:Abstraction" xmi:id="_vw196" />
+    <packagedElement name="Nodo Voz" xmi:type="uml:Class" xmi:id="_vw198">
+      <generalization general="_vw8" xmi:type="uml:Generalization" xmi:id="_vw202" />
+      <ownedAttribute name="placa" type="_vw3958" aggregation="composite" association="_vw208" xmi:type="uml:Property" xmi:id="_vw209" redefinedProperty="_vw4671" />
+      <ownedAttribute name="microfono" type="_vw36" aggregation="composite" association="_vw218" xmi:type="uml:Property" xmi:id="_vw219" />
+      <ownedConnector name="audioMic" xmi:type="uml:Connector" xmi:id="_vw4014">
+        <end role="_vw3981" partWithPort="_vw209" xmi:type="uml:ConnectorEnd" xmi:id="_vw4015" />
+        <end role="_vw3984" partWithPort="_vw219" xmi:type="uml:ConnectorEnd" xmi:id="_vw4016" />
+        <ownedComment annotatedElement="_vw4014" xmi:type="uml:Comment" xmi:id="_vw4017">
+          <body>CS 27 · CLK 18 · DATA 19</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedAttribute name="wifi" type="_vw3208" xmi:type="uml:Port" xmi:id="_vw4240">
+        <ownedComment annotatedElement="_vw4240" xmi:type="uml:Comment" xmi:id="_vw4242">
+          <body>Modo estación, red Wi-Fi de 2,4 GHz.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="mqtt" type="_vw3212" xmi:type="uml:Port" xmi:id="_vw4243">
+        <ownedComment annotatedElement="_vw4243" xmi:type="uml:Comment" xmi:id="_vw4245">
+          <body>TCP, puerto 1883.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="clienteHTTP" type="_vw3210" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4246">
+        <lowerValue value="0" xmi:type="uml:LiteralInteger" xmi:id="_vw4247" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4248" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Firmware Voz" xmi:type="uml:Class" xmi:id="_vw200">
+      <ownedAttribute name="inicio" type="_vw2383" aggregation="composite" association="_vw2394" xmi:type="uml:Property" xmi:id="_vw2395" />
+      <ownedAttribute name="voz" type="_vw2385" aggregation="composite" association="_vw2405" xmi:type="uml:Property" xmi:id="_vw2406" />
+      <ownedAttribute name="reconocimiento" type="_vw2387" aggregation="composite" association="_vw2419" xmi:type="uml:Property" xmi:id="_vw2420" />
+      <ownedAttribute name="wifi" type="_vw2389" aggregation="composite" association="_vw2430" xmi:type="uml:Property" xmi:id="_vw2431" redefinedProperty="_vw4623" />
+      <ownedAttribute name="mqtt" type="_vw2391" aggregation="composite" association="_vw2445" xmi:type="uml:Property" xmi:id="_vw2446" redefinedProperty="_vw4637" />
+      <ownedAttribute name="version" xmi:type="uml:Property" xmi:id="_vw5852">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="V1.0.1" xmi:type="uml:LiteralString" xmi:id="_vw5853" />
+      </ownedAttribute>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw5860">
+        <ownedComment annotatedElement="_vw5860" xmi:type="uml:Comment" xmi:id="_vw5861">
+          <body>Punto de entrada implementado en main/main.c del nodo.</body>
+        </ownedComment>
+      </ownedOperation>
+      <generalization general="_vw4603" xmi:type="uml:Generalization" xmi:id="_vw5876" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw204 _vw205" xmi:type="uml:Association" xmi:id="_vw203">
+      <ownedEnd type="_vw6" association="_vw203" xmi:type="uml:Property" xmi:id="_vw205">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw206" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw207" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw209 _vw210" xmi:type="uml:Association" xmi:id="_vw208">
+      <ownedEnd type="_vw198" association="_vw208" xmi:type="uml:Property" xmi:id="_vw210">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw211" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw212" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw214 _vw215" xmi:type="uml:Association" xmi:id="_vw213">
+      <ownedEnd type="_vw3958" association="_vw213" xmi:type="uml:Property" xmi:id="_vw215">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw216" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw217" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw219 _vw220" xmi:type="uml:Association" xmi:id="_vw218">
+      <ownedEnd type="_vw198" association="_vw218" xmi:type="uml:Property" xmi:id="_vw220">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw221" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw222" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw200" supplier="_vw3958" xmi:type="uml:Abstraction" xmi:id="_vw223" />
+    <packagedElement name="Nodo Caídas" xmi:type="uml:Class" xmi:id="_vw225">
+      <generalization general="_vw8" xmi:type="uml:Generalization" xmi:id="_vw229" />
+      <ownedAttribute name="placa" type="_vw4029" aggregation="composite" association="_vw235" xmi:type="uml:Property" xmi:id="_vw236" redefinedProperty="_vw4671" />
+      <ownedAttribute name="inercial" type="_vw38" aggregation="composite" association="_vw245" xmi:type="uml:Property" xmi:id="_vw246" />
+      <ownedAttribute name="bateria" type="_vw26" aggregation="composite" association="_vw250" xmi:type="uml:Property" xmi:id="_vw251">
+        <lowerValue value="0" xmi:type="uml:LiteralInteger" xmi:id="_vw4140" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4141" />
+      </ownedAttribute>
+      <ownedConnector name="i2cInercial" xmi:type="uml:Connector" xmi:id="_vw4091">
+        <end role="_vw4052" partWithPort="_vw236" xmi:type="uml:ConnectorEnd" xmi:id="_vw4092" />
+        <end role="_vw4055" partWithPort="_vw246" xmi:type="uml:ConnectorEnd" xmi:id="_vw4093" />
+        <ownedComment annotatedElement="_vw4091" xmi:type="uml:Comment" xmi:id="_vw4094">
+          <body>SDA 4 · SCL 5</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="intInercial" xmi:type="uml:Connector" xmi:id="_vw4128">
+        <end role="_vw4098" partWithPort="_vw236" xmi:type="uml:ConnectorEnd" xmi:id="_vw4129" />
+        <end role="_vw4101" partWithPort="_vw246" xmi:type="uml:ConnectorEnd" xmi:id="_vw4130" />
+        <ownedComment annotatedElement="_vw4128" xmi:type="uml:Comment" xmi:id="_vw4131">
+          <body>GPIO3</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedConnector name="adcBateria" xmi:type="uml:Connector" xmi:id="_vw4171">
+        <end role="_vw4135" partWithPort="_vw236" xmi:type="uml:ConnectorEnd" xmi:id="_vw4172" />
+        <end role="_vw3559" partWithPort="_vw251" xmi:type="uml:ConnectorEnd" xmi:id="_vw4173" />
+        <ownedComment annotatedElement="_vw4171" xmi:type="uml:Comment" xmi:id="_vw4174">
+          <body>GPIO0</body>
+        </ownedComment>
+      </ownedConnector>
+      <ownedAttribute name="wifi" type="_vw3208" xmi:type="uml:Port" xmi:id="_vw4250">
+        <ownedComment annotatedElement="_vw4250" xmi:type="uml:Comment" xmi:id="_vw4252">
+          <body>Modo estación, red Wi-Fi de 2,4 GHz.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="mqtt" type="_vw3214" xmi:type="uml:Port" xmi:id="_vw4253">
+        <ownedComment annotatedElement="_vw4253" xmi:type="uml:Comment" xmi:id="_vw4255">
+          <body>TLS y puerto 8883 predeterminado.</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="clienteHTTP" type="_vw3210" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4256">
+        <lowerValue value="0" xmi:type="uml:LiteralInteger" xmi:id="_vw4257" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4258" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Firmware Caídas" xmi:type="uml:Class" xmi:id="_vw227">
+      <ownedAttribute name="inicio" type="_vw2616" aggregation="composite" association="_vw2633" xmi:type="uml:Property" xmi:id="_vw2634" />
+      <ownedAttribute name="detector" type="_vw2618" aggregation="composite" association="_vw2644" xmi:type="uml:Property" xmi:id="_vw2645" />
+      <ownedAttribute name="algoritmo" type="_vw2620" aggregation="composite" association="_vw2659" xmi:type="uml:Property" xmi:id="_vw2660" />
+      <ownedAttribute name="cola" type="_vw2622" aggregation="composite" association="_vw2668" xmi:type="uml:Property" xmi:id="_vw2669" />
+      <ownedAttribute name="imu" type="_vw2624" aggregation="composite" association="_vw2680" xmi:type="uml:Property" xmi:id="_vw2681" />
+      <ownedAttribute name="wifi" type="_vw2626" aggregation="composite" association="_vw2693" xmi:type="uml:Property" xmi:id="_vw2694" redefinedProperty="_vw4623" />
+      <ownedAttribute name="mqtt" type="_vw2628" aggregation="composite" association="_vw2707" xmi:type="uml:Property" xmi:id="_vw2708" redefinedProperty="_vw4637" />
+      <ownedAttribute name="bateria" type="_vw2630" aggregation="composite" association="_vw2717" xmi:type="uml:Property" xmi:id="_vw2718" />
+      <ownedAttribute name="version" xmi:type="uml:Property" xmi:id="_vw6085">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="V4" xmi:type="uml:LiteralString" xmi:id="_vw6086" />
+      </ownedAttribute>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw6093">
+        <ownedComment annotatedElement="_vw6093" xmi:type="uml:Comment" xmi:id="_vw6094">
+          <body>Punto de entrada implementado en main/main.c del nodo.</body>
+        </ownedComment>
+      </ownedOperation>
+      <generalization general="_vw4603" xmi:type="uml:Generalization" xmi:id="_vw6109" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw231 _vw232" xmi:type="uml:Association" xmi:id="_vw230">
+      <ownedEnd type="_vw6" association="_vw230" xmi:type="uml:Property" xmi:id="_vw232">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw233" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw234" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw236 _vw237" xmi:type="uml:Association" xmi:id="_vw235">
+      <ownedEnd type="_vw225" association="_vw235" xmi:type="uml:Property" xmi:id="_vw237">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw238" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw239" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw241 _vw242" xmi:type="uml:Association" xmi:id="_vw240">
+      <ownedEnd type="_vw4029" association="_vw240" xmi:type="uml:Property" xmi:id="_vw242">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw243" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw244" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw246 _vw247" xmi:type="uml:Association" xmi:id="_vw245">
+      <ownedEnd type="_vw225" association="_vw245" xmi:type="uml:Property" xmi:id="_vw247">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw248" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw249" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw251 _vw252" xmi:type="uml:Association" xmi:id="_vw250">
+      <ownedEnd type="_vw225" association="_vw250" xmi:type="uml:Property" xmi:id="_vw252">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw253" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw254" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw227" supplier="_vw4029" xmi:type="uml:Abstraction" xmi:id="_vw255" />
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_vw794">
+      <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML" xmi:type="ecore:EAnnotation" xmi:id="_vw795">
+        <references href="http://www.eclipse.org/papyrus/sysml/1.4/SysML#//constraintblocks" xmi:type="ecore:EPackage" />
+      </eAnnotations>
+      <appliedProfile href="pathmap://SysML14_PROFILES/SysML.profile.uml#SysML.package_packagedElement_ConstraintBlocks" xmi:type="uml:Profile" />
+    </profileApplication>
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_vw796">
+      <eAnnotations source="http://www.eclipse.org/uml2/2.0.0/UML" xmi:type="ecore:EAnnotation" xmi:id="_vw797">
+        <references href="http://www.eclipse.org/papyrus/sysml/1.4/SysML#//portsandflows" xmi:type="ecore:EPackage" />
+      </eAnnotations>
+      <appliedProfile href="pathmap://SysML14_PROFILES/SysML.profile.uml#SysML.package_packagedElement_Ports_u0026Flows" xmi:type="uml:Profile" />
+    </profileApplication>
+    <packagedElement name="Dirección I2C de la OLED" xmi:type="uml:Class" xmi:id="_vw801">
+      <ownedRule name="configuracion" constrainedElement="_vw801" xmi:type="uml:Constraint" xmi:id="_vw803">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw804">
+          <language>OCL</language>
+          <body>direccion = 60</body>
+        </specification>
+      </ownedRule>
+      <ownedComment annotatedElement="_vw801" xmi:type="uml:Comment" xmi:id="_vw805">
+        <body>0x3C</body>
+      </ownedComment>
+      <ownedAttribute name="direccion" xmi:type="uml:Property" xmi:id="_vw806">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Dirección I2C del Pmod HYGRO" xmi:type="uml:Class" xmi:id="_vw815">
+      <ownedRule name="configuracion" constrainedElement="_vw815" xmi:type="uml:Constraint" xmi:id="_vw817">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw818">
+          <language>OCL</language>
+          <body>direccion = 64</body>
+        </specification>
+      </ownedRule>
+      <ownedComment annotatedElement="_vw815" xmi:type="uml:Comment" xmi:id="_vw819">
+        <body>0x40</body>
+      </ownedComment>
+      <ownedAttribute name="direccion" xmi:type="uml:Property" xmi:id="_vw820">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Dirección I2C del iAQ-Core" xmi:type="uml:Class" xmi:id="_vw829">
+      <ownedRule name="configuracion" constrainedElement="_vw829" xmi:type="uml:Constraint" xmi:id="_vw831">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw832">
+          <language>OCL</language>
+          <body>direccion = 90</body>
+        </specification>
+      </ownedRule>
+      <ownedComment annotatedElement="_vw829" xmi:type="uml:Comment" xmi:id="_vw833">
+        <body>0x5A</body>
+      </ownedComment>
+      <ownedAttribute name="direccion" xmi:type="uml:Property" xmi:id="_vw834">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Direcciónes I2C del MPU6050" xmi:type="uml:Class" xmi:id="_vw843">
+      <ownedRule name="configuracion" constrainedElement="_vw843" xmi:type="uml:Constraint" xmi:id="_vw845">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw846">
+          <language>OCL</language>
+          <body>direccionMin = 104 and direccionMax = 105</body>
+        </specification>
+      </ownedRule>
+      <ownedComment annotatedElement="_vw843" xmi:type="uml:Comment" xmi:id="_vw847">
+        <body>0x68 o 0x69</body>
+      </ownedComment>
+      <ownedAttribute name="direccionMin" xmi:type="uml:Property" xmi:id="_vw848">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+      </ownedAttribute>
+      <ownedAttribute name="direccionMax" xmi:type="uml:Property" xmi:id="_vw849">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="PWM del servomotor" xmi:type="uml:Class" xmi:id="_vw860">
+      <ownedRule name="configuracion" constrainedElement="_vw860" xmi:type="uml:Constraint" xmi:id="_vw862">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_vw863">
+          <language>OCL</language>
+          <body>frecuenciaHz = 50 and pulsoMinUs = 610 and pulsoMaxUs = 2440</body>
+        </specification>
+      </ownedRule>
+      <ownedComment annotatedElement="_vw860" xmi:type="uml:Comment" xmi:id="_vw864">
+        <body>50 Hz · 610–2440 µs</body>
+      </ownedComment>
+      <ownedAttribute name="frecuenciaHz" xmi:type="uml:Property" xmi:id="_vw865">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+      </ownedAttribute>
+      <ownedAttribute name="pulsoMinUs" xmi:type="uml:Property" xmi:id="_vw866">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+      </ownedAttribute>
+      <ownedAttribute name="pulsoMaxUs" xmi:type="uml:Property" xmi:id="_vw867">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Central · Arranque" xmi:type="uml:Class" xmi:id="_vw880">
+      <ownedComment annotatedElement="_vw880" xmi:type="uml:Comment" xmi:id="_vw898">
+        <body>main/main.c</body>
+      </ownedComment>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw904" />
+      <ownedAttribute name="usaGestor" type="_vw882" xmi:type="uml:Property" xmi:id="_vw905">
+        <ownedComment annotatedElement="_vw905" xmi:type="uml:Comment" xmi:id="_vw906">
+          <body>Llama a node_manager_initialize, node_manager_start</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Central · Gestor del nodo" xmi:type="uml:Class" xmi:id="_vw882">
+      <ownedComment annotatedElement="_vw882" xmi:type="uml:Comment" xmi:id="_vw907">
+        <body>main/Application/node_manager.c</body>
+      </ownedComment>
+      <ownedOperation name="node_manager_initialize" xmi:type="uml:Operation" xmi:id="_vw913" />
+      <ownedOperation name="node_manager_start" xmi:type="uml:Operation" xmi:id="_vw914" />
+      <ownedAttribute name="usaHygro" type="_vw884" xmi:type="uml:Property" xmi:id="_vw915">
+        <ownedComment annotatedElement="_vw915" xmi:type="uml:Comment" xmi:id="_vw916">
+          <body>Llama a hygrometer_initialize, hygrometer_read_data</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaIaq" type="_vw886" xmi:type="uml:Property" xmi:id="_vw917">
+        <ownedComment annotatedElement="_vw917" xmi:type="uml:Comment" xmi:id="_vw918">
+          <body>Llama a air_quality_read_data</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaLdr" type="_vw888" xmi:type="uml:Property" xmi:id="_vw919">
+        <ownedComment annotatedElement="_vw919" xmi:type="uml:Comment" xmi:id="_vw920">
+          <body>Llama a light_sensor_initialize, light_sensor_read_percentage</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaEnergia" type="_vw890" xmi:type="uml:Property" xmi:id="_vw921">
+        <ownedComment annotatedElement="_vw921" xmi:type="uml:Comment" xmi:id="_vw922">
+          <body>Llama a power_monitor_initialize, power_monitor_update, power_monitor_get_source, power_monitor_get_source_string, power_monitor_get_battery_voltage, power_monitor_get_battery_percentage</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaOled" type="_vw892" xmi:type="uml:Property" xmi:id="_vw923">
+        <ownedComment annotatedElement="_vw923" xmi:type="uml:Comment" xmi:id="_vw924">
+          <body>Llama a display_initialize, display_is_night_sleep_active, display_update</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaWifi" type="_vw894" xmi:type="uml:Property" xmi:id="_vw925">
+        <ownedComment annotatedElement="_vw925" xmi:type="uml:Comment" xmi:id="_vw926">
+          <body>Llama a wifi_start_with_saved_configuration, wifi_is_connected, wifi_is_access_point_active</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaMqtt" type="_vw896" xmi:type="uml:Property" xmi:id="_vw927">
+        <ownedComment annotatedElement="_vw927" xmi:type="uml:Comment" xmi:id="_vw928">
+          <body>Llama a mqtt_publish_telemetry_immediately, mqtt_update_sensor_telemetry, mqtt_update_analog_telemetry, mqtt_notify_night_sleep_state, mqtt_request_firmware_update, mqtt_get_thresholds</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="periodoAmbienteMs" xmi:type="uml:Property" xmi:id="_vw929">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="10000" xmi:type="uml:LiteralInteger" xmi:id="_vw930" />
+      </ownedAttribute>
+      <ownedAttribute name="periodoAnalogicoMs" xmi:type="uml:Property" xmi:id="_vw931">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="2000" xmi:type="uml:LiteralInteger" xmi:id="_vw932" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Central · Sensor de temperatura y humedad" xmi:type="uml:Class" xmi:id="_vw884">
+      <ownedComment annotatedElement="_vw884" xmi:type="uml:Comment" xmi:id="_vw933">
+        <body>main/SENSORS/hygrometer.c</body>
+      </ownedComment>
+      <ownedOperation name="hygrometer_initialize" xmi:type="uml:Operation" xmi:id="_vw939" />
+      <ownedOperation name="hygrometer_read_data" xmi:type="uml:Operation" xmi:id="_vw940" />
+      <ownedAttribute name="limiteDireccionI2CHYGRO" type="_vw815" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw941" />
+    </packagedElement>
+    <packagedElement name="Central · Sensor de calidad del aire" xmi:type="uml:Class" xmi:id="_vw886">
+      <ownedComment annotatedElement="_vw886" xmi:type="uml:Comment" xmi:id="_vw942">
+        <body>main/SENSORS/iaq_core.c</body>
+      </ownedComment>
+      <ownedOperation name="air_quality_read_data" xmi:type="uml:Operation" xmi:id="_vw948" />
+      <ownedOperation name="carbon_dioxide_reading_to_percentage" xmi:type="uml:Operation" xmi:id="_vw949" />
+      <ownedOperation name="organic_compound_reading_to_percentage" xmi:type="uml:Operation" xmi:id="_vw950" />
+      <ownedAttribute name="limiteDireccionI2CIAQ" type="_vw829" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw951" />
+    </packagedElement>
+    <packagedElement name="Central · Lectura del LDR" xmi:type="uml:Class" xmi:id="_vw888">
+      <ownedComment annotatedElement="_vw888" xmi:type="uml:Comment" xmi:id="_vw952">
+        <body>main/SENSORS/light_sensor.c</body>
+      </ownedComment>
+      <ownedOperation name="light_sensor_initialize" xmi:type="uml:Operation" xmi:id="_vw958" />
+      <ownedOperation name="light_sensor_read_percentage" xmi:type="uml:Operation" xmi:id="_vw959" />
+      <ownedOperation name="light_sensor_read_raw" xmi:type="uml:Operation" xmi:id="_vw960" />
+      <ownedOperation name="light_sensor_read_average" xmi:type="uml:Operation" xmi:id="_vw961" />
+    </packagedElement>
+    <packagedElement name="Central · Monitor de alimentación" xmi:type="uml:Class" xmi:id="_vw890">
+      <ownedComment annotatedElement="_vw890" xmi:type="uml:Comment" xmi:id="_vw962">
+        <body>main/SENSORS/power_monitor.c</body>
+      </ownedComment>
+      <ownedOperation name="power_monitor_initialize" xmi:type="uml:Operation" xmi:id="_vw968" />
+      <ownedOperation name="power_monitor_update" xmi:type="uml:Operation" xmi:id="_vw969" />
+      <ownedOperation name="power_monitor_get_source" xmi:type="uml:Operation" xmi:id="_vw970" />
+      <ownedOperation name="power_monitor_get_source_string" xmi:type="uml:Operation" xmi:id="_vw971" />
+      <ownedOperation name="power_monitor_get_battery_voltage" xmi:type="uml:Operation" xmi:id="_vw972" />
+      <ownedOperation name="power_monitor_get_battery_percentage" xmi:type="uml:Operation" xmi:id="_vw973" />
+      <ownedOperation name="power_monitor_set_software_battery_mode" xmi:type="uml:Operation" xmi:id="_vw974" />
+      <ownedAttribute name="usaWifi" type="_vw894" xmi:type="uml:Property" xmi:id="_vw975">
+        <ownedComment annotatedElement="_vw975" xmi:type="uml:Comment" xmi:id="_vw976">
+          <body>Llama a wifi_is_access_point_active</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Central · Pantalla" xmi:type="uml:Class" xmi:id="_vw892">
+      <ownedComment annotatedElement="_vw892" xmi:type="uml:Comment" xmi:id="_vw977">
+        <body>main/DISPLAY/OLED.c</body>
+      </ownedComment>
+      <ownedOperation name="display_initialize" xmi:type="uml:Operation" xmi:id="_vw983" />
+      <ownedOperation name="display_is_night_sleep_active" xmi:type="uml:Operation" xmi:id="_vw984" />
+      <ownedOperation name="display_trigger_test_alert" xmi:type="uml:Operation" xmi:id="_vw985" />
+      <ownedOperation name="display_trigger_satellite_alert" xmi:type="uml:Operation" xmi:id="_vw986" />
+      <ownedOperation name="display_silence_alarms" xmi:type="uml:Operation" xmi:id="_vw987" />
+      <ownedOperation name="display_get_state_string" xmi:type="uml:Operation" xmi:id="_vw988" />
+      <ownedOperation name="display_update" xmi:type="uml:Operation" xmi:id="_vw989" />
+      <ownedAttribute name="limiteDireccionI2COLED" type="_vw801" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw990" />
+    </packagedElement>
+    <packagedElement name="Central · Wi-Fi y servidor HTTP" xmi:type="uml:Class" xmi:id="_vw894">
+      <ownedComment annotatedElement="_vw894" xmi:type="uml:Comment" xmi:id="_vw991">
+        <body>main/WIFI/wifi.c</body>
+      </ownedComment>
+      <ownedOperation name="wifi_start_with_saved_configuration" xmi:type="uml:Operation" xmi:id="_vw997" />
+      <ownedOperation name="handle_get_satellite_credentials" xmi:type="uml:Operation" xmi:id="_vw998" />
+      <ownedOperation name="handle_ack_satellite_credentials" xmi:type="uml:Operation" xmi:id="_vw999" />
+      <ownedOperation name="wifi_initialize" xmi:type="uml:Operation" xmi:id="_vw1000" />
+      <ownedOperation name="wifi_configure_station" xmi:type="uml:Operation" xmi:id="_vw1001" />
+      <ownedOperation name="wifi_start" xmi:type="uml:Operation" xmi:id="_vw1002" />
+      <ownedOperation name="wifi_set_station_credentials" xmi:type="uml:Operation" xmi:id="_vw1003" />
+      <ownedOperation name="wifi_register_event_handler" xmi:type="uml:Operation" xmi:id="_vw1004" />
+      <ownedOperation name="wifi_is_connected" xmi:type="uml:Operation" xmi:id="_vw1005" />
+      <ownedOperation name="wifi_is_access_point_active" xmi:type="uml:Operation" xmi:id="_vw1006" />
+      <ownedOperation name="wifi_get_connection_info" xmi:type="uml:Operation" xmi:id="_vw1007" />
+      <ownedAttribute name="usaEnergia" type="_vw890" xmi:type="uml:Property" xmi:id="_vw1008">
+        <ownedComment annotatedElement="_vw1008" xmi:type="uml:Comment" xmi:id="_vw1009">
+          <body>Llama a power_monitor_get_source_string, power_monitor_get_battery_voltage, power_monitor_get_battery_percentage, power_monitor_set_software_battery_mode</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaOled" type="_vw892" xmi:type="uml:Property" xmi:id="_vw1010">
+        <ownedComment annotatedElement="_vw1010" xmi:type="uml:Comment" xmi:id="_vw1011">
+          <body>Llama a display_is_night_sleep_active, display_trigger_satellite_alert, display_get_state_string</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaMqtt" type="_vw896" xmi:type="uml:Property" xmi:id="_vw1012">
+        <ownedComment annotatedElement="_vw1012" xmi:type="uml:Comment" xmi:id="_vw1013">
+          <body>Llama a mqtt_start_thingsboard, mqtt_publish_telemetry_immediately, mqtt_enqueue_satellite_telemetry, mqtt_get_offline_queue_count</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4620" xmi:type="uml:Generalization" xmi:id="_vw4980" />
+    </packagedElement>
+    <packagedElement name="Central · Cliente MQTT" xmi:type="uml:Class" xmi:id="_vw896">
+      <ownedComment annotatedElement="_vw896" xmi:type="uml:Comment" xmi:id="_vw1014">
+        <body>main/MQTT/mqtt.c</body>
+      </ownedComment>
+      <ownedOperation name="mqtt_start_thingsboard" xmi:type="uml:Operation" xmi:id="_vw1020" />
+      <ownedOperation name="mqtt_publish_telemetry_immediately" xmi:type="uml:Operation" xmi:id="_vw1021" />
+      <ownedOperation name="mqtt_update_sensor_telemetry" xmi:type="uml:Operation" xmi:id="_vw1022" />
+      <ownedOperation name="mqtt_update_analog_telemetry" xmi:type="uml:Operation" xmi:id="_vw1023" />
+      <ownedOperation name="mqtt_notify_night_sleep_state" xmi:type="uml:Operation" xmi:id="_vw1024" />
+      <ownedOperation name="mqtt_request_firmware_update" xmi:type="uml:Operation" xmi:id="_vw1025" />
+      <ownedOperation name="mqtt_enqueue_satellite_telemetry" xmi:type="uml:Operation" xmi:id="_vw1026" />
+      <ownedOperation name="mqtt_get_offline_queue_count" xmi:type="uml:Operation" xmi:id="_vw1027" />
+      <ownedOperation name="mqtt_get_thresholds" xmi:type="uml:Operation" xmi:id="_vw1028" />
+      <ownedAttribute name="usaIaq" type="_vw886" xmi:type="uml:Property" xmi:id="_vw1029">
+        <ownedComment annotatedElement="_vw1029" xmi:type="uml:Comment" xmi:id="_vw1030">
+          <body>Llama a carbon_dioxide_reading_to_percentage, organic_compound_reading_to_percentage</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaOled" type="_vw892" xmi:type="uml:Property" xmi:id="_vw1031">
+        <ownedComment annotatedElement="_vw1031" xmi:type="uml:Comment" xmi:id="_vw1032">
+          <body>Llama a display_is_night_sleep_active, display_trigger_test_alert, display_silence_alarms, display_get_state_string</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaWifi" type="_vw894" xmi:type="uml:Property" xmi:id="_vw1033">
+        <ownedComment annotatedElement="_vw1033" xmi:type="uml:Comment" xmi:id="_vw1034">
+          <body>Llama a wifi_get_connection_info</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="periodoMs" xmi:type="uml:Property" xmi:id="_vw1035">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="15000" xmi:type="uml:LiteralInteger" xmi:id="_vw1036" />
+      </ownedAttribute>
+      <ownedAttribute name="registrosRAM" xmi:type="uml:Property" xmi:id="_vw1037">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="100" xmi:type="uml:LiteralInteger" xmi:id="_vw1038" />
+      </ownedAttribute>
+      <generalization general="_vw4634" xmi:type="uml:Generalization" xmi:id="_vw4981" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw900 _vw901" xmi:type="uml:Association" xmi:id="_vw899">
+      <ownedEnd type="_vw42" association="_vw899" xmi:type="uml:Property" xmi:id="_vw901">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw902" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw903" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw909 _vw910" xmi:type="uml:Association" xmi:id="_vw908">
+      <ownedEnd type="_vw42" association="_vw908" xmi:type="uml:Property" xmi:id="_vw910">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw911" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw912" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw935 _vw936" xmi:type="uml:Association" xmi:id="_vw934">
+      <ownedEnd type="_vw42" association="_vw934" xmi:type="uml:Property" xmi:id="_vw936">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw937" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw938" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw944 _vw945" xmi:type="uml:Association" xmi:id="_vw943">
+      <ownedEnd type="_vw42" association="_vw943" xmi:type="uml:Property" xmi:id="_vw945">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw946" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw947" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw954 _vw955" xmi:type="uml:Association" xmi:id="_vw953">
+      <ownedEnd type="_vw42" association="_vw953" xmi:type="uml:Property" xmi:id="_vw955">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw956" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw957" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw964 _vw965" xmi:type="uml:Association" xmi:id="_vw963">
+      <ownedEnd type="_vw42" association="_vw963" xmi:type="uml:Property" xmi:id="_vw965">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw966" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw967" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw979 _vw980" xmi:type="uml:Association" xmi:id="_vw978">
+      <ownedEnd type="_vw42" association="_vw978" xmi:type="uml:Property" xmi:id="_vw980">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw981" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw982" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw993 _vw994" xmi:type="uml:Association" xmi:id="_vw992">
+      <ownedEnd type="_vw42" association="_vw992" xmi:type="uml:Property" xmi:id="_vw994">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw995" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw996" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1016 _vw1017" xmi:type="uml:Association" xmi:id="_vw1015">
+      <ownedEnd type="_vw42" association="_vw1015" xmi:type="uml:Property" xmi:id="_vw1017">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1018" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1019" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw880" supplier="_vw882" xmi:type="uml:Dependency" xmi:id="_vw1286">
+      <ownedComment annotatedElement="_vw1286" xmi:type="uml:Comment" xmi:id="_vw1287">
+        <body>node_manager_initialize, node_manager_start</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw882" supplier="_vw884" xmi:type="uml:Dependency" xmi:id="_vw1288">
+      <ownedComment annotatedElement="_vw1288" xmi:type="uml:Comment" xmi:id="_vw1289">
+        <body>hygrometer_initialize, hygrometer_read_data</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw882" supplier="_vw886" xmi:type="uml:Dependency" xmi:id="_vw1295">
+      <ownedComment annotatedElement="_vw1295" xmi:type="uml:Comment" xmi:id="_vw1296">
+        <body>air_quality_read_data</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw882" supplier="_vw888" xmi:type="uml:Dependency" xmi:id="_vw1302">
+      <ownedComment annotatedElement="_vw1302" xmi:type="uml:Comment" xmi:id="_vw1303">
+        <body>light_sensor_initialize, light_sensor_read_percentage</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw882" supplier="_vw890" xmi:type="uml:Dependency" xmi:id="_vw1309">
+      <ownedComment annotatedElement="_vw1309" xmi:type="uml:Comment" xmi:id="_vw1310">
+        <body>power_monitor_initialize, power_monitor_update, power_monitor_get_source, power_monitor_get_source_string, power_monitor_get_battery_voltage, power_monitor_get_battery_percentage</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw882" supplier="_vw892" xmi:type="uml:Dependency" xmi:id="_vw1311">
+      <ownedComment annotatedElement="_vw1311" xmi:type="uml:Comment" xmi:id="_vw1312">
+        <body>display_initialize, display_is_night_sleep_active, display_update</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw882" supplier="_vw894" xmi:type="uml:Dependency" xmi:id="_vw1313">
+      <ownedComment annotatedElement="_vw1313" xmi:type="uml:Comment" xmi:id="_vw1314">
+        <body>wifi_start_with_saved_configuration, wifi_is_connected, wifi_is_access_point_active</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw882" supplier="_vw896" xmi:type="uml:Dependency" xmi:id="_vw1315">
+      <ownedComment annotatedElement="_vw1315" xmi:type="uml:Comment" xmi:id="_vw1316">
+        <body>mqtt_publish_telemetry_immediately, mqtt_update_sensor_telemetry, mqtt_update_analog_telemetry, mqtt_notify_night_sleep_state, mqtt_request_firmware_update, mqtt_get_thresholds</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw890" supplier="_vw894" xmi:type="uml:Dependency" xmi:id="_vw1317">
+      <ownedComment annotatedElement="_vw1317" xmi:type="uml:Comment" xmi:id="_vw1318">
+        <body>wifi_is_access_point_active</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw894" supplier="_vw890" xmi:type="uml:Dependency" xmi:id="_vw1324">
+      <ownedComment annotatedElement="_vw1324" xmi:type="uml:Comment" xmi:id="_vw1325">
+        <body>power_monitor_get_source_string, power_monitor_get_battery_voltage, power_monitor_get_battery_percentage, power_monitor_set_software_battery_mode</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw894" supplier="_vw892" xmi:type="uml:Dependency" xmi:id="_vw1331">
+      <ownedComment annotatedElement="_vw1331" xmi:type="uml:Comment" xmi:id="_vw1332">
+        <body>display_is_night_sleep_active, display_trigger_satellite_alert, display_get_state_string</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw894" supplier="_vw896" xmi:type="uml:Dependency" xmi:id="_vw1338">
+      <ownedComment annotatedElement="_vw1338" xmi:type="uml:Comment" xmi:id="_vw1339">
+        <body>mqtt_start_thingsboard, mqtt_publish_telemetry_immediately, mqtt_enqueue_satellite_telemetry, mqtt_get_offline_queue_count</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw896" supplier="_vw886" xmi:type="uml:Dependency" xmi:id="_vw1345">
+      <ownedComment annotatedElement="_vw1345" xmi:type="uml:Comment" xmi:id="_vw1346">
+        <body>carbon_dioxide_reading_to_percentage, organic_compound_reading_to_percentage</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw896" supplier="_vw892" xmi:type="uml:Dependency" xmi:id="_vw1352">
+      <ownedComment annotatedElement="_vw1352" xmi:type="uml:Comment" xmi:id="_vw1353">
+        <body>display_is_night_sleep_active, display_trigger_test_alert, display_silence_alarms, display_get_state_string</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw896" supplier="_vw894" xmi:type="uml:Dependency" xmi:id="_vw1359">
+      <ownedComment annotatedElement="_vw1359" xmi:type="uml:Comment" xmi:id="_vw1360">
+        <body>wifi_get_connection_info</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Puerta · Arranque" xmi:type="uml:Class" xmi:id="_vw1366">
+      <ownedComment annotatedElement="_vw1366" xmi:type="uml:Comment" xmi:id="_vw1376">
+        <body>main/main.c</body>
+      </ownedComment>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw1382" />
+      <ownedAttribute name="usaDetector" type="_vw1368" xmi:type="uml:Property" xmi:id="_vw1383">
+        <ownedComment annotatedElement="_vw1383" xmi:type="uml:Comment" xmi:id="_vw1384">
+          <body>Llama a door_system_run</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Puerta · Detección de puerta" xmi:type="uml:Class" xmi:id="_vw1368">
+      <ownedComment annotatedElement="_vw1368" xmi:type="uml:Comment" xmi:id="_vw1385">
+        <body>main/DoorSensor/door_sensor.c</body>
+      </ownedComment>
+      <ownedOperation name="door_system_run" xmi:type="uml:Operation" xmi:id="_vw1391" />
+      <ownedOperation name="configure_door_sensor" xmi:type="uml:Operation" xmi:id="_vw1392" />
+      <ownedOperation name="enter_door_deep_sleep" xmi:type="uml:Operation" xmi:id="_vw1393" />
+      <ownedOperation name="is_door_open" xmi:type="uml:Operation" xmi:id="_vw1394" />
+      <ownedOperation name="is_night_time" xmi:type="uml:Operation" xmi:id="_vw1395" />
+      <ownedOperation name="get_battery_percentage" xmi:type="uml:Operation" xmi:id="_vw1396" />
+      <ownedOperation name="get_formatted_current_time" xmi:type="uml:Operation" xmi:id="_vw1397" />
+      <ownedAttribute name="usaWifi" type="_vw1370" xmi:type="uml:Property" xmi:id="_vw1398">
+        <ownedComment annotatedElement="_vw1398" xmi:type="uml:Comment" xmi:id="_vw1399">
+          <body>Llama a wifi_start_with_saved_configuration</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Puerta · Wi-Fi" xmi:type="uml:Class" xmi:id="_vw1370">
+      <ownedComment annotatedElement="_vw1370" xmi:type="uml:Comment" xmi:id="_vw1400">
+        <body>main/WIFI/WiFi.c</body>
+      </ownedComment>
+      <ownedOperation name="wifi_init" xmi:type="uml:Operation" xmi:id="_vw1406" />
+      <ownedOperation name="wifi_start_with_saved_configuration" xmi:type="uml:Operation" xmi:id="_vw1407" />
+      <ownedOperation name="wifi_configure_sta" xmi:type="uml:Operation" xmi:id="_vw1408" />
+      <ownedOperation name="wifi_start" xmi:type="uml:Operation" xmi:id="_vw1409" />
+      <ownedOperation name="wifi_set_sta_credentials" xmi:type="uml:Operation" xmi:id="_vw1410" />
+      <ownedOperation name="wifi_register_event_handler" xmi:type="uml:Operation" xmi:id="_vw1411" />
+      <ownedAttribute name="usaDetector" type="_vw1368" xmi:type="uml:Property" xmi:id="_vw1412">
+        <ownedComment annotatedElement="_vw1412" xmi:type="uml:Comment" xmi:id="_vw1413">
+          <body>Llama a enter_door_deep_sleep</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaCredenciales" type="_vw1372" xmi:type="uml:Property" xmi:id="_vw1414">
+        <ownedComment annotatedElement="_vw1414" xmi:type="uml:Comment" xmi:id="_vw1415">
+          <body>Llama a mailbox_synchronize, mailbox_get_access_point, mailbox_matches_pin, mailbox_result_description</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaMqtt" type="_vw1374" xmi:type="uml:Property" xmi:id="_vw1416">
+        <ownedComment annotatedElement="_vw1416" xmi:type="uml:Comment" xmi:id="_vw1417">
+          <body>Llama a start_thingsboard</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4620" xmi:type="uml:Generalization" xmi:id="_vw5202" />
+    </packagedElement>
+    <packagedElement name="Puerta · Cliente de credenciales" xmi:type="uml:Class" xmi:id="_vw1372">
+      <ownedComment annotatedElement="_vw1372" xmi:type="uml:Comment" xmi:id="_vw1418">
+        <body>main/Mailbox/mailbox.c</body>
+      </ownedComment>
+      <ownedOperation name="mailbox_synchronize" xmi:type="uml:Operation" xmi:id="_vw1424" />
+      <ownedOperation name="mailbox_get_access_point" xmi:type="uml:Operation" xmi:id="_vw1425" />
+      <ownedOperation name="mailbox_initialize" xmi:type="uml:Operation" xmi:id="_vw1426" />
+      <ownedOperation name="mailbox_matches_pin" xmi:type="uml:Operation" xmi:id="_vw1427" />
+      <ownedOperation name="mailbox_set_pin" xmi:type="uml:Operation" xmi:id="_vw1428" />
+      <ownedOperation name="mailbox_set_key" xmi:type="uml:Operation" xmi:id="_vw1429" />
+      <ownedOperation name="mailbox_has_key" xmi:type="uml:Operation" xmi:id="_vw1430" />
+      <ownedOperation name="mailbox_set_access_point" xmi:type="uml:Operation" xmi:id="_vw1431" />
+      <ownedOperation name="mailbox_result_description" xmi:type="uml:Operation" xmi:id="_vw1432" />
+    </packagedElement>
+    <packagedElement name="Puerta · Cliente MQTT" xmi:type="uml:Class" xmi:id="_vw1374">
+      <ownedComment annotatedElement="_vw1374" xmi:type="uml:Comment" xmi:id="_vw1433">
+        <body>main/MQTT/MQTT.c</body>
+      </ownedComment>
+      <ownedOperation name="start_thingsboard" xmi:type="uml:Operation" xmi:id="_vw1439" />
+      <ownedOperation name="publish_door_telemetry" xmi:type="uml:Operation" xmi:id="_vw1440" />
+      <ownedOperation name="mqtt_request_ota_update" xmi:type="uml:Operation" xmi:id="_vw1441" />
+      <ownedAttribute name="usaDetector" type="_vw1368" xmi:type="uml:Property" xmi:id="_vw1442">
+        <ownedComment annotatedElement="_vw1442" xmi:type="uml:Comment" xmi:id="_vw1443">
+          <body>Llama a enter_door_deep_sleep, is_door_open, is_night_time, get_battery_percentage, get_formatted_current_time</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4634" xmi:type="uml:Generalization" xmi:id="_vw5203" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw1378 _vw1379" xmi:type="uml:Association" xmi:id="_vw1377">
+      <ownedEnd type="_vw89" association="_vw1377" xmi:type="uml:Property" xmi:id="_vw1379">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1380" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1381" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1387 _vw1388" xmi:type="uml:Association" xmi:id="_vw1386">
+      <ownedEnd type="_vw89" association="_vw1386" xmi:type="uml:Property" xmi:id="_vw1388">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1389" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1390" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1402 _vw1403" xmi:type="uml:Association" xmi:id="_vw1401">
+      <ownedEnd type="_vw89" association="_vw1401" xmi:type="uml:Property" xmi:id="_vw1403">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1404" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1405" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1420 _vw1421" xmi:type="uml:Association" xmi:id="_vw1419">
+      <ownedEnd type="_vw89" association="_vw1419" xmi:type="uml:Property" xmi:id="_vw1421">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1422" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1423" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1435 _vw1436" xmi:type="uml:Association" xmi:id="_vw1434">
+      <ownedEnd type="_vw89" association="_vw1434" xmi:type="uml:Property" xmi:id="_vw1436">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1437" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1438" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw1366" supplier="_vw1368" xmi:type="uml:Dependency" xmi:id="_vw1569">
+      <ownedComment annotatedElement="_vw1569" xmi:type="uml:Comment" xmi:id="_vw1570">
+        <body>door_system_run</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1368" supplier="_vw1370" xmi:type="uml:Dependency" xmi:id="_vw1571">
+      <ownedComment annotatedElement="_vw1571" xmi:type="uml:Comment" xmi:id="_vw1572">
+        <body>wifi_start_with_saved_configuration</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1370" supplier="_vw1368" xmi:type="uml:Dependency" xmi:id="_vw1578">
+      <ownedComment annotatedElement="_vw1578" xmi:type="uml:Comment" xmi:id="_vw1579">
+        <body>enter_door_deep_sleep</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1370" supplier="_vw1372" xmi:type="uml:Dependency" xmi:id="_vw1585">
+      <ownedComment annotatedElement="_vw1585" xmi:type="uml:Comment" xmi:id="_vw1586">
+        <body>mailbox_synchronize, mailbox_get_access_point, mailbox_matches_pin, mailbox_result_description</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1370" supplier="_vw1374" xmi:type="uml:Dependency" xmi:id="_vw1592">
+      <ownedComment annotatedElement="_vw1592" xmi:type="uml:Comment" xmi:id="_vw1593">
+        <body>start_thingsboard</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1374" supplier="_vw1368" xmi:type="uml:Dependency" xmi:id="_vw1599">
+      <ownedComment annotatedElement="_vw1599" xmi:type="uml:Comment" xmi:id="_vw1600">
+        <body>enter_door_deep_sleep, is_door_open, is_night_time, get_battery_percentage, get_formatted_current_time</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Inundación · Arranque" xmi:type="uml:Class" xmi:id="_vw1606">
+      <ownedComment annotatedElement="_vw1606" xmi:type="uml:Comment" xmi:id="_vw1614">
+        <body>main/main.c</body>
+      </ownedComment>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw1620" />
+      <ownedAttribute name="usaDetector" type="_vw1608" xmi:type="uml:Property" xmi:id="_vw1621">
+        <ownedComment annotatedElement="_vw1621" xmi:type="uml:Comment" xmi:id="_vw1622">
+          <body>Llama a flood_detector_run</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Inundación · Detección y estado RTC" xmi:type="uml:Class" xmi:id="_vw1608">
+      <ownedComment annotatedElement="_vw1608" xmi:type="uml:Comment" xmi:id="_vw1623">
+        <body>main/FloodDetection/flood_detector.c</body>
+      </ownedComment>
+      <ownedOperation name="flood_detector_run" xmi:type="uml:Operation" xmi:id="_vw1629" />
+      <ownedOperation name="sample_and_record_water_state" xmi:type="uml:Operation" xmi:id="_vw1630" />
+      <ownedOperation name="enter_flood_deep_sleep" xmi:type="uml:Operation" xmi:id="_vw1631" />
+      <ownedOperation name="configure_water_sensor" xmi:type="uml:Operation" xmi:id="_vw1632" />
+      <ownedOperation name="get_pending_water_state" xmi:type="uml:Operation" xmi:id="_vw1633" />
+      <ownedOperation name="confirm_pending_water_state" xmi:type="uml:Operation" xmi:id="_vw1634" />
+      <ownedOperation name="is_night_time" xmi:type="uml:Operation" xmi:id="_vw1635" />
+      <ownedOperation name="get_battery_percentage" xmi:type="uml:Operation" xmi:id="_vw1636" />
+      <ownedOperation name="get_formatted_current_time" xmi:type="uml:Operation" xmi:id="_vw1637" />
+      <ownedAttribute name="usaWifi" type="_vw1610" xmi:type="uml:Property" xmi:id="_vw1638">
+        <ownedComment annotatedElement="_vw1638" xmi:type="uml:Comment" xmi:id="_vw1639">
+          <body>Llama a wifi_start_with_saved_configuration</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaMqtt" type="_vw1612" xmi:type="uml:Property" xmi:id="_vw1640">
+        <ownedComment annotatedElement="_vw1640" xmi:type="uml:Comment" xmi:id="_vw1641">
+          <body>Llama a start_flood_monitoring</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="reintentoPendienteUs" xmi:type="uml:Property" xmi:id="_vw1642">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="30000000" xmi:type="uml:LiteralInteger" xmi:id="_vw1643" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Inundación · Wi-Fi" xmi:type="uml:Class" xmi:id="_vw1610">
+      <ownedComment annotatedElement="_vw1610" xmi:type="uml:Comment" xmi:id="_vw1644">
+        <body>main/WIFI/WiFi.c</body>
+      </ownedComment>
+      <ownedOperation name="wifi_init" xmi:type="uml:Operation" xmi:id="_vw1650" />
+      <ownedOperation name="wifi_start_with_saved_configuration" xmi:type="uml:Operation" xmi:id="_vw1651" />
+      <ownedOperation name="wifi_register_event_handler" xmi:type="uml:Operation" xmi:id="_vw1652" />
+      <ownedAttribute name="usaDetector" type="_vw1608" xmi:type="uml:Property" xmi:id="_vw1653">
+        <ownedComment annotatedElement="_vw1653" xmi:type="uml:Comment" xmi:id="_vw1654">
+          <body>Llama a enter_flood_deep_sleep</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaMqtt" type="_vw1612" xmi:type="uml:Property" xmi:id="_vw1655">
+        <ownedComment annotatedElement="_vw1655" xmi:type="uml:Comment" xmi:id="_vw1656">
+          <body>Llama a start_thingsboard</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4620" xmi:type="uml:Generalization" xmi:id="_vw5404" />
+    </packagedElement>
+    <packagedElement name="Inundación · Cliente MQTT" xmi:type="uml:Class" xmi:id="_vw1612">
+      <ownedComment annotatedElement="_vw1612" xmi:type="uml:Comment" xmi:id="_vw1657">
+        <body>main/MQTT/MQTT.c</body>
+      </ownedComment>
+      <ownedOperation name="start_thingsboard" xmi:type="uml:Operation" xmi:id="_vw1663" />
+      <ownedOperation name="start_flood_monitoring" xmi:type="uml:Operation" xmi:id="_vw1664" />
+      <ownedAttribute name="usaDetector" type="_vw1608" xmi:type="uml:Property" xmi:id="_vw1665">
+        <ownedComment annotatedElement="_vw1665" xmi:type="uml:Comment" xmi:id="_vw1666">
+          <body>Llama a sample_and_record_water_state, enter_flood_deep_sleep, get_pending_water_state, confirm_pending_water_state, is_night_time, get_battery_percentage, get_formatted_current_time</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4634" xmi:type="uml:Generalization" xmi:id="_vw5405" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw1616 _vw1617" xmi:type="uml:Association" xmi:id="_vw1615">
+      <ownedEnd type="_vw121" association="_vw1615" xmi:type="uml:Property" xmi:id="_vw1617">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1618" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1619" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1625 _vw1626" xmi:type="uml:Association" xmi:id="_vw1624">
+      <ownedEnd type="_vw121" association="_vw1624" xmi:type="uml:Property" xmi:id="_vw1626">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1627" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1628" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1646 _vw1647" xmi:type="uml:Association" xmi:id="_vw1645">
+      <ownedEnd type="_vw121" association="_vw1645" xmi:type="uml:Property" xmi:id="_vw1647">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1648" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1649" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1659 _vw1660" xmi:type="uml:Association" xmi:id="_vw1658">
+      <ownedEnd type="_vw121" association="_vw1658" xmi:type="uml:Property" xmi:id="_vw1660">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1661" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1662" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw1606" supplier="_vw1608" xmi:type="uml:Dependency" xmi:id="_vw1776">
+      <ownedComment annotatedElement="_vw1776" xmi:type="uml:Comment" xmi:id="_vw1777">
+        <body>flood_detector_run</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1608" supplier="_vw1610" xmi:type="uml:Dependency" xmi:id="_vw1778">
+      <ownedComment annotatedElement="_vw1778" xmi:type="uml:Comment" xmi:id="_vw1779">
+        <body>wifi_start_with_saved_configuration</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1608" supplier="_vw1612" xmi:type="uml:Dependency" xmi:id="_vw1785">
+      <ownedComment annotatedElement="_vw1785" xmi:type="uml:Comment" xmi:id="_vw1786">
+        <body>start_flood_monitoring</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1610" supplier="_vw1608" xmi:type="uml:Dependency" xmi:id="_vw1792">
+      <ownedComment annotatedElement="_vw1792" xmi:type="uml:Comment" xmi:id="_vw1793">
+        <body>enter_flood_deep_sleep</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1610" supplier="_vw1612" xmi:type="uml:Dependency" xmi:id="_vw1799">
+      <ownedComment annotatedElement="_vw1799" xmi:type="uml:Comment" xmi:id="_vw1800">
+        <body>start_thingsboard</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1612" supplier="_vw1608" xmi:type="uml:Dependency" xmi:id="_vw1806">
+      <ownedComment annotatedElement="_vw1806" xmi:type="uml:Comment" xmi:id="_vw1807">
+        <body>sample_and_record_water_state, enter_flood_deep_sleep, get_pending_water_state, confirm_pending_water_state, is_night_time, get_battery_percentage, get_formatted_current_time</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Pastillero · Arranque" xmi:type="uml:Class" xmi:id="_vw1813">
+      <ownedComment annotatedElement="_vw1813" xmi:type="uml:Comment" xmi:id="_vw1835">
+        <body>main/main.c</body>
+      </ownedComment>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw1841" />
+      <ownedAttribute name="usaInicializacion" type="_vw1815" xmi:type="uml:Property" xmi:id="_vw1842">
+        <ownedComment annotatedElement="_vw1842" xmi:type="uml:Comment" xmi:id="_vw1843">
+          <body>Llama a system_initialize</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaDispensador" type="_vw1817" xmi:type="uml:Property" xmi:id="_vw1844">
+        <ownedComment annotatedElement="_vw1844" xmi:type="uml:Comment" xmi:id="_vw1845">
+          <body>Llama a pill_dispenser_start</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaWifi" type="_vw1829" xmi:type="uml:Property" xmi:id="_vw1846">
+        <ownedComment annotatedElement="_vw1846" xmi:type="uml:Comment" xmi:id="_vw1847">
+          <body>Llama a wifi_start_with_saved_configuration</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Pastillero · Inicialización del sistema" xmi:type="uml:Class" xmi:id="_vw1815">
+      <ownedComment annotatedElement="_vw1815" xmi:type="uml:Comment" xmi:id="_vw1848">
+        <body>main/initialization/initialization.c</body>
+      </ownedComment>
+      <ownedOperation name="system_initialize" xmi:type="uml:Operation" xmi:id="_vw1854" />
+      <ownedAttribute name="usaDispensador" type="_vw1817" xmi:type="uml:Property" xmi:id="_vw1855">
+        <ownedComment annotatedElement="_vw1855" xmi:type="uml:Comment" xmi:id="_vw1856">
+          <body>Llama a pill_dispenser_initialize</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaServo" type="_vw1819" xmi:type="uml:Property" xmi:id="_vw1857">
+        <ownedComment annotatedElement="_vw1857" xmi:type="uml:Comment" xmi:id="_vw1858">
+          <body>Llama a servo_initialize</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaOled" type="_vw1821" xmi:type="uml:Property" xmi:id="_vw1859">
+        <ownedComment annotatedElement="_vw1859" xmi:type="uml:Comment" xmi:id="_vw1860">
+          <body>Llama a oled_initialize</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaLed" type="_vw1823" xmi:type="uml:Property" xmi:id="_vw1861">
+        <ownedComment annotatedElement="_vw1861" xmi:type="uml:Comment" xmi:id="_vw1862">
+          <body>Llama a led_initialize</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaPulsador" type="_vw1825" xmi:type="uml:Property" xmi:id="_vw1863">
+        <ownedComment annotatedElement="_vw1863" xmi:type="uml:Comment" xmi:id="_vw1864">
+          <body>Llama a button_initialize</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaWifi" type="_vw1829" xmi:type="uml:Property" xmi:id="_vw1865">
+        <ownedComment annotatedElement="_vw1865" xmi:type="uml:Comment" xmi:id="_vw1866">
+          <body>Llama a wifi_initialize</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaCredenciales" type="_vw1831" xmi:type="uml:Property" xmi:id="_vw1867">
+        <ownedComment annotatedElement="_vw1867" xmi:type="uml:Comment" xmi:id="_vw1868">
+          <body>Llama a mailbox_initialize</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Pastillero · Control de dispensación" xmi:type="uml:Class" xmi:id="_vw1817">
+      <ownedComment annotatedElement="_vw1817" xmi:type="uml:Comment" xmi:id="_vw1869">
+        <body>main/pill_dispenser/pill_dispenser.c</body>
+      </ownedComment>
+      <ownedOperation name="pill_dispenser_initialize" xmi:type="uml:Operation" xmi:id="_vw1875" />
+      <ownedOperation name="pill_dispenser_start" xmi:type="uml:Operation" xmi:id="_vw1876" />
+      <ownedOperation name="pill_dispenser_request_dispense" xmi:type="uml:Operation" xmi:id="_vw1877" />
+      <ownedOperation name="pill_dispenser_set_schedule" xmi:type="uml:Operation" xmi:id="_vw1878" />
+      <ownedOperation name="pill_dispenser_set_doses" xmi:type="uml:Operation" xmi:id="_vw1879" />
+      <ownedOperation name="pill_dispenser_get_configuration" xmi:type="uml:Operation" xmi:id="_vw1880" />
+      <ownedOperation name="pill_dispenser_request_refill" xmi:type="uml:Operation" xmi:id="_vw1881" />
+      <ownedOperation name="pill_dispenser_request_confirmation" xmi:type="uml:Operation" xmi:id="_vw1882" />
+      <ownedOperation name="pill_dispenser_confirm_from_isr" xmi:type="uml:Operation" xmi:id="_vw1883" />
+      <ownedOperation name="pill_dispenser_is_idle" xmi:type="uml:Operation" xmi:id="_vw1884" />
+      <ownedAttribute name="usaServo" type="_vw1819" xmi:type="uml:Property" xmi:id="_vw1885">
+        <ownedComment annotatedElement="_vw1885" xmi:type="uml:Comment" xmi:id="_vw1886">
+          <body>Llama a servo_dispense_section</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaOled" type="_vw1821" xmi:type="uml:Property" xmi:id="_vw1887">
+        <ownedComment annotatedElement="_vw1887" xmi:type="uml:Comment" xmi:id="_vw1888">
+          <body>Llama a oled_show_status, oled_show_message</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaLed" type="_vw1823" xmi:type="uml:Property" xmi:id="_vw1889">
+        <ownedComment annotatedElement="_vw1889" xmi:type="uml:Comment" xmi:id="_vw1890">
+          <body>Llama a led_start_blinking, led_stop_blinking</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaWifi" type="_vw1829" xmi:type="uml:Property" xmi:id="_vw1891">
+        <ownedComment annotatedElement="_vw1891" xmi:type="uml:Comment" xmi:id="_vw1892">
+          <body>Llama a wifi_is_connected</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaMqtt" type="_vw1833" xmi:type="uml:Property" xmi:id="_vw1893">
+        <ownedComment annotatedElement="_vw1893" xmi:type="uml:Comment" xmi:id="_vw1894">
+          <body>Llama a thingsboard_send_event</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Pastillero · Control del servo" xmi:type="uml:Class" xmi:id="_vw1819">
+      <ownedComment annotatedElement="_vw1819" xmi:type="uml:Comment" xmi:id="_vw1895">
+        <body>main/servo/servo.c</body>
+      </ownedComment>
+      <ownedOperation name="servo_initialize" xmi:type="uml:Operation" xmi:id="_vw1901" />
+      <ownedOperation name="servo_dispense_section" xmi:type="uml:Operation" xmi:id="_vw1902" />
+      <ownedOperation name="servo_is_busy" xmi:type="uml:Operation" xmi:id="_vw1903" />
+      <ownedAttribute name="limitePWMPastillero" type="_vw860" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw1904" />
+    </packagedElement>
+    <packagedElement name="Pastillero · Pantalla" xmi:type="uml:Class" xmi:id="_vw1821">
+      <ownedComment annotatedElement="_vw1821" xmi:type="uml:Comment" xmi:id="_vw1905">
+        <body>main/oled/oled.c</body>
+      </ownedComment>
+      <ownedOperation name="oled_initialize" xmi:type="uml:Operation" xmi:id="_vw1911" />
+      <ownedOperation name="oled_show_status" xmi:type="uml:Operation" xmi:id="_vw1912" />
+      <ownedOperation name="oled_show_message" xmi:type="uml:Operation" xmi:id="_vw1913" />
+      <ownedAttribute name="limiteDireccionI2COLED" type="_vw801" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw1914" />
+    </packagedElement>
+    <packagedElement name="Pastillero · Indicador de estado" xmi:type="uml:Class" xmi:id="_vw1823">
+      <ownedComment annotatedElement="_vw1823" xmi:type="uml:Comment" xmi:id="_vw1915">
+        <body>main/led/led.c</body>
+      </ownedComment>
+      <ownedOperation name="led_initialize" xmi:type="uml:Operation" xmi:id="_vw1921" />
+      <ownedOperation name="led_start_blinking" xmi:type="uml:Operation" xmi:id="_vw1922" />
+      <ownedOperation name="led_stop_blinking" xmi:type="uml:Operation" xmi:id="_vw1923" />
+    </packagedElement>
+    <packagedElement name="Pastillero · Pulsador" xmi:type="uml:Class" xmi:id="_vw1825">
+      <ownedComment annotatedElement="_vw1825" xmi:type="uml:Comment" xmi:id="_vw1924">
+        <body>main/button/button.c</body>
+      </ownedComment>
+      <ownedOperation name="button_initialize" xmi:type="uml:Operation" xmi:id="_vw1930" />
+      <ownedOperation name="button_is_pressed" xmi:type="uml:Operation" xmi:id="_vw1931" />
+      <ownedAttribute name="usaDispensador" type="_vw1817" xmi:type="uml:Property" xmi:id="_vw1932">
+        <ownedComment annotatedElement="_vw1932" xmi:type="uml:Comment" xmi:id="_vw1933">
+          <body>Llama a pill_dispenser_confirm_from_isr</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Pastillero · Medida de batería" xmi:type="uml:Class" xmi:id="_vw1827">
+      <ownedComment annotatedElement="_vw1827" xmi:type="uml:Comment" xmi:id="_vw1934">
+        <body>main/battery/battery.c</body>
+      </ownedComment>
+      <ownedOperation name="battery_read" xmi:type="uml:Operation" xmi:id="_vw1940" />
+      <ownedAttribute name="usaServo" type="_vw1819" xmi:type="uml:Property" xmi:id="_vw1941">
+        <ownedComment annotatedElement="_vw1941" xmi:type="uml:Comment" xmi:id="_vw1942">
+          <body>Llama a servo_is_busy</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Pastillero · Wi-Fi" xmi:type="uml:Class" xmi:id="_vw1829">
+      <ownedComment annotatedElement="_vw1829" xmi:type="uml:Comment" xmi:id="_vw1943">
+        <body>main/wifi/wifi.c</body>
+      </ownedComment>
+      <ownedOperation name="wifi_initialize" xmi:type="uml:Operation" xmi:id="_vw1949" />
+      <ownedOperation name="wifi_start_with_saved_configuration" xmi:type="uml:Operation" xmi:id="_vw1950" />
+      <ownedOperation name="wifi_is_connected" xmi:type="uml:Operation" xmi:id="_vw1951" />
+      <ownedOperation name="wifi_is_connected_to_main_network" xmi:type="uml:Operation" xmi:id="_vw1952" />
+      <ownedAttribute name="usaDispensador" type="_vw1817" xmi:type="uml:Property" xmi:id="_vw1953">
+        <ownedComment annotatedElement="_vw1953" xmi:type="uml:Comment" xmi:id="_vw1954">
+          <body>Llama a pill_dispenser_is_idle</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaCredenciales" type="_vw1831" xmi:type="uml:Property" xmi:id="_vw1955">
+        <ownedComment annotatedElement="_vw1955" xmi:type="uml:Comment" xmi:id="_vw1956">
+          <body>Llama a mailbox_synchronize, mailbox_get_backup_access_point, mailbox_result_to_text</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaMqtt" type="_vw1833" xmi:type="uml:Property" xmi:id="_vw1957">
+        <ownedComment annotatedElement="_vw1957" xmi:type="uml:Comment" xmi:id="_vw1958">
+          <body>Llama a thingsboard_start</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4620" xmi:type="uml:Generalization" xmi:id="_vw5701" />
+    </packagedElement>
+    <packagedElement name="Pastillero · Cliente de credenciales" xmi:type="uml:Class" xmi:id="_vw1831">
+      <ownedComment annotatedElement="_vw1831" xmi:type="uml:Comment" xmi:id="_vw1959">
+        <body>main/mailbox/mailbox.c</body>
+      </ownedComment>
+      <ownedOperation name="mailbox_synchronize" xmi:type="uml:Operation" xmi:id="_vw1965" />
+      <ownedOperation name="mailbox_get_backup_access_point" xmi:type="uml:Operation" xmi:id="_vw1966" />
+      <ownedOperation name="mailbox_initialize" xmi:type="uml:Operation" xmi:id="_vw1967" />
+      <ownedOperation name="mailbox_is_pin_correct" xmi:type="uml:Operation" xmi:id="_vw1968" />
+      <ownedOperation name="mailbox_set_pin" xmi:type="uml:Operation" xmi:id="_vw1969" />
+      <ownedOperation name="mailbox_set_node_key" xmi:type="uml:Operation" xmi:id="_vw1970" />
+      <ownedOperation name="mailbox_has_node_key" xmi:type="uml:Operation" xmi:id="_vw1971" />
+      <ownedOperation name="mailbox_set_backup_access_point" xmi:type="uml:Operation" xmi:id="_vw1972" />
+      <ownedOperation name="mailbox_result_to_text" xmi:type="uml:Operation" xmi:id="_vw1973" />
+    </packagedElement>
+    <packagedElement name="Pastillero · Cliente MQTT" xmi:type="uml:Class" xmi:id="_vw1833">
+      <ownedComment annotatedElement="_vw1833" xmi:type="uml:Comment" xmi:id="_vw1974">
+        <body>main/thingsboard/thingsboard.c</body>
+      </ownedComment>
+      <ownedOperation name="thingsboard_start" xmi:type="uml:Operation" xmi:id="_vw1980" />
+      <ownedOperation name="thingsboard_send_battery" xmi:type="uml:Operation" xmi:id="_vw1981" />
+      <ownedOperation name="thingsboard_send_event" xmi:type="uml:Operation" xmi:id="_vw1982" />
+      <ownedOperation name="thingsboard_send_attributes" xmi:type="uml:Operation" xmi:id="_vw1983" />
+      <ownedAttribute name="usaDispensador" type="_vw1817" xmi:type="uml:Property" xmi:id="_vw1984">
+        <ownedComment annotatedElement="_vw1984" xmi:type="uml:Comment" xmi:id="_vw1985">
+          <body>Llama a pill_dispenser_request_dispense, pill_dispenser_set_schedule, pill_dispenser_set_doses, pill_dispenser_get_configuration, pill_dispenser_request_refill, pill_dispenser_request_confirmation</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaBateria" type="_vw1827" xmi:type="uml:Property" xmi:id="_vw1986">
+        <ownedComment annotatedElement="_vw1986" xmi:type="uml:Comment" xmi:id="_vw1987">
+          <body>Llama a battery_read</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4634" xmi:type="uml:Generalization" xmi:id="_vw5702" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw1837 _vw1838" xmi:type="uml:Association" xmi:id="_vw1836">
+      <ownedEnd type="_vw153" association="_vw1836" xmi:type="uml:Property" xmi:id="_vw1838">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1839" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1840" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1850 _vw1851" xmi:type="uml:Association" xmi:id="_vw1849">
+      <ownedEnd type="_vw153" association="_vw1849" xmi:type="uml:Property" xmi:id="_vw1851">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1852" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1853" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1871 _vw1872" xmi:type="uml:Association" xmi:id="_vw1870">
+      <ownedEnd type="_vw153" association="_vw1870" xmi:type="uml:Property" xmi:id="_vw1872">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1873" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1874" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1897 _vw1898" xmi:type="uml:Association" xmi:id="_vw1896">
+      <ownedEnd type="_vw153" association="_vw1896" xmi:type="uml:Property" xmi:id="_vw1898">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1899" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1900" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1907 _vw1908" xmi:type="uml:Association" xmi:id="_vw1906">
+      <ownedEnd type="_vw153" association="_vw1906" xmi:type="uml:Property" xmi:id="_vw1908">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1909" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1910" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1917 _vw1918" xmi:type="uml:Association" xmi:id="_vw1916">
+      <ownedEnd type="_vw153" association="_vw1916" xmi:type="uml:Property" xmi:id="_vw1918">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1919" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1920" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1926 _vw1927" xmi:type="uml:Association" xmi:id="_vw1925">
+      <ownedEnd type="_vw153" association="_vw1925" xmi:type="uml:Property" xmi:id="_vw1927">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1928" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1929" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1936 _vw1937" xmi:type="uml:Association" xmi:id="_vw1935">
+      <ownedEnd type="_vw153" association="_vw1935" xmi:type="uml:Property" xmi:id="_vw1937">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1938" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1939" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1945 _vw1946" xmi:type="uml:Association" xmi:id="_vw1944">
+      <ownedEnd type="_vw153" association="_vw1944" xmi:type="uml:Property" xmi:id="_vw1946">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1947" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1948" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1961 _vw1962" xmi:type="uml:Association" xmi:id="_vw1960">
+      <ownedEnd type="_vw153" association="_vw1960" xmi:type="uml:Property" xmi:id="_vw1962">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1963" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1964" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw1976 _vw1977" xmi:type="uml:Association" xmi:id="_vw1975">
+      <ownedEnd type="_vw153" association="_vw1975" xmi:type="uml:Property" xmi:id="_vw1977">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw1978" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw1979" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw1813" supplier="_vw1815" xmi:type="uml:Dependency" xmi:id="_vw2274">
+      <ownedComment annotatedElement="_vw2274" xmi:type="uml:Comment" xmi:id="_vw2275">
+        <body>system_initialize</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1813" supplier="_vw1817" xmi:type="uml:Dependency" xmi:id="_vw2276">
+      <ownedComment annotatedElement="_vw2276" xmi:type="uml:Comment" xmi:id="_vw2277">
+        <body>pill_dispenser_start</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1813" supplier="_vw1829" xmi:type="uml:Dependency" xmi:id="_vw2278">
+      <ownedComment annotatedElement="_vw2278" xmi:type="uml:Comment" xmi:id="_vw2279">
+        <body>wifi_start_with_saved_configuration</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1815" supplier="_vw1817" xmi:type="uml:Dependency" xmi:id="_vw2280">
+      <ownedComment annotatedElement="_vw2280" xmi:type="uml:Comment" xmi:id="_vw2281">
+        <body>pill_dispenser_initialize</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1815" supplier="_vw1819" xmi:type="uml:Dependency" xmi:id="_vw2287">
+      <ownedComment annotatedElement="_vw2287" xmi:type="uml:Comment" xmi:id="_vw2288">
+        <body>servo_initialize</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1815" supplier="_vw1821" xmi:type="uml:Dependency" xmi:id="_vw2294">
+      <ownedComment annotatedElement="_vw2294" xmi:type="uml:Comment" xmi:id="_vw2295">
+        <body>oled_initialize</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1815" supplier="_vw1823" xmi:type="uml:Dependency" xmi:id="_vw2301">
+      <ownedComment annotatedElement="_vw2301" xmi:type="uml:Comment" xmi:id="_vw2302">
+        <body>led_initialize</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1815" supplier="_vw1825" xmi:type="uml:Dependency" xmi:id="_vw2303">
+      <ownedComment annotatedElement="_vw2303" xmi:type="uml:Comment" xmi:id="_vw2304">
+        <body>button_initialize</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1815" supplier="_vw1829" xmi:type="uml:Dependency" xmi:id="_vw2305">
+      <ownedComment annotatedElement="_vw2305" xmi:type="uml:Comment" xmi:id="_vw2306">
+        <body>wifi_initialize</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1815" supplier="_vw1831" xmi:type="uml:Dependency" xmi:id="_vw2307">
+      <ownedComment annotatedElement="_vw2307" xmi:type="uml:Comment" xmi:id="_vw2308">
+        <body>mailbox_initialize</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1817" supplier="_vw1819" xmi:type="uml:Dependency" xmi:id="_vw2309">
+      <ownedComment annotatedElement="_vw2309" xmi:type="uml:Comment" xmi:id="_vw2310">
+        <body>servo_dispense_section</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1817" supplier="_vw1821" xmi:type="uml:Dependency" xmi:id="_vw2316">
+      <ownedComment annotatedElement="_vw2316" xmi:type="uml:Comment" xmi:id="_vw2317">
+        <body>oled_show_status, oled_show_message</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1817" supplier="_vw1823" xmi:type="uml:Dependency" xmi:id="_vw2323">
+      <ownedComment annotatedElement="_vw2323" xmi:type="uml:Comment" xmi:id="_vw2324">
+        <body>led_start_blinking, led_stop_blinking</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1817" supplier="_vw1829" xmi:type="uml:Dependency" xmi:id="_vw2330">
+      <ownedComment annotatedElement="_vw2330" xmi:type="uml:Comment" xmi:id="_vw2331">
+        <body>wifi_is_connected</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1817" supplier="_vw1833" xmi:type="uml:Dependency" xmi:id="_vw2332">
+      <ownedComment annotatedElement="_vw2332" xmi:type="uml:Comment" xmi:id="_vw2333">
+        <body>thingsboard_send_event</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1825" supplier="_vw1817" xmi:type="uml:Dependency" xmi:id="_vw2334">
+      <ownedComment annotatedElement="_vw2334" xmi:type="uml:Comment" xmi:id="_vw2335">
+        <body>pill_dispenser_confirm_from_isr</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1827" supplier="_vw1819" xmi:type="uml:Dependency" xmi:id="_vw2341">
+      <ownedComment annotatedElement="_vw2341" xmi:type="uml:Comment" xmi:id="_vw2342">
+        <body>servo_is_busy</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1829" supplier="_vw1817" xmi:type="uml:Dependency" xmi:id="_vw2348">
+      <ownedComment annotatedElement="_vw2348" xmi:type="uml:Comment" xmi:id="_vw2349">
+        <body>pill_dispenser_is_idle</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1829" supplier="_vw1831" xmi:type="uml:Dependency" xmi:id="_vw2355">
+      <ownedComment annotatedElement="_vw2355" xmi:type="uml:Comment" xmi:id="_vw2356">
+        <body>mailbox_synchronize, mailbox_get_backup_access_point, mailbox_result_to_text</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1829" supplier="_vw1833" xmi:type="uml:Dependency" xmi:id="_vw2362">
+      <ownedComment annotatedElement="_vw2362" xmi:type="uml:Comment" xmi:id="_vw2363">
+        <body>thingsboard_start</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1833" supplier="_vw1817" xmi:type="uml:Dependency" xmi:id="_vw2369">
+      <ownedComment annotatedElement="_vw2369" xmi:type="uml:Comment" xmi:id="_vw2370">
+        <body>pill_dispenser_request_dispense, pill_dispenser_set_schedule, pill_dispenser_set_doses, pill_dispenser_get_configuration, pill_dispenser_request_refill, pill_dispenser_request_confirmation</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw1833" supplier="_vw1827" xmi:type="uml:Dependency" xmi:id="_vw2376">
+      <ownedComment annotatedElement="_vw2376" xmi:type="uml:Comment" xmi:id="_vw2377">
+        <body>battery_read</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Voz · Arranque" xmi:type="uml:Class" xmi:id="_vw2383">
+      <ownedComment annotatedElement="_vw2383" xmi:type="uml:Comment" xmi:id="_vw2393">
+        <body>main/main.c</body>
+      </ownedComment>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw2399" />
+      <ownedAttribute name="usaVoz" type="_vw2385" xmi:type="uml:Property" xmi:id="_vw2400">
+        <ownedComment annotatedElement="_vw2400" xmi:type="uml:Comment" xmi:id="_vw2401">
+          <body>Llama a initialize_voice_node</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaWifi" type="_vw2389" xmi:type="uml:Property" xmi:id="_vw2402">
+        <ownedComment annotatedElement="_vw2402" xmi:type="uml:Comment" xmi:id="_vw2403">
+          <body>Llama a wifi_start_with_saved_configuration</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Voz · Captura y decisión" xmi:type="uml:Class" xmi:id="_vw2385">
+      <ownedComment annotatedElement="_vw2385" xmi:type="uml:Comment" xmi:id="_vw2404">
+        <body>main/Voice/voice.c</body>
+      </ownedComment>
+      <ownedOperation name="initialize_voice_node" xmi:type="uml:Operation" xmi:id="_vw2410" />
+      <ownedOperation name="initialize_microphone" xmi:type="uml:Operation" xmi:id="_vw2411" />
+      <ownedAttribute name="usaReconocimiento" type="_vw2387" xmi:type="uml:Property" xmi:id="_vw2412">
+        <ownedComment annotatedElement="_vw2412" xmi:type="uml:Comment" xmi:id="_vw2413">
+          <body>Llama a initialize_spectrum, calculate_spectrum, dynamic_time_warping_distance, model_threshold, recognize_word</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaMqtt" type="_vw2391" xmi:type="uml:Property" xmi:id="_vw2414">
+        <ownedComment annotatedElement="_vw2414" xmi:type="uml:Comment" xmi:id="_vw2415">
+          <body>Llama a publish_voice_telemetry</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="muestreoHz" xmi:type="uml:Property" xmi:id="_vw2416">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="8000" xmi:type="uml:LiteralInteger" xmi:id="_vw2417" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Voz · Reconocimiento de voz" xmi:type="uml:Class" xmi:id="_vw2387">
+      <ownedComment annotatedElement="_vw2387" xmi:type="uml:Comment" xmi:id="_vw2418">
+        <body>main/Voice/voice_recognition.c</body>
+      </ownedComment>
+      <ownedOperation name="initialize_spectrum" xmi:type="uml:Operation" xmi:id="_vw2424" />
+      <ownedOperation name="calculate_spectrum" xmi:type="uml:Operation" xmi:id="_vw2425" />
+      <ownedOperation name="dynamic_time_warping_distance" xmi:type="uml:Operation" xmi:id="_vw2426" />
+      <ownedOperation name="model_threshold" xmi:type="uml:Operation" xmi:id="_vw2427" />
+      <ownedOperation name="recognize_word" xmi:type="uml:Operation" xmi:id="_vw2428" />
+    </packagedElement>
+    <packagedElement name="Voz · Wi-Fi" xmi:type="uml:Class" xmi:id="_vw2389">
+      <ownedComment annotatedElement="_vw2389" xmi:type="uml:Comment" xmi:id="_vw2429">
+        <body>main/WiFi/WiFi.c</body>
+      </ownedComment>
+      <ownedOperation name="wifi_init" xmi:type="uml:Operation" xmi:id="_vw2435" />
+      <ownedOperation name="wifi_start_with_saved_configuration" xmi:type="uml:Operation" xmi:id="_vw2436" />
+      <ownedOperation name="wifi_configure_station_interface" xmi:type="uml:Operation" xmi:id="_vw2437" />
+      <ownedOperation name="wifi_start" xmi:type="uml:Operation" xmi:id="_vw2438" />
+      <ownedOperation name="wifi_set_station_interface_credentials" xmi:type="uml:Operation" xmi:id="_vw2439" />
+      <ownedOperation name="wifi_register_event_handler" xmi:type="uml:Operation" xmi:id="_vw2440" />
+      <ownedOperation name="wifi_get_connection_info" xmi:type="uml:Operation" xmi:id="_vw2441" />
+      <ownedAttribute name="usaMqtt" type="_vw2391" xmi:type="uml:Property" xmi:id="_vw2442">
+        <ownedComment annotatedElement="_vw2442" xmi:type="uml:Comment" xmi:id="_vw2443">
+          <body>Llama a start_thingsboard</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4620" xmi:type="uml:Generalization" xmi:id="_vw5877" />
+    </packagedElement>
+    <packagedElement name="Voz · Cliente MQTT" xmi:type="uml:Class" xmi:id="_vw2391">
+      <ownedComment annotatedElement="_vw2391" xmi:type="uml:Comment" xmi:id="_vw2444">
+        <body>main/MQTT/MQTT.c</body>
+      </ownedComment>
+      <ownedOperation name="start_thingsboard" xmi:type="uml:Operation" xmi:id="_vw2450" />
+      <ownedOperation name="publish_voice_telemetry" xmi:type="uml:Operation" xmi:id="_vw2451" />
+      <ownedOperation name="publish_wireless_status" xmi:type="uml:Operation" xmi:id="_vw2452" />
+      <ownedOperation name="publish_device_attributes" xmi:type="uml:Operation" xmi:id="_vw2453" />
+      <ownedAttribute name="usaWifi" type="_vw2389" xmi:type="uml:Property" xmi:id="_vw2454">
+        <ownedComment annotatedElement="_vw2454" xmi:type="uml:Comment" xmi:id="_vw2455">
+          <body>Llama a wifi_get_connection_info</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4634" xmi:type="uml:Generalization" xmi:id="_vw5878" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw2395 _vw2396" xmi:type="uml:Association" xmi:id="_vw2394">
+      <ownedEnd type="_vw200" association="_vw2394" xmi:type="uml:Property" xmi:id="_vw2396">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2397" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2398" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2406 _vw2407" xmi:type="uml:Association" xmi:id="_vw2405">
+      <ownedEnd type="_vw200" association="_vw2405" xmi:type="uml:Property" xmi:id="_vw2407">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2408" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2409" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2420 _vw2421" xmi:type="uml:Association" xmi:id="_vw2419">
+      <ownedEnd type="_vw200" association="_vw2419" xmi:type="uml:Property" xmi:id="_vw2421">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2422" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2423" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2431 _vw2432" xmi:type="uml:Association" xmi:id="_vw2430">
+      <ownedEnd type="_vw200" association="_vw2430" xmi:type="uml:Property" xmi:id="_vw2432">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2433" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2434" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2446 _vw2447" xmi:type="uml:Association" xmi:id="_vw2445">
+      <ownedEnd type="_vw200" association="_vw2445" xmi:type="uml:Property" xmi:id="_vw2447">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2448" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2449" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw2383" supplier="_vw2385" xmi:type="uml:Dependency" xmi:id="_vw2584">
+      <ownedComment annotatedElement="_vw2584" xmi:type="uml:Comment" xmi:id="_vw2585">
+        <body>initialize_voice_node</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2383" supplier="_vw2389" xmi:type="uml:Dependency" xmi:id="_vw2586">
+      <ownedComment annotatedElement="_vw2586" xmi:type="uml:Comment" xmi:id="_vw2587">
+        <body>wifi_start_with_saved_configuration</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2385" supplier="_vw2387" xmi:type="uml:Dependency" xmi:id="_vw2588">
+      <ownedComment annotatedElement="_vw2588" xmi:type="uml:Comment" xmi:id="_vw2589">
+        <body>initialize_spectrum, calculate_spectrum, dynamic_time_warping_distance, model_threshold, recognize_word</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2385" supplier="_vw2391" xmi:type="uml:Dependency" xmi:id="_vw2595">
+      <ownedComment annotatedElement="_vw2595" xmi:type="uml:Comment" xmi:id="_vw2596">
+        <body>publish_voice_telemetry</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2389" supplier="_vw2391" xmi:type="uml:Dependency" xmi:id="_vw2602">
+      <ownedComment annotatedElement="_vw2602" xmi:type="uml:Comment" xmi:id="_vw2603">
+        <body>start_thingsboard</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2391" supplier="_vw2389" xmi:type="uml:Dependency" xmi:id="_vw2609">
+      <ownedComment annotatedElement="_vw2609" xmi:type="uml:Comment" xmi:id="_vw2610">
+        <body>wifi_get_connection_info</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Caídas · Arranque" xmi:type="uml:Class" xmi:id="_vw2616">
+      <ownedComment annotatedElement="_vw2616" xmi:type="uml:Comment" xmi:id="_vw2632">
+        <body>main/main.c</body>
+      </ownedComment>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw2638" />
+      <ownedAttribute name="usaDetector" type="_vw2618" xmi:type="uml:Property" xmi:id="_vw2639">
+        <ownedComment annotatedElement="_vw2639" xmi:type="uml:Comment" xmi:id="_vw2640">
+          <body>Llama a start_fall_detector</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaWifi" type="_vw2626" xmi:type="uml:Property" xmi:id="_vw2641">
+        <ownedComment annotatedElement="_vw2641" xmi:type="uml:Comment" xmi:id="_vw2642">
+          <body>Llama a wifi_start_with_saved_configuration</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Caídas · Adquisición y detección" xmi:type="uml:Class" xmi:id="_vw2618">
+      <ownedComment annotatedElement="_vw2618" xmi:type="uml:Comment" xmi:id="_vw2643">
+        <body>main/FallDetection/fall_detector.c</body>
+      </ownedComment>
+      <ownedOperation name="start_fall_detector" xmi:type="uml:Operation" xmi:id="_vw2649" />
+      <ownedOperation name="fall_sensor_is_operational" xmi:type="uml:Operation" xmi:id="_vw2650" />
+      <ownedOperation name="restart_after_firmware_update" xmi:type="uml:Operation" xmi:id="_vw2651" />
+      <ownedAttribute name="usaAlgoritmo" type="_vw2620" xmi:type="uml:Property" xmi:id="_vw2652">
+        <ownedComment annotatedElement="_vw2652" xmi:type="uml:Comment" xmi:id="_vw2653">
+          <body>Llama a initialize_fall_detection, mark_fall_samples_missing, process_fall_sample</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaCola" type="_vw2622" xmi:type="uml:Property" xmi:id="_vw2654">
+        <ownedComment annotatedElement="_vw2654" xmi:type="uml:Comment" xmi:id="_vw2655">
+          <body>Llama a record_fall_alert</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="usaImu" type="_vw2624" xmi:type="uml:Property" xmi:id="_vw2656">
+        <ownedComment annotatedElement="_vw2656" xmi:type="uml:Comment" xmi:id="_vw2657">
+          <body>Llama a mpu6050_initialize, mpu6050_read_sample_queue, mpu6050_close, mpu6050_enable_movement_interrupt</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Caídas · Clasificación de caída" xmi:type="uml:Class" xmi:id="_vw2620">
+      <ownedComment annotatedElement="_vw2620" xmi:type="uml:Comment" xmi:id="_vw2658">
+        <body>main/FallDetection/fall_detection.c</body>
+      </ownedComment>
+      <ownedOperation name="initialize_fall_detection" xmi:type="uml:Operation" xmi:id="_vw2664" />
+      <ownedOperation name="mark_fall_samples_missing" xmi:type="uml:Operation" xmi:id="_vw2665" />
+      <ownedOperation name="process_fall_sample" xmi:type="uml:Operation" xmi:id="_vw2666" />
+    </packagedElement>
+    <packagedElement name="Caídas · Alertas pendientes en NVS" xmi:type="uml:Class" xmi:id="_vw2622">
+      <ownedComment annotatedElement="_vw2622" xmi:type="uml:Comment" xmi:id="_vw2667">
+        <body>main/FallDetection/fall_alerts.c</body>
+      </ownedComment>
+      <ownedOperation name="initialize_alert_queue" xmi:type="uml:Operation" xmi:id="_vw2673" />
+      <ownedOperation name="record_fall_alert" xmi:type="uml:Operation" xmi:id="_vw2674" />
+      <ownedOperation name="acknowledge_alert" xmi:type="uml:Operation" xmi:id="_vw2675" />
+      <ownedOperation name="peek_first_alert" xmi:type="uml:Operation" xmi:id="_vw2676" />
+      <ownedAttribute name="avisosNVS" xmi:type="uml:Property" xmi:id="_vw2677">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="16" xmi:type="uml:LiteralInteger" xmi:id="_vw2678" />
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement name="Caídas · Control del MPU6050" xmi:type="uml:Class" xmi:id="_vw2624">
+      <ownedComment annotatedElement="_vw2624" xmi:type="uml:Comment" xmi:id="_vw2679">
+        <body>main/MPU6050/mpu6050.c</body>
+      </ownedComment>
+      <ownedOperation name="mpu6050_initialize" xmi:type="uml:Operation" xmi:id="_vw2685" />
+      <ownedOperation name="mpu6050_read_sample_queue" xmi:type="uml:Operation" xmi:id="_vw2686" />
+      <ownedOperation name="mpu6050_close" xmi:type="uml:Operation" xmi:id="_vw2687" />
+      <ownedOperation name="mpu6050_enable_movement_interrupt" xmi:type="uml:Operation" xmi:id="_vw2688" />
+      <ownedAttribute name="muestreoHz" xmi:type="uml:Property" xmi:id="_vw2689">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="100" xmi:type="uml:LiteralInteger" xmi:id="_vw2690" />
+      </ownedAttribute>
+      <ownedAttribute name="limiteDireccionI2CMPU6050" type="_vw843" aggregation="composite" xmi:type="uml:Property" xmi:id="_vw2691" />
+    </packagedElement>
+    <packagedElement name="Caídas · Wi-Fi" xmi:type="uml:Class" xmi:id="_vw2626">
+      <ownedComment annotatedElement="_vw2626" xmi:type="uml:Comment" xmi:id="_vw2692">
+        <body>main/WiFi/WiFi.c</body>
+      </ownedComment>
+      <ownedOperation name="wifi_init" xmi:type="uml:Operation" xmi:id="_vw2698" />
+      <ownedOperation name="wifi_start_with_saved_configuration" xmi:type="uml:Operation" xmi:id="_vw2699" />
+      <ownedOperation name="wifi_configure_station_interface" xmi:type="uml:Operation" xmi:id="_vw2700" />
+      <ownedOperation name="wifi_start" xmi:type="uml:Operation" xmi:id="_vw2701" />
+      <ownedOperation name="wifi_set_station_interface_credentials" xmi:type="uml:Operation" xmi:id="_vw2702" />
+      <ownedOperation name="wifi_register_event_handler" xmi:type="uml:Operation" xmi:id="_vw2703" />
+      <ownedAttribute name="usaMqtt" type="_vw2628" xmi:type="uml:Property" xmi:id="_vw2704">
+        <ownedComment annotatedElement="_vw2704" xmi:type="uml:Comment" xmi:id="_vw2705">
+          <body>Llama a start_thingsboard</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4620" xmi:type="uml:Generalization" xmi:id="_vw6110" />
+    </packagedElement>
+    <packagedElement name="Caídas · Cliente MQTT" xmi:type="uml:Class" xmi:id="_vw2628">
+      <ownedComment annotatedElement="_vw2628" xmi:type="uml:Comment" xmi:id="_vw2706">
+        <body>main/MQTT/MQTT.c</body>
+      </ownedComment>
+      <ownedOperation name="start_thingsboard" xmi:type="uml:Operation" xmi:id="_vw2712" />
+      <ownedOperation name="publish_battery_telemetry" xmi:type="uml:Operation" xmi:id="_vw2713" />
+      <ownedAttribute name="usaCola" type="_vw2622" xmi:type="uml:Property" xmi:id="_vw2714">
+        <ownedComment annotatedElement="_vw2714" xmi:type="uml:Comment" xmi:id="_vw2715">
+          <body>Llama a acknowledge_alert, peek_first_alert</body>
+        </ownedComment>
+      </ownedAttribute>
+      <generalization general="_vw4634" xmi:type="uml:Generalization" xmi:id="_vw6111" />
+    </packagedElement>
+    <packagedElement name="Caídas · Medida de batería" xmi:type="uml:Class" xmi:id="_vw2630">
+      <ownedComment annotatedElement="_vw2630" xmi:type="uml:Comment" xmi:id="_vw2716">
+        <body>main/Battery/battery.c</body>
+      </ownedComment>
+      <ownedOperation name="configure_battery" xmi:type="uml:Operation" xmi:id="_vw2722" />
+      <ownedOperation name="read_battery_level" xmi:type="uml:Operation" xmi:id="_vw2723" />
+      <ownedAttribute name="usaMqtt" type="_vw2628" xmi:type="uml:Property" xmi:id="_vw2724">
+        <ownedComment annotatedElement="_vw2724" xmi:type="uml:Comment" xmi:id="_vw2725">
+          <body>Llama a publish_battery_telemetry</body>
+        </ownedComment>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2634 _vw2635" xmi:type="uml:Association" xmi:id="_vw2633">
+      <ownedEnd type="_vw227" association="_vw2633" xmi:type="uml:Property" xmi:id="_vw2635">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2636" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2637" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2645 _vw2646" xmi:type="uml:Association" xmi:id="_vw2644">
+      <ownedEnd type="_vw227" association="_vw2644" xmi:type="uml:Property" xmi:id="_vw2646">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2647" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2648" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2660 _vw2661" xmi:type="uml:Association" xmi:id="_vw2659">
+      <ownedEnd type="_vw227" association="_vw2659" xmi:type="uml:Property" xmi:id="_vw2661">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2662" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2663" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2669 _vw2670" xmi:type="uml:Association" xmi:id="_vw2668">
+      <ownedEnd type="_vw227" association="_vw2668" xmi:type="uml:Property" xmi:id="_vw2670">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2671" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2672" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2681 _vw2682" xmi:type="uml:Association" xmi:id="_vw2680">
+      <ownedEnd type="_vw227" association="_vw2680" xmi:type="uml:Property" xmi:id="_vw2682">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2683" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2684" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2694 _vw2695" xmi:type="uml:Association" xmi:id="_vw2693">
+      <ownedEnd type="_vw227" association="_vw2693" xmi:type="uml:Property" xmi:id="_vw2695">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2696" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2697" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2708 _vw2709" xmi:type="uml:Association" xmi:id="_vw2707">
+      <ownedEnd type="_vw227" association="_vw2707" xmi:type="uml:Property" xmi:id="_vw2709">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2710" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2711" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw2718 _vw2719" xmi:type="uml:Association" xmi:id="_vw2717">
+      <ownedEnd type="_vw227" association="_vw2717" xmi:type="uml:Property" xmi:id="_vw2719">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw2720" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw2721" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement client="_vw2616" supplier="_vw2618" xmi:type="uml:Dependency" xmi:id="_vw2929">
+      <ownedComment annotatedElement="_vw2929" xmi:type="uml:Comment" xmi:id="_vw2930">
+        <body>start_fall_detector</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2616" supplier="_vw2626" xmi:type="uml:Dependency" xmi:id="_vw2931">
+      <ownedComment annotatedElement="_vw2931" xmi:type="uml:Comment" xmi:id="_vw2932">
+        <body>wifi_start_with_saved_configuration</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2618" supplier="_vw2620" xmi:type="uml:Dependency" xmi:id="_vw2933">
+      <ownedComment annotatedElement="_vw2933" xmi:type="uml:Comment" xmi:id="_vw2934">
+        <body>initialize_fall_detection, mark_fall_samples_missing, process_fall_sample</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2618" supplier="_vw2622" xmi:type="uml:Dependency" xmi:id="_vw2940">
+      <ownedComment annotatedElement="_vw2940" xmi:type="uml:Comment" xmi:id="_vw2941">
+        <body>record_fall_alert</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2618" supplier="_vw2624" xmi:type="uml:Dependency" xmi:id="_vw2947">
+      <ownedComment annotatedElement="_vw2947" xmi:type="uml:Comment" xmi:id="_vw2948">
+        <body>mpu6050_initialize, mpu6050_read_sample_queue, mpu6050_close, mpu6050_enable_movement_interrupt</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2626" supplier="_vw2628" xmi:type="uml:Dependency" xmi:id="_vw2954">
+      <ownedComment annotatedElement="_vw2954" xmi:type="uml:Comment" xmi:id="_vw2955">
+        <body>start_thingsboard</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2628" supplier="_vw2622" xmi:type="uml:Dependency" xmi:id="_vw2961">
+      <ownedComment annotatedElement="_vw2961" xmi:type="uml:Comment" xmi:id="_vw2962">
+        <body>acknowledge_alert, peek_first_alert</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2630" supplier="_vw2628" xmi:type="uml:Dependency" xmi:id="_vw2968">
+      <ownedComment annotatedElement="_vw2968" xmi:type="uml:Comment" xmi:id="_vw2969">
+        <body>publish_battery_telemetry</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Arranque de cada nodo · main/main.c" xmi:type="uml:Class" xmi:id="_vw2978">
+      <ownedComment annotatedElement="_vw2978" xmi:type="uml:Comment" xmi:id="_vw2980">
+        <body>Cada proyecto compila y ejecuta su propio app_main().</body>
+      </ownedComment>
+      <ownedOperation name="app_main" xmi:type="uml:Operation" xmi:id="_vw2984" />
+    </packagedElement>
+    <packagedElement client="_vw2978" supplier="_vw882" xmi:type="uml:Dependency" xmi:id="_vw3002">
+      <ownedComment annotatedElement="_vw3002" xmi:type="uml:Comment" xmi:id="_vw3003">
+        <body>Dependencia de arranque del proyecto del nodo.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2978" supplier="_vw1368" xmi:type="uml:Dependency" xmi:id="_vw3045">
+      <ownedComment annotatedElement="_vw3045" xmi:type="uml:Comment" xmi:id="_vw3046">
+        <body>Dependencia de arranque del proyecto del nodo.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2978" supplier="_vw1608" xmi:type="uml:Dependency" xmi:id="_vw3077">
+      <ownedComment annotatedElement="_vw3077" xmi:type="uml:Comment" xmi:id="_vw3078">
+        <body>Dependencia de arranque del proyecto del nodo.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2978" supplier="_vw1817" xmi:type="uml:Dependency" xmi:id="_vw3103">
+      <ownedComment annotatedElement="_vw3103" xmi:type="uml:Comment" xmi:id="_vw3104">
+        <body>Dependencia de arranque del proyecto del nodo.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2978" supplier="_vw2385" xmi:type="uml:Dependency" xmi:id="_vw3129">
+      <ownedComment annotatedElement="_vw3129" xmi:type="uml:Comment" xmi:id="_vw3130">
+        <body>Dependencia de arranque del proyecto del nodo.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement client="_vw2978" supplier="_vw2618" xmi:type="uml:Dependency" xmi:id="_vw3155">
+      <ownedComment annotatedElement="_vw3155" xmi:type="uml:Comment" xmi:id="_vw3156">
+        <body>Dependencia de arranque del proyecto del nodo.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="I2C" xmi:type="uml:Class" xmi:id="_vw3198" />
+    <packagedElement name="ADC" xmi:type="uml:Class" xmi:id="_vw3200" />
+    <packagedElement name="Digital" xmi:type="uml:Class" xmi:id="_vw3202" />
+    <packagedElement name="PWM" xmi:type="uml:Class" xmi:id="_vw3204" />
+    <packagedElement name="Serie MIC3" xmi:type="uml:Class" xmi:id="_vw3206" />
+    <packagedElement name="Wi-Fi" xmi:type="uml:Class" xmi:id="_vw3208" />
+    <packagedElement name="HTTP" xmi:type="uml:Class" xmi:id="_vw3210" />
+    <packagedElement name="MQTT" xmi:type="uml:Class" xmi:id="_vw3212" />
+    <packagedElement name="MQTT/TLS" xmi:type="uml:Class" xmi:id="_vw3214" />
+    <packagedElement name="ESP32-WROOM-32 · Central" xmi:type="uml:Class" xmi:id="_vw3216">
+      <generalization general="_vw10" xmi:type="uml:Generalization" xmi:id="_vw3218" />
+      <ownedAttribute name="flashMB" xmi:type="uml:Property" xmi:id="_vw3219">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="4" xmi:type="uml:LiteralInteger" xmi:id="_vw3220" />
+      </ownedAttribute>
+      <ownedAttribute name="i2cAmbiente · SDA 21 · SCL 22" type="_vw3198" xmi:type="uml:Port" xmi:id="_vw3239">
+        <ownedComment annotatedElement="_vw3239" xmi:type="uml:Comment" xmi:id="_vw3241">
+          <body>SDA 21 · SCL 22</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="adcLuz · GPIO34" type="_vw3200" xmi:type="uml:Port" xmi:id="_vw3363">
+        <ownedComment annotatedElement="_vw3363" xmi:type="uml:Comment" xmi:id="_vw3365">
+          <body>GPIO34</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="adcAlimentacion · GPIO32" type="_vw3200" xmi:type="uml:Port" xmi:id="_vw3402">
+        <ownedComment annotatedElement="_vw3402" xmi:type="uml:Comment" xmi:id="_vw3404">
+          <body>GPIO32</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="presenciaRed · GPIO35" type="_vw3200" xmi:type="uml:Port" xmi:id="_vw3442">
+        <ownedComment annotatedElement="_vw3442" xmi:type="uml:Comment" xmi:id="_vw3444">
+          <body>GPIO35</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="firmware" type="_vw42" aggregation="composite" association="_vw55" xmi:type="uml:Property" xmi:id="_vw56" redefinedProperty="_vw4676" />
+    </packagedElement>
+    <packagedElement name="Central · I2C" xmi:type="uml:Association" xmi:id="_vw3245" memberEnd="_vw3247 _vw3246">
+      <ownedEnd type="_vw3216" association="_vw3245" xmi:type="uml:Property" xmi:id="_vw3246" />
+      <ownedEnd type="_vw14" association="_vw3245" xmi:type="uml:Property" xmi:id="_vw3247" />
+      <ownedComment annotatedElement="_vw3245" xmi:type="uml:Comment" xmi:id="_vw3248">
+        <body>SDA 21 · SCL 22 · 0x3C</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Central · I2C" xmi:type="uml:Association" xmi:id="_vw3288" memberEnd="_vw3290 _vw3289">
+      <ownedEnd type="_vw3216" association="_vw3288" xmi:type="uml:Property" xmi:id="_vw3289" />
+      <ownedEnd type="_vw16" association="_vw3288" xmi:type="uml:Property" xmi:id="_vw3290" />
+      <ownedComment annotatedElement="_vw3288" xmi:type="uml:Comment" xmi:id="_vw3291">
+        <body>SDA 21 · SCL 22 · 0x40</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Central · I2C" xmi:type="uml:Association" xmi:id="_vw3327" memberEnd="_vw3329 _vw3328">
+      <ownedEnd type="_vw3216" association="_vw3327" xmi:type="uml:Property" xmi:id="_vw3328" />
+      <ownedEnd type="_vw18" association="_vw3327" xmi:type="uml:Property" xmi:id="_vw3329" />
+      <ownedComment annotatedElement="_vw3327" xmi:type="uml:Comment" xmi:id="_vw3330">
+        <body>SDA 21 · SCL 22 · 0x5A</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Central · ADC" xmi:type="uml:Association" xmi:id="_vw3368" memberEnd="_vw3370 _vw3369">
+      <ownedEnd type="_vw3216" association="_vw3368" xmi:type="uml:Property" xmi:id="_vw3369" />
+      <ownedEnd type="_vw20" association="_vw3368" xmi:type="uml:Property" xmi:id="_vw3370" />
+      <ownedComment annotatedElement="_vw3368" xmi:type="uml:Comment" xmi:id="_vw3371">
+        <body>GPIO34</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Central · ADC" xmi:type="uml:Association" xmi:id="_vw3408" memberEnd="_vw3410 _vw3409">
+      <ownedEnd type="_vw3216" association="_vw3408" xmi:type="uml:Property" xmi:id="_vw3409" />
+      <ownedEnd type="_vw22" association="_vw3408" xmi:type="uml:Property" xmi:id="_vw3410" />
+      <ownedComment annotatedElement="_vw3408" xmi:type="uml:Comment" xmi:id="_vw3411">
+        <body>GPIO32 · Batería</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Central · ADC" xmi:type="uml:Association" xmi:id="_vw3448" memberEnd="_vw3450 _vw3449">
+      <ownedEnd type="_vw3216" association="_vw3448" xmi:type="uml:Property" xmi:id="_vw3449" />
+      <ownedEnd type="_vw22" association="_vw3448" xmi:type="uml:Property" xmi:id="_vw3450" />
+      <ownedComment annotatedElement="_vw3448" xmi:type="uml:Comment" xmi:id="_vw3451">
+        <body>GPIO35 · Presencia de red</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="ESP32-C3 SuperMini · Puerta" xmi:type="uml:Class" xmi:id="_vw3493">
+      <generalization general="_vw12" xmi:type="uml:Generalization" xmi:id="_vw3495" />
+      <ownedAttribute name="flashMB" xmi:type="uml:Property" xmi:id="_vw3496">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="4" xmi:type="uml:LiteralInteger" xmi:id="_vw3497" />
+      </ownedAttribute>
+      <ownedAttribute name="contacto · GPIO4" type="_vw3202" xmi:type="uml:Port" xmi:id="_vw3516">
+        <ownedComment annotatedElement="_vw3516" xmi:type="uml:Comment" xmi:id="_vw3518">
+          <body>GPIO4</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="adcBateria · GPIO0" type="_vw3200" xmi:type="uml:Port" xmi:id="_vw3556">
+        <ownedComment annotatedElement="_vw3556" xmi:type="uml:Comment" xmi:id="_vw3558">
+          <body>GPIO0</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="firmware" type="_vw89" aggregation="composite" association="_vw102" xmi:type="uml:Property" xmi:id="_vw103" redefinedProperty="_vw4676" />
+    </packagedElement>
+    <packagedElement name="Puerta · Digital" xmi:type="uml:Association" xmi:id="_vw3522" memberEnd="_vw3524 _vw3523">
+      <ownedEnd type="_vw3493" association="_vw3522" xmi:type="uml:Property" xmi:id="_vw3523" />
+      <ownedEnd type="_vw24" association="_vw3522" xmi:type="uml:Property" xmi:id="_vw3524" />
+      <ownedComment annotatedElement="_vw3522" xmi:type="uml:Comment" xmi:id="_vw3525">
+        <body>GPIO4 · Alto = abierta</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Puerta · ADC" xmi:type="uml:Association" xmi:id="_vw3561" memberEnd="_vw3563 _vw3562">
+      <ownedEnd type="_vw3493" association="_vw3561" xmi:type="uml:Property" xmi:id="_vw3562" />
+      <ownedEnd type="_vw26" association="_vw3561" xmi:type="uml:Property" xmi:id="_vw3563" />
+      <ownedComment annotatedElement="_vw3561" xmi:type="uml:Comment" xmi:id="_vw3564">
+        <body>GPIO0</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="ESP32-WROOM-32 · Inundación" xmi:type="uml:Class" xmi:id="_vw3605">
+      <generalization general="_vw10" xmi:type="uml:Generalization" xmi:id="_vw3607" />
+      <ownedAttribute name="flashMB" xmi:type="uml:Property" xmi:id="_vw3608">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="4" xmi:type="uml:LiteralInteger" xmi:id="_vw3609" />
+      </ownedAttribute>
+      <ownedAttribute name="nivelAgua · GPIO27" type="_vw3202" xmi:type="uml:Port" xmi:id="_vw3628">
+        <ownedComment annotatedElement="_vw3628" xmi:type="uml:Comment" xmi:id="_vw3630">
+          <body>GPIO27</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="adcBateria · GPIO36" type="_vw3200" xmi:type="uml:Port" xmi:id="_vw3668">
+        <ownedComment annotatedElement="_vw3668" xmi:type="uml:Comment" xmi:id="_vw3670">
+          <body>GPIO36</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="firmware" type="_vw121" aggregation="composite" association="_vw134" xmi:type="uml:Property" xmi:id="_vw135" redefinedProperty="_vw4676" />
+    </packagedElement>
+    <packagedElement name="Inundación · Digital" xmi:type="uml:Association" xmi:id="_vw3634" memberEnd="_vw3636 _vw3635">
+      <ownedEnd type="_vw3605" association="_vw3634" xmi:type="uml:Property" xmi:id="_vw3635" />
+      <ownedEnd type="_vw28" association="_vw3634" xmi:type="uml:Property" xmi:id="_vw3636" />
+      <ownedComment annotatedElement="_vw3634" xmi:type="uml:Comment" xmi:id="_vw3637">
+        <body>GPIO27 · Bajo = mojado</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Inundación · ADC" xmi:type="uml:Association" xmi:id="_vw3671" memberEnd="_vw3673 _vw3672">
+      <ownedEnd type="_vw3605" association="_vw3671" xmi:type="uml:Property" xmi:id="_vw3672" />
+      <ownedEnd type="_vw26" association="_vw3671" xmi:type="uml:Property" xmi:id="_vw3673" />
+      <ownedComment annotatedElement="_vw3671" xmi:type="uml:Comment" xmi:id="_vw3674">
+        <body>GPIO36</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="ESP32-C3 SuperMini · Pastillero" xmi:type="uml:Class" xmi:id="_vw3715">
+      <generalization general="_vw12" xmi:type="uml:Generalization" xmi:id="_vw3717" />
+      <ownedAttribute name="flashMB" xmi:type="uml:Property" xmi:id="_vw3718">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="4" xmi:type="uml:LiteralInteger" xmi:id="_vw3719" />
+      </ownedAttribute>
+      <ownedAttribute name="pwmServo · GPIO4" type="_vw3204" xmi:type="uml:Port" xmi:id="_vw3738">
+        <ownedComment annotatedElement="_vw3738" xmi:type="uml:Comment" xmi:id="_vw3740">
+          <body>GPIO4</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="i2cPantalla · SDA 5 · SCL 6" type="_vw3198" xmi:type="uml:Port" xmi:id="_vw3784">
+        <ownedComment annotatedElement="_vw3784" xmi:type="uml:Comment" xmi:id="_vw3786">
+          <body>SDA 5 · SCL 6</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="led · GPIO7" type="_vw3202" xmi:type="uml:Port" xmi:id="_vw3826">
+        <ownedComment annotatedElement="_vw3826" xmi:type="uml:Comment" xmi:id="_vw3828">
+          <body>GPIO7</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="pulsador · GPIO9" type="_vw3202" xmi:type="uml:Port" xmi:id="_vw3866">
+        <ownedComment annotatedElement="_vw3866" xmi:type="uml:Comment" xmi:id="_vw3868">
+          <body>GPIO9</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="adcBateria · GPIO0" type="_vw3200" xmi:type="uml:Port" xmi:id="_vw3905">
+        <ownedComment annotatedElement="_vw3905" xmi:type="uml:Comment" xmi:id="_vw3907">
+          <body>GPIO0</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="firmware" type="_vw153" aggregation="composite" association="_vw166" xmi:type="uml:Property" xmi:id="_vw167" redefinedProperty="_vw4676" />
+    </packagedElement>
+    <packagedElement name="Pastillero · PWM" xmi:type="uml:Association" xmi:id="_vw3744" memberEnd="_vw3746 _vw3745">
+      <ownedEnd type="_vw3715" association="_vw3744" xmi:type="uml:Property" xmi:id="_vw3745" />
+      <ownedEnd type="_vw30" association="_vw3744" xmi:type="uml:Property" xmi:id="_vw3746" />
+      <ownedComment annotatedElement="_vw3744" xmi:type="uml:Comment" xmi:id="_vw3747">
+        <body>GPIO4 · 50 Hz · 610–2440 µs</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Pastillero · I2C" xmi:type="uml:Association" xmi:id="_vw3787" memberEnd="_vw3789 _vw3788">
+      <ownedEnd type="_vw3715" association="_vw3787" xmi:type="uml:Property" xmi:id="_vw3788" />
+      <ownedEnd type="_vw14" association="_vw3787" xmi:type="uml:Property" xmi:id="_vw3789" />
+      <ownedComment annotatedElement="_vw3787" xmi:type="uml:Comment" xmi:id="_vw3790">
+        <body>SDA 5 · SCL 6 · 0x3C</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Pastillero · Digital" xmi:type="uml:Association" xmi:id="_vw3832" memberEnd="_vw3834 _vw3833">
+      <ownedEnd type="_vw3715" association="_vw3832" xmi:type="uml:Property" xmi:id="_vw3833" />
+      <ownedEnd type="_vw32" association="_vw3832" xmi:type="uml:Property" xmi:id="_vw3834" />
+      <ownedComment annotatedElement="_vw3832" xmi:type="uml:Comment" xmi:id="_vw3835">
+        <body>GPIO7 · LED de estado</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Pastillero · Digital" xmi:type="uml:Association" xmi:id="_vw3871" memberEnd="_vw3873 _vw3872">
+      <ownedEnd type="_vw3715" association="_vw3871" xmi:type="uml:Property" xmi:id="_vw3872" />
+      <ownedEnd type="_vw34" association="_vw3871" xmi:type="uml:Property" xmi:id="_vw3873" />
+      <ownedComment annotatedElement="_vw3871" xmi:type="uml:Comment" xmi:id="_vw3874">
+        <body>GPIO9</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Pastillero · ADC" xmi:type="uml:Association" xmi:id="_vw3908" memberEnd="_vw3910 _vw3909">
+      <ownedEnd type="_vw3715" association="_vw3908" xmi:type="uml:Property" xmi:id="_vw3909" />
+      <ownedEnd type="_vw26" association="_vw3908" xmi:type="uml:Property" xmi:id="_vw3910" />
+      <ownedComment annotatedElement="_vw3908" xmi:type="uml:Comment" xmi:id="_vw3911">
+        <body>GPIO0</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="ESP32-WROOM-32 · Voz" xmi:type="uml:Class" xmi:id="_vw3958">
+      <generalization general="_vw10" xmi:type="uml:Generalization" xmi:id="_vw3960" />
+      <ownedAttribute name="flashMB" xmi:type="uml:Property" xmi:id="_vw3961">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="4" xmi:type="uml:LiteralInteger" xmi:id="_vw3962" />
+      </ownedAttribute>
+      <ownedAttribute name="audioMic · CS 27 · CLK 18 · DATA 19" type="_vw3206" xmi:type="uml:Port" xmi:id="_vw3981">
+        <ownedComment annotatedElement="_vw3981" xmi:type="uml:Comment" xmi:id="_vw3983">
+          <body>CS 27 · CLK 18 · DATA 19</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="firmware" type="_vw200" aggregation="composite" association="_vw213" xmi:type="uml:Property" xmi:id="_vw214" redefinedProperty="_vw4676" />
+    </packagedElement>
+    <packagedElement name="Voz · Serie MIC3" xmi:type="uml:Association" xmi:id="_vw3987" memberEnd="_vw3989 _vw3988">
+      <ownedEnd type="_vw3958" association="_vw3987" xmi:type="uml:Property" xmi:id="_vw3988" />
+      <ownedEnd type="_vw36" association="_vw3987" xmi:type="uml:Property" xmi:id="_vw3989" />
+      <ownedComment annotatedElement="_vw3987" xmi:type="uml:Comment" xmi:id="_vw3990">
+        <body>CS 27 · CLK 18 · DATA 19 · 8 kHz · periférico I2S</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="ESP32-C3 SuperMini · Caídas" xmi:type="uml:Class" xmi:id="_vw4029">
+      <generalization general="_vw12" xmi:type="uml:Generalization" xmi:id="_vw4031" />
+      <ownedAttribute name="flashMB" xmi:type="uml:Property" xmi:id="_vw4032">
+        <type href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer" xmi:type="uml:PrimitiveType" />
+        <defaultValue value="4" xmi:type="uml:LiteralInteger" xmi:id="_vw4033" />
+      </ownedAttribute>
+      <ownedAttribute name="i2cInercial · SDA 4 · SCL 5" type="_vw3198" xmi:type="uml:Port" xmi:id="_vw4052">
+        <ownedComment annotatedElement="_vw4052" xmi:type="uml:Comment" xmi:id="_vw4054">
+          <body>SDA 4 · SCL 5</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="intInercial · GPIO3" type="_vw3202" xmi:type="uml:Port" xmi:id="_vw4098">
+        <ownedComment annotatedElement="_vw4098" xmi:type="uml:Comment" xmi:id="_vw4100">
+          <body>GPIO3</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="adcBateria · GPIO0" type="_vw3200" xmi:type="uml:Port" xmi:id="_vw4135">
+        <lowerValue value="0" xmi:type="uml:LiteralInteger" xmi:id="_vw4136" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4137" />
+        <ownedComment annotatedElement="_vw4135" xmi:type="uml:Comment" xmi:id="_vw4139">
+          <body>GPIO0</body>
+        </ownedComment>
+      </ownedAttribute>
+      <ownedAttribute name="firmware" type="_vw227" aggregation="composite" association="_vw240" xmi:type="uml:Property" xmi:id="_vw241" redefinedProperty="_vw4676" />
+    </packagedElement>
+    <packagedElement name="Caídas · I2C" xmi:type="uml:Association" xmi:id="_vw4058" memberEnd="_vw4060 _vw4059">
+      <ownedEnd type="_vw4029" association="_vw4058" xmi:type="uml:Property" xmi:id="_vw4059" />
+      <ownedEnd type="_vw38" association="_vw4058" xmi:type="uml:Property" xmi:id="_vw4060" />
+      <ownedComment annotatedElement="_vw4058" xmi:type="uml:Comment" xmi:id="_vw4061">
+        <body>SDA 4 · SCL 5 · 0x68 / 0x69</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Caídas · Digital" xmi:type="uml:Association" xmi:id="_vw4104" memberEnd="_vw4106 _vw4105">
+      <ownedEnd type="_vw4029" association="_vw4104" xmi:type="uml:Property" xmi:id="_vw4105" />
+      <ownedEnd type="_vw38" association="_vw4104" xmi:type="uml:Property" xmi:id="_vw4106" />
+      <ownedComment annotatedElement="_vw4104" xmi:type="uml:Comment" xmi:id="_vw4107">
+        <body>GPIO3 · Interrupción</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Caídas · ADC" xmi:type="uml:Association" xmi:id="_vw4142" memberEnd="_vw4144 _vw4143">
+      <ownedEnd type="_vw4029" association="_vw4142" xmi:type="uml:Property" xmi:id="_vw4143" />
+      <ownedEnd type="_vw26" association="_vw4142" xmi:type="uml:Property" xmi:id="_vw4144">
+        <lowerValue value="0" xmi:type="uml:LiteralInteger" xmi:id="_vw4145" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4146" />
+      </ownedEnd>
+      <ownedComment annotatedElement="_vw4142" xmi:type="uml:Comment" xmi:id="_vw4147">
+        <body>GPIO0 · Si se habilita</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement name="Router Wi-Fi" xmi:type="uml:Class" xmi:id="_vw4190">
+      <ownedAttribute name="lan" type="_vw3208" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4268" />
+    </packagedElement>
+    <packagedElement name="ThingsBoard" xmi:type="uml:Class" xmi:id="_vw4192">
+      <ownedAttribute name="mqtt" type="_vw3212" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4270" />
+      <ownedAttribute name="tls" type="_vw3214" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4272" />
+      <ownedAttribute name="avisos" type="_vw3210" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4276" />
+    </packagedElement>
+    <packagedElement name="Navegador" xmi:type="uml:Class" xmi:id="_vw4194">
+      <ownedAttribute name="http" type="_vw3210" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4274" />
+    </packagedElement>
+    <packagedElement name="Telegram (previsto)" xmi:type="uml:Class" xmi:id="_vw4196">
+      <ownedComment annotatedElement="_vw4196" xmi:type="uml:Comment" xmi:id="_vw4198">
+        <body>Integración prevista. Reglas y entrega externa pendientes de verificar.</body>
+      </ownedComment>
+      <ownedAttribute name="bot" type="_vw3210" isConjugated="true" xmi:type="uml:Port" xmi:id="_vw4278" />
+    </packagedElement>
+    <packagedElement name="Firmware común ESP-IDF" isAbstract="true" xmi:type="uml:Class" xmi:id="_vw4603">
+      <ownedComment annotatedElement="_vw4603" xmi:type="uml:Comment" xmi:id="_vw4605">
+        <body>Diseño común de los seis proyectos. Cada nodo ejecuta su propia copia de sus servicios.</body>
+      </ownedComment>
+      <ownedAttribute name="configuracion" type="_vw4606" aggregation="composite" association="_vw4608" xmi:type="uml:Property" xmi:id="_vw4609" />
+      <ownedAttribute name="almacenamiento" type="_vw4613" aggregation="composite" association="_vw4615" xmi:type="uml:Property" xmi:id="_vw4616" />
+      <ownedAttribute name="wifi" type="_vw4620" aggregation="composite" association="_vw4622" xmi:type="uml:Property" xmi:id="_vw4623" />
+      <ownedAttribute name="aprovisionamiento" type="_vw4627" aggregation="composite" association="_vw4629" xmi:type="uml:Property" xmi:id="_vw4630" />
+      <ownedAttribute name="mqtt" type="_vw4634" aggregation="composite" association="_vw4636" xmi:type="uml:Property" xmi:id="_vw4637" />
+      <ownedAttribute name="actualizacion" type="_vw4641" aggregation="composite" association="_vw4643" xmi:type="uml:Property" xmi:id="_vw4644" />
+    </packagedElement>
+    <packagedElement name="Configuración" xmi:type="uml:Class" xmi:id="_vw4606" />
+    <packagedElement memberEnd="_vw4609 _vw4610" xmi:type="uml:Association" xmi:id="_vw4608">
+      <ownedEnd type="_vw4603" association="_vw4608" xmi:type="uml:Property" xmi:id="_vw4610">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw4611" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4612" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement name="NVS y SPIFFS" xmi:type="uml:Class" xmi:id="_vw4613" />
+    <packagedElement memberEnd="_vw4616 _vw4617" xmi:type="uml:Association" xmi:id="_vw4615">
+      <ownedEnd type="_vw4603" association="_vw4615" xmi:type="uml:Property" xmi:id="_vw4617">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw4618" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4619" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement name="Wi-Fi" xmi:type="uml:Class" xmi:id="_vw4620" />
+    <packagedElement memberEnd="_vw4623 _vw4624" xmi:type="uml:Association" xmi:id="_vw4622">
+      <ownedEnd type="_vw4603" association="_vw4622" xmi:type="uml:Property" xmi:id="_vw4624">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw4625" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4626" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement name="Aprovisionamiento BLE" xmi:type="uml:Class" xmi:id="_vw4627" />
+    <packagedElement memberEnd="_vw4630 _vw4631" xmi:type="uml:Association" xmi:id="_vw4629">
+      <ownedEnd type="_vw4603" association="_vw4629" xmi:type="uml:Property" xmi:id="_vw4631">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw4632" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4633" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement name="Cliente MQTT y atributos" xmi:type="uml:Class" xmi:id="_vw4634" />
+    <packagedElement memberEnd="_vw4637 _vw4638" xmi:type="uml:Association" xmi:id="_vw4636">
+      <ownedEnd type="_vw4603" association="_vw4636" xmi:type="uml:Property" xmi:id="_vw4638">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw4639" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4640" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement name="Actualización OTA" xmi:type="uml:Class" xmi:id="_vw4641" />
+    <packagedElement memberEnd="_vw4644 _vw4645" xmi:type="uml:Association" xmi:id="_vw4643">
+      <ownedEnd type="_vw4603" association="_vw4643" xmi:type="uml:Property" xmi:id="_vw4645">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw4646" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4647" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement name="Placa ESP32" isAbstract="true" xmi:type="uml:Class" xmi:id="_vw4666">
+      <ownedAttribute name="firmware" type="_vw4603" aggregation="composite" association="_vw4675" xmi:type="uml:Property" xmi:id="_vw4676" />
+    </packagedElement>
+    <packagedElement memberEnd="_vw4671 _vw4672" xmi:type="uml:Association" xmi:id="_vw4670">
+      <ownedEnd type="_vw8" association="_vw4670" xmi:type="uml:Property" xmi:id="_vw4672">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw4673" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4674" />
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement memberEnd="_vw4676 _vw4677" xmi:type="uml:Association" xmi:id="_vw4675">
+      <ownedEnd type="_vw4666" association="_vw4675" xmi:type="uml:Property" xmi:id="_vw4677">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_vw4678" />
+        <upperValue value="1" xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_vw4679" />
+      </ownedEnd>
+    </packagedElement>
+  </uml:Model>
+  <Blocks:Block base_Class="_vw6" xmi:id="_vw7" />
+  <Blocks:Block base_Class="_vw8" xmi:id="_vw9" />
+  <Blocks:Block base_Class="_vw10" xmi:id="_vw11" />
+  <Blocks:Block base_Class="_vw12" xmi:id="_vw13" />
+  <Blocks:Block base_Class="_vw14" xmi:id="_vw15" />
+  <Blocks:Block base_Class="_vw16" xmi:id="_vw17" />
+  <Blocks:Block base_Class="_vw18" xmi:id="_vw19" />
+  <Blocks:Block base_Class="_vw20" xmi:id="_vw21" />
+  <Blocks:Block base_Class="_vw22" xmi:id="_vw23" />
+  <Blocks:Block base_Class="_vw24" xmi:id="_vw25" />
+  <Blocks:Block base_Class="_vw26" xmi:id="_vw27" />
+  <Blocks:Block base_Class="_vw28" xmi:id="_vw29" />
+  <Blocks:Block base_Class="_vw30" xmi:id="_vw31" />
+  <Blocks:Block base_Class="_vw32" xmi:id="_vw33" />
+  <Blocks:Block base_Class="_vw34" xmi:id="_vw35" />
+  <Blocks:Block base_Class="_vw36" xmi:id="_vw37" />
+  <Blocks:Block base_Class="_vw38" xmi:id="_vw39" />
+  <Blocks:Block base_Class="_vw40" xmi:id="_vw41" />
+  <Blocks:Block base_Class="_vw42" xmi:id="_vw43" />
+  <Allocations:Allocate base_Abstraction="_vw85" xmi:id="_vw86" />
+  <Blocks:Block base_Class="_vw87" xmi:id="_vw88" />
+  <Blocks:Block base_Class="_vw89" xmi:id="_vw90" />
+  <Allocations:Allocate base_Abstraction="_vw117" xmi:id="_vw118" />
+  <Blocks:Block base_Class="_vw119" xmi:id="_vw120" />
+  <Blocks:Block base_Class="_vw121" xmi:id="_vw122" />
+  <Allocations:Allocate base_Abstraction="_vw149" xmi:id="_vw150" />
+  <Blocks:Block base_Class="_vw151" xmi:id="_vw152" />
+  <Blocks:Block base_Class="_vw153" xmi:id="_vw154" />
+  <Allocations:Allocate base_Abstraction="_vw196" xmi:id="_vw197" />
+  <Blocks:Block base_Class="_vw198" xmi:id="_vw199" />
+  <Blocks:Block base_Class="_vw200" xmi:id="_vw201" />
+  <Allocations:Allocate base_Abstraction="_vw223" xmi:id="_vw224" />
+  <Blocks:Block base_Class="_vw225" xmi:id="_vw226" />
+  <Blocks:Block base_Class="_vw227" xmi:id="_vw228" />
+  <Allocations:Allocate base_Abstraction="_vw255" xmi:id="_vw256" />
+  <ConstraintBlocks:ConstraintBlock base_Class="_vw801" xmi:id="_vw802" />
+  <ConstraintBlocks:ConstraintBlock base_Class="_vw815" xmi:id="_vw816" />
+  <ConstraintBlocks:ConstraintBlock base_Class="_vw829" xmi:id="_vw830" />
+  <ConstraintBlocks:ConstraintBlock base_Class="_vw843" xmi:id="_vw844" />
+  <ConstraintBlocks:ConstraintBlock base_Class="_vw860" xmi:id="_vw861" />
+  <Blocks:Block base_Class="_vw880" xmi:id="_vw881" />
+  <Blocks:Block base_Class="_vw882" xmi:id="_vw883" />
+  <Blocks:Block base_Class="_vw884" xmi:id="_vw885" />
+  <Blocks:Block base_Class="_vw886" xmi:id="_vw887" />
+  <Blocks:Block base_Class="_vw888" xmi:id="_vw889" />
+  <Blocks:Block base_Class="_vw890" xmi:id="_vw891" />
+  <Blocks:Block base_Class="_vw892" xmi:id="_vw893" />
+  <Blocks:Block base_Class="_vw894" xmi:id="_vw895" />
+  <Blocks:Block base_Class="_vw896" xmi:id="_vw897" />
+  <Blocks:Block base_Class="_vw1366" xmi:id="_vw1367" />
+  <Blocks:Block base_Class="_vw1368" xmi:id="_vw1369" />
+  <Blocks:Block base_Class="_vw1370" xmi:id="_vw1371" />
+  <Blocks:Block base_Class="_vw1372" xmi:id="_vw1373" />
+  <Blocks:Block base_Class="_vw1374" xmi:id="_vw1375" />
+  <Blocks:Block base_Class="_vw1606" xmi:id="_vw1607" />
+  <Blocks:Block base_Class="_vw1608" xmi:id="_vw1609" />
+  <Blocks:Block base_Class="_vw1610" xmi:id="_vw1611" />
+  <Blocks:Block base_Class="_vw1612" xmi:id="_vw1613" />
+  <Blocks:Block base_Class="_vw1813" xmi:id="_vw1814" />
+  <Blocks:Block base_Class="_vw1815" xmi:id="_vw1816" />
+  <Blocks:Block base_Class="_vw1817" xmi:id="_vw1818" />
+  <Blocks:Block base_Class="_vw1819" xmi:id="_vw1820" />
+  <Blocks:Block base_Class="_vw1821" xmi:id="_vw1822" />
+  <Blocks:Block base_Class="_vw1823" xmi:id="_vw1824" />
+  <Blocks:Block base_Class="_vw1825" xmi:id="_vw1826" />
+  <Blocks:Block base_Class="_vw1827" xmi:id="_vw1828" />
+  <Blocks:Block base_Class="_vw1829" xmi:id="_vw1830" />
+  <Blocks:Block base_Class="_vw1831" xmi:id="_vw1832" />
+  <Blocks:Block base_Class="_vw1833" xmi:id="_vw1834" />
+  <Blocks:Block base_Class="_vw2383" xmi:id="_vw2384" />
+  <Blocks:Block base_Class="_vw2385" xmi:id="_vw2386" />
+  <Blocks:Block base_Class="_vw2387" xmi:id="_vw2388" />
+  <Blocks:Block base_Class="_vw2389" xmi:id="_vw2390" />
+  <Blocks:Block base_Class="_vw2391" xmi:id="_vw2392" />
+  <Blocks:Block base_Class="_vw2616" xmi:id="_vw2617" />
+  <Blocks:Block base_Class="_vw2618" xmi:id="_vw2619" />
+  <Blocks:Block base_Class="_vw2620" xmi:id="_vw2621" />
+  <Blocks:Block base_Class="_vw2622" xmi:id="_vw2623" />
+  <Blocks:Block base_Class="_vw2624" xmi:id="_vw2625" />
+  <Blocks:Block base_Class="_vw2626" xmi:id="_vw2627" />
+  <Blocks:Block base_Class="_vw2628" xmi:id="_vw2629" />
+  <Blocks:Block base_Class="_vw2630" xmi:id="_vw2631" />
+  <Blocks:Block base_Class="_vw2978" xmi:id="_vw2979" />
+  <PortsAndFlows:InterfaceBlock base_Class="_vw3198" xmi:id="_vw3199" />
+  <PortsAndFlows:InterfaceBlock base_Class="_vw3200" xmi:id="_vw3201" />
+  <PortsAndFlows:InterfaceBlock base_Class="_vw3202" xmi:id="_vw3203" />
+  <PortsAndFlows:InterfaceBlock base_Class="_vw3204" xmi:id="_vw3205" />
+  <PortsAndFlows:InterfaceBlock base_Class="_vw3206" xmi:id="_vw3207" />
+  <PortsAndFlows:InterfaceBlock base_Class="_vw3208" xmi:id="_vw3209" />
+  <PortsAndFlows:InterfaceBlock base_Class="_vw3210" xmi:id="_vw3211" />
+  <PortsAndFlows:InterfaceBlock base_Class="_vw3212" xmi:id="_vw3213" />
+  <PortsAndFlows:InterfaceBlock base_Class="_vw3214" xmi:id="_vw3215" />
+  <Blocks:Block base_Class="_vw3216" xmi:id="_vw3217" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3239" xmi:id="_vw3240" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3242" xmi:id="_vw3243" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3285" xmi:id="_vw3286" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3324" xmi:id="_vw3325" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3363" xmi:id="_vw3364" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3366" xmi:id="_vw3367" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3402" xmi:id="_vw3403" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3405" xmi:id="_vw3406" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3442" xmi:id="_vw3443" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3445" xmi:id="_vw3446" />
+  <Blocks:Block base_Class="_vw3493" xmi:id="_vw3494" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3516" xmi:id="_vw3517" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3519" xmi:id="_vw3520" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3556" xmi:id="_vw3557" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3559" xmi:id="_vw3560" />
+  <Blocks:Block base_Class="_vw3605" xmi:id="_vw3606" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3628" xmi:id="_vw3629" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3631" xmi:id="_vw3632" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3668" xmi:id="_vw3669" />
+  <Blocks:Block base_Class="_vw3715" xmi:id="_vw3716" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3738" xmi:id="_vw3739" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3741" xmi:id="_vw3742" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3784" xmi:id="_vw3785" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3826" xmi:id="_vw3827" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3829" xmi:id="_vw3830" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3866" xmi:id="_vw3867" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3869" xmi:id="_vw3870" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3905" xmi:id="_vw3906" />
+  <Blocks:Block base_Class="_vw3958" xmi:id="_vw3959" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3981" xmi:id="_vw3982" />
+  <PortsAndFlows:ProxyPort base_Port="_vw3984" xmi:id="_vw3985" />
+  <Blocks:Block base_Class="_vw4029" xmi:id="_vw4030" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4052" xmi:id="_vw4053" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4055" xmi:id="_vw4056" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4098" xmi:id="_vw4099" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4101" xmi:id="_vw4102" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4135" xmi:id="_vw4138" />
+  <Blocks:Block base_Class="_vw4190" xmi:id="_vw4191" />
+  <Blocks:Block base_Class="_vw4192" xmi:id="_vw4193" />
+  <Blocks:Block base_Class="_vw4194" xmi:id="_vw4195" />
+  <Blocks:Block base_Class="_vw4196" xmi:id="_vw4197" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4199" xmi:id="_vw4200" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4202" xmi:id="_vw4203" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4205" xmi:id="_vw4206" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4208" xmi:id="_vw4209" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4210" xmi:id="_vw4211" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4213" xmi:id="_vw4214" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4216" xmi:id="_vw4217" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4218" xmi:id="_vw4219" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4220" xmi:id="_vw4221" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4223" xmi:id="_vw4224" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4226" xmi:id="_vw4229" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4230" xmi:id="_vw4231" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4233" xmi:id="_vw4234" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4236" xmi:id="_vw4237" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4238" xmi:id="_vw4239" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4240" xmi:id="_vw4241" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4243" xmi:id="_vw4244" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4246" xmi:id="_vw4249" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4250" xmi:id="_vw4251" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4253" xmi:id="_vw4254" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4256" xmi:id="_vw4259" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4268" xmi:id="_vw4269" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4270" xmi:id="_vw4271" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4272" xmi:id="_vw4273" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4274" xmi:id="_vw4275" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4276" xmi:id="_vw4277" />
+  <PortsAndFlows:ProxyPort base_Port="_vw4278" xmi:id="_vw4279" />
+  <Blocks:Block base_Class="_vw4603" xmi:id="_vw4604" />
+  <Blocks:Block base_Class="_vw4606" xmi:id="_vw4607" />
+  <Blocks:Block base_Class="_vw4613" xmi:id="_vw4614" />
+  <Blocks:Block base_Class="_vw4620" xmi:id="_vw4621" />
+  <Blocks:Block base_Class="_vw4627" xmi:id="_vw4628" />
+  <Blocks:Block base_Class="_vw4634" xmi:id="_vw4635" />
+  <Blocks:Block base_Class="_vw4641" xmi:id="_vw4642" />
+  <Blocks:Block base_Class="_vw4666" xmi:id="_vw4667" />
+</xmi:XMI>
