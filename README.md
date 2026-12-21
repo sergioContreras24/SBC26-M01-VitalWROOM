@@ -596,7 +596,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 | Característica | Implementación |
 | :--- | :--- |
 | Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
-| URL o repositorio del firmware | [Binario de Voz](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/voz/app-template.bin) |
+| URL o repositorio del firmware | [Binario de Voz](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/voz/SBC26-M01-Voz.bin) |
 | Protocolo de descarga | HTTPS para la URL documentada. |
 | Actualización automática periódica | No |
 | Frecuencia u horario de comprobación | Al establecer la sesión MQTT. Si una toma impide la OTA, reevalúa a los 30 s. |
