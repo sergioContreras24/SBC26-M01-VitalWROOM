@@ -52,7 +52,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ## 3. Prototipo final
 
-(Incluir foto de los 6 nodos en un collage donde ponga el nombre de cada nodo debajo)
+![Prototipo final](docs/img/prototipo-final.png)
 
 ## 4. Lista de componentes (Bill of Materials, BOM)
 
