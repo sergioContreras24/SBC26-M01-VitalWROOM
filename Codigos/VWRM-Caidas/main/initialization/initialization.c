@@ -11,6 +11,7 @@
 #include "power_management.h"
 #include "storage.h"
 #include "wifi.h"
+#include "esp_wifi.h"
 
 static void initialize_nvs(void)
 {
