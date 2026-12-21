@@ -288,7 +288,7 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual | Enlace |
 | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
 | CU-01 | **Vídeo general comercial** | Reproducción del recorrido completo del sistema (introducción, arquitectura maestro-esclavo, vídeos de cada módulo y cierre). | Comprensión global del funcionamiento conjunto del sistema, la arquitectura maestro-esclavo y cada caso de uso. | 00:00–04:15 | Sí: introducción con arquitectura maestro-esclavo, explicación completa de cada vídeo independiente y cierre final. | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQAzaheZkk_dR6aCbL4iIvv1AQ42Ji6ZlbnI41IPN-2OQ6w?e=ex6VRu) |
-| CU-02 | **Vídeo general técnico** | | | | | [Ver vídeo](URL_GENERAL_TECNICO) |
+| CU-02 | **Vídeo general técnico** | | | |00:00 - 20:58  | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQAysfJ-ibM4QbCIqrdg_zGXAc2zcyx8LI_tFYs2-_2ktH0?e=L1LXkM) |
 | CU-03 | Vídeo comercial — Nodo central | Puesta en marcha y consulta de las telemetrías y alertas vinculadas al nodo central. | Visualización correcta de las telemetrías actuales, su vista en Telegram y los avisos relacionados con el nodo. | 00:00–00:24 | Sí: aspecto físico del nodo, ubicación de conexión, telemetrías actuales, vista de telemetrías en Telegram y avisos de Telegram de este nodo. | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQC_v3tKJ5P4Q6DPwduyk6MyAcH5Qh4ywgiscf0f4BvcAdw?e=fBEzP9) |
 | CU-04 | Vídeo técnico — Nodo central | | | 00:00 - 03:08 | | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQA_uz7ZGncyRKBwJ9uGLXBgAfgQG8Fd_y15IwtsFViDcV8?e=4dZ46G ) |
 | CU-05 | Vídeo comercial — Nodo caídas | Consulta del estado del nodo y ocurrencia/simulación de una caída. | ThingsBoard actualiza la telemetría reflejando la caída y Telegram envía el aviso correspondiente. | 00:00–00:35 | Sí: aspecto físico del nodo, ubicación de conexión, telemetría actual y cambio en ThingsBoard al detectar una caída, y aviso en Telegram. | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQDfjhmgRFHwRJkENG2NQOcHATywn19PtJgl5VNJTBJapQQ?e=zapQWn) |
@@ -302,7 +302,7 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | CU-13 | Vídeo comercial — Nodo pastillero | Envío remoto de la dispensación (comunicación bidireccional), extracción de la pastilla y confirmación de la recogida. | El pastillero dispensa la toma, actualiza la telemetría en ThingsBoard, registra la confirmación de recogida y envía el aviso por Telegram. | 00:00–00:41 | Sí: aspecto físico y colocación del pastillero, proceso de coger una pastilla, comunicación bidireccional de dispensación, telemetría en ThingsBoard, confirmación de recogida y aviso por Telegram. | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQClMmAtYTWNSIoOSP4a7DZZASd9w_6XTJkMZFH2Vox7aDQ?e=kFYSxJ) |
 | CU-14 | Vídeo técnico — Nodo pastillero | | |00:00 - 02:23 | | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQBD8fkyFD2GTYW6YuNOQFaeATKpZja4g0RTOuiTAz7ldLc?e=egTyGK)|
 | CU-15 | Vídeo comercial — ThingsBoard | Navegación por las distintas vistas y paneles configurados en la plataforma ThingsBoard. | Visualización centralizada de telemetrías actuales, históricos, conectividad Wi-Fi, baterías, OTAs y comunicación bidireccional. | 00:00–00:33 | Sí: telemetrías actuales, histórico de telemetrías y de eventos (caídas, puerta, inundación y voz), vista de Wi-Fi (red conectada y potencia), vista de batería restante por nodo, vista de OTAs y vista de comunicación bidireccional. | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQA5yW8yUu7-Sa7ehWwr7_0iAW3wxjf3gnz5y9NA5v_7UwE?e=z94QyC) |
-| CU-16 | Vídeo técnico — ThingsBoard | | | | | [Ver vídeo](URL_THINGSBOARD_TECNICO) |
+| CU-16 | Vídeo técnico — ThingsBoard | | | |00:00 - 05:00 | [Ver vídeo](https://upm365.sharepoint.com/:v:/s/SBC26M01/IQCPzBMUP74cSZGOJBbLIz2VAWoTs_TAN4l2W43DjPVig3k?e=iH0UO8) |
 
 ## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
 
@@ -321,7 +321,6 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 
 ### 8.0. Trazabilidad de los retos en el código fuente
 
-Las referencias de Central, Caídas, Inundación, Voz y Pastillero enlazan a los archivos de `Codigos/`. Las referencias de Puerta indican las rutas de su proyecto en el ZIP definitivo, pendiente de subir al repositorio.
 
 #### 8.0.1. Nodo Central (ESP32-WROOM-32)
 
