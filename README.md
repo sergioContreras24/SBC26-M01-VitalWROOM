@@ -582,7 +582,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 
 **Política de actualización.** Solo puede consultar los atributos cuando alcanza ThingsBoard por la red principal. El temporizador de 60 min corresponde al despertar de Puerta, que también puede activarse al abrirla.
 
-**Evidencia en el código.** `main/OTA/OTA.c`, `main/MQTT/MQTT.c`, `partitions.csv`.
+**Evidencia en el código.** [`main/ota/ota.c`](Codigos/VWRM-Puerta/main/ota/ota.c), [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Puerta/main/thingsboard/thingsboard.c), [`partitions.csv`](Codigos/VWRM-Puerta/partitions.csv).
 
 #### 8.4.5. Nodo Voz (ESP32-WROOM-32)
 
