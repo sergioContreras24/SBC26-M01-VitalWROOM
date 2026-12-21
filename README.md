@@ -695,7 +695,7 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 
 ## 11. Versiones de software y librerías utilizadas
 
-**Versión del software:** ESP-IDF **5.3.1**.  
+**Versión del software:** ESP-IDF **5.3.1**. **IDE:** Espressif-IDE.  
 
 ### 11.1. Nodo Central
 
