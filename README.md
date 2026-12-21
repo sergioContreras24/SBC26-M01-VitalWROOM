@@ -525,7 +525,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 | Mecanismo de activación manual | RPC `start_ota` para solicitar los atributos. También se pueden actualizar la versión y la URL en ThingsBoard. |
 | Control de versiones | Compara la versión instalada con `targetFwVer` y usa `targetFwUrl` para descargar si corresponde. |
 
-**Política de actualización.** Solicita los atributos de ThingsBoard y descarga si la versión objetivo es distinta y la URL es válida. El firmware contiene una comprobación del estado de la imagen al iniciar. El `sdkconfig` entregado no habilita el rollback del bootloader.
+**Política de actualización.** Solicita los atributos de ThingsBoard y descarga si la versión objetivo es distinta y la URL es válida. El firmware contiene una comprobación del estado de la imagen al iniciar.
 
 **Evidencia en el código.** [`main/ota/ota.c`](Codigos/VWRM-Central/main/ota/ota.c), [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Central/main/thingsboard/thingsboard.c), [`partitions.csv`](Codigos/VWRM-Central/partitions.csv).
 
@@ -562,7 +562,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 | Mecanismo de activación manual | Cambiar la versión y la URL en ThingsBoard. El nodo aplica los atributos cuando se conecta durante su ciclo activo. |
 | Control de versiones | Compara la versión instalada con `targetFwVer` y usa `targetFwUrl` para descargar si corresponde. |
 
-**Política de actualización.** Cuando el nodo está despierto, descarga la versión distinta que indiquen los atributos. La tarea que supervisa el agua aplaza su entrada en sueño profundo mientras hay una actualización activa. El `sdkconfig` entregado no habilita el rollback del bootloader.
+**Política de actualización.** Cuando el nodo está despierto, descarga la versión distinta que indiquen los atributos. La tarea que supervisa el agua aplaza su entrada en sueño profundo mientras hay una actualización activa.
 
 **Evidencia en el código.** [`main/ota/ota.c`](Codigos/VWRM-Inundacion/main/ota/ota.c), [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Inundacion/main/thingsboard/thingsboard.c), [`partitions.csv`](Codigos/VWRM-Inundacion/partitions.csv).
 
@@ -580,7 +580,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 | Mecanismo de activación manual | RPC `start_ota` para solicitar los atributos. También se pueden actualizar la versión y la URL en ThingsBoard. |
 | Control de versiones | Compara la versión instalada con `targetFwVer_puerta` y usa `targetFwUrl_puerta` para descargar si corresponde. |
 
-**Política de actualización.** Solo puede consultar los atributos cuando alcanza ThingsBoard por la red principal. El temporizador de 60 min corresponde al despertar de Puerta, que también puede activarse al abrirla. El `sdkconfig` entregado no habilita el rollback del bootloader.
+**Política de actualización.** Solo puede consultar los atributos cuando alcanza ThingsBoard por la red principal. El temporizador de 60 min corresponde al despertar de Puerta, que también puede activarse al abrirla.
 
 **Evidencia en el código.** `main/OTA/OTA.c`, `main/MQTT/MQTT.c`, `partitions.csv`.
 
@@ -633,7 +633,7 @@ En red eléctrica, la CPU trabaja entre 80 y 160 MHz. Con batería se limita a 8
 
 #### 8.5.2. Nodo Caídas (ESP32-C3 SuperMini)
 
-CPU entre 40 y 80 MHz y sueño ligero automático cuando las tareas y la radio lo permiten. El MPU6050 sigue muestreando a 100 Hz y despierta al procesador por su interrupción de movimiento. En captura activa se consulta la FIFO cada 50 ms. El firmware conserva la consola al detectar conexión USB con un ordenador.
+CPU entre 40 y 80 MHz y sueño ligero automático cuando las tareas y la radio lo permiten. El MPU6050 sigue muestreando a 100 Hz y despierta al procesador por su interrupción de movimiento. En captura activa se consulta la FIFO cada 50 ms. 
 
 **Evidencia en el código.** [`main/power_management/power_management.c`](Codigos/VWRM-Caidas/main/power_management/power_management.c), [`main/fall_detection/fall_detector.c`](Codigos/VWRM-Caidas/main/fall_detection/fall_detector.c), [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild).
 
