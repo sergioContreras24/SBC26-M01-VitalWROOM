@@ -273,7 +273,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | GPIO4 | GY-521 (MPU6050 / ICM-20689) | SDA | I<sup>2</sup>C: datos |
 | GPIO5 | GY-521 (MPU6050 / ICM-20689) | SCL | I<sup>2</sup>C: reloj |
 | GPIO3 | GY-521 (MPU6050 / ICM-20689) | INT | Interrupción |
-| GPIO__ | Divisor de batería (2 × 100 kΩ + condensador 100 nF) | Punto medio | Lectura ADC de batería |
+| GPIO0 | Divisor de batería (2 × 100 kΩ + condensador 100 nF) | Punto medio | Lectura ADC de batería |
 | 3V3 | GY-521 (MPU6050 / ICM-20689) | VCC | Alimentación 3,3 V |
 | GND | GY-521 (MPU6050 / ICM-20689), divisor de batería | GND, AD0 | Masa común y dirección I<sup>2</sup>C `0x68` |
 | — | GY-521 (MPU6050 / ICM-20689) | XDA, XCL | Sin conectar |
@@ -303,7 +303,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | GPIO27 | Pmod MIC3 (digital) | Pin 1 (CS) | SPI: selección del micrófono |
 | GPIO19 | Pmod MIC3 (digital) | Pin 3 (MISO / DATO) | SPI: datos hacia ESP32 |
 | GPIO18 | Pmod MIC3 (digital) | Pin 4 (SCK) | SPI: reloj |
-| GPIO__ | Divisor de batería (2 × 100 kΩ + condensador 100 nF) | Punto medio | Lectura ADC de batería |
+| GPIO36 | Divisor de batería (2 × 100 kΩ + condensador 100 nF) | Punto medio | Lectura ADC de batería |
 | 3V3 | Pmod MIC3 (digital) | Pin 6 (VCC) | Alimentación 3,3 V |
 | GND | Pmod MIC3, divisor de batería | Pin 5 (GND) / − | Masa común |
 | — | Pmod MIC3 (digital) | Pin 2 (NC) | Sin conectar |
