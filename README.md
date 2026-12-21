@@ -278,9 +278,8 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | ↳ Paneles de monitorización de datos | Sí | Panel principal, históricos, estado de Wi‑Fi, baterías y alarmas. Evidencias en el apartado 8.2. |
 | ↳ Alarmas y reglas | Sí | Cadenas de reglas para alarmas leves y graves en ThingsBoard. Evidencias en el apartado 8.2. |
 | Punto de acceso para configurar Wi‑Fi u otros parámetros | Sí | Central mantiene un SoftAP y un portal web para configurar su conexión y dejar credenciales pendientes para los nodos compatibles. Véase el apartado 8.1. |
-| Telegram unidireccional | Pendiente de acreditar | Las capturas del menú y la información del bot se incluyen en el apartado 8.3. Falta evidenciar un aviso automático. |
-| Telegram bidireccional | Pendiente de acreditar | El apartado 8.3 incluye la interfaz del bot. Falta verificar con las capturas disponibles una petición del usuario y su respuesta asociada. |
-| Bluetooth | Sí | Aprovisionamiento por BLE. Central también puede recibir y dejar en cola las credenciales de un satélite para que las consulte al conectarse. |
+| Telegram unidireccional | Sí | El bot envía avisos automáticos de los nodos cuando se activan sus reglas de alarma en ThingsBoard. Véase el apartado 8.3. |
+| Telegram bidireccional | Sí | El usuario envía `/estado` y el bot responde con las instrucciones para elegir un nodo o consultarlo mediante `/info`. Véase la captura del apartado 8.3. || Bluetooth | Sí | Aprovisionamiento por BLE. Central también puede recibir y dejar en cola las credenciales de un satélite para que las consulte al conectarse. |
 | Actualización remota de firmware (OTA) | Sí | Cliente OTA en los seis firmwares. En el apartado 8.4 se distingue el mecanismo de activación que implementa cada nodo y el estado del rollback. |
 | Estrategias de ahorro de consumo | Sí | Sueño profundo en Puerta e Inundación, sueño ligero cuando se cumplen las condiciones de cada nodo, y gestión de CPU, radio o actuadores según el caso. Véase el apartado 8.5. |
 
@@ -418,7 +417,10 @@ Los nodos publican en ThingsBoard medidas y eventos por MQTT. Los paneles permit
 
 ### 8.3. Telegram
 
-Telegram se documenta como una integración externa a los firmwares. Las evidencias disponibles muestran el menú y la vista de información del bot. Para atribuir al sistema avisos automáticos o comunicación bidireccional se necesita una evidencia del mensaje recibido por un evento o del comando seguido de su respuesta, respectivamente.
+Telegram se integra con la plataforma ThingsBoard. La captura muestra las dos formas de comunicación.
+
+- **Unidireccional.** El usuario recibe avisos automáticos de batería baja y batería crítica del nodo Pastillero.
+- **Bidireccional.** El usuario escribe `/estado` y el bot responde pidiendo que elija un nodo o escriba `/info` seguido de su nombre.
 
 ![Menú del bot de Telegram.](docs/img/telegram-menu.jpeg)
 
