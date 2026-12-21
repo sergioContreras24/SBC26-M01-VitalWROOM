@@ -363,7 +363,6 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 
 #### 8.0.4. Nodo Puerta (ESP32-C3 SuperMini)
 
-Carpeta `Door_Node` del ZIP definitivo.
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
@@ -566,7 +565,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 | Característica | Implementación |
 | :--- | :--- |
 | Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
-| URL o repositorio del firmware | [´Binario de Pastillero´]([https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/pastillero/app-template.bin](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/blob/main/pastillero/SBC26-M01-Pastillero.bin) |
+| URL o repositorio del firmware | [Binario de Pastillero]([https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/pastillero/app-template.bin](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/blob/main/pastillero/SBC26-M01-Pastillero.bin) |
 | Protocolo de descarga | HTTPS para la URL documentada. |
 | Actualización automática periódica | No |
 | Frecuencia u horario de comprobación | Al establecer la sesión MQTT en la red principal. |
