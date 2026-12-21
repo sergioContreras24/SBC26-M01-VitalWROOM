@@ -712,7 +712,7 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 | Cable USB | 3 | Inventario SBC / Grupo SBC26-M01 | 2,00 € | 0,00 € | 6,00 € |
 | Filamento PLA 1.75 mm | ~ 1 /1.5 kg | Grupo SBC26-M01 / Diego Pirajno Muñoz | 15,00 € / kg | 10,00 € | 22,50 € |
 | Tornillos | ~ 30 | Inventario SBC / Yasser M'harek M'harek | 0,05 € | 0,00 € | 1,50 € |
-| **Total** | | | | 0,00 € | 300,94 € |
+| **Total** | | | | 37,80 € | 300,94 € |
 
 ### 10.2. Horas de trabajo reales (horas-persona)
 
