@@ -342,9 +342,9 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 ![Thingsboard rule chain alarmas graves](docs/img/reglas-alarmas-graves.png)
 
 ### 8.3. Telegram
-![Telegram menú](docs/img/telegram-menu.png)
+![Telegram menú](docs/img/telegram-menu.jpeg)
 
-![Telegram info](docs/img/telegram-info.png)
+![Telegram info](docs/img/telegram-info.jpeg)
 
 ### 8.4. Actualización remota del firmware (OTA)
 
