@@ -720,21 +720,21 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 
 | Alumno | Ideación y mejoras | Código | ThingsBoard | Impresión 3D | Documentación | Grabación y edición de vídeos | Total (h) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Sergio Contreras Álvarez | | | | | | | 70|
-| Yasser M'harek M'harek | | | | | | | 67|
-| Diego Pirajno Muñoz | | | | | | | 62|
-| Jorge Sánchez Campelo | | | | | | | 65|
+| Sergio Contreras Álvarez | | | | | | | 72|
+| Yasser M'harek M'harek | | | | | | | 69|
+| Diego Pirajno Muñoz | | | | | | | 64|
+| Jorge Sánchez Campelo | | | | | | | 67|
 | **Total** | | | | | | | 264|
 
 #### 10.2.2. Desglose según modalidad y entorno de trabajo
 
 | Alumno | Laboratorio | Laboratorios extra | Trabajo propio | Trabajo telemático | Total (h) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Sergio Contreras Álvarez | 22 | 5 |70 | 57 |154 |
-| Yasser M'harek M'harek | 20 | 5 |67 | 57 |149 |
-| Diego Pirajno Muñoz | 20| 5 |62 | 57 | 144|
-| Jorge Sánchez Campelo | 20 | 5 | 65| 57 |147 |
-| **Total** | 22 | 5 |264 | 57|594 |
+| Sergio Contreras Álvarez | 22 | 5 |72 | 57 |156 |
+| Yasser M'harek M'harek | 22 | 5 |67 | 57 |151 |
+| Diego Pirajno Muñoz | 20| 5 |64 | 57 | 146|
+| Jorge Sánchez Campelo | 20 | 5 | 67| 57 |149 |
+| **Total** | 84 | 20 |270 | 228|604 |
 
 ## 11. Versiones de software y librerías utilizadas
 
