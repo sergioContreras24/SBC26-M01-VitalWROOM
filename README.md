@@ -53,6 +53,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 ## 3. Prototipo final
 
 ![Prototipo final](docs/img/prototipo-final.png)
+*Figura 3. Prototipo final*
 
 ## 4. Lista de componentes (Bill of Materials, BOM)
 
@@ -73,8 +74,8 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 | LED | Genérico | LED estándar 5 mm | 1 | Señalización visual y alertas | Pastillero | [Electrohobby](https://www.electrohobby.es/diodo-led/227-led-rojo.html) |
 | Protoboard pequeña (170 puntos) | electrocomponentes | NEGRO 170p | 1 | Montaje y conexiones | Central | [electrocomponentes](https://www.electrocomponentes.es/placas/274-mini-protoboard-170-puntos-enlazable-negro.html) |
 | Resistencia 10 kΩ | Electrohobby | RESISTENCIA10K | 1 |Circuito LDR / Circuito medidor de bateria | Central | [Electrohobby](https://www.electrohobby.es/resistencia-fija/610-resistencia-10k.html) |
-| Resistencia 100 kΩ | Electrohobby | RKIT600 | 12 | Circuito medidor de bateria | Todos (6) | [Electrohobby](https://www.electrohobby.es/resistencia-fija/376-kit-resistencias.html) |
-| Condensador 100 nF | Electrohobby | 104CMULTI | 6 | Desacoplo / filtrado (1 por nodo) | Todos (6) | [Electrohobby](https://www.electrohobby.es/condensadores/983-condensador-multicapa-100-nf.html) |
+| Resistencia 100 kΩ | Electrohobby | RKIT600 | 12 | Circuito LDR / Circuito medidor de bateria | Todos (6) | [Electrohobby](https://www.electrohobby.es/resistencia-fija/376-kit-resistencias.html) |
+| Condensador 100 nF | Electrohobby | 104CMULTI | 6 | Circuito medidor de bateria | Todos (6) | [Electrohobby](https://www.electrohobby.es/condensadores/983-condensador-multicapa-100-nf.html) |
 | Cables Dupont macho-hembra | Electrohobby | CD10MH |~ 50 | Interconexión | Todos (6) | [Electrohobby](https://www.electrohobby.es/cables-dupont/624-cable-dupont-10cm-m-h.html) |
 | Portapilas (pack de 4 pilas) | 	‎KUOQIY | K003QY01 | 5 | Soporte de alimentación | Central, Caídas, Inundación, Puerta, Voz | [Amazon](https://www.amazon.es/Interruptor-Encendido-Almacenamiento-Pl%C3%A1stico-Tornillo/dp/B09XQZ8ZQ2/ref=mp_s_a_1_17?crid=3OU6TVUG41JLP&dib=eyJ2IjoiMSJ9.efas4MtJSIHe2XfvzYzIgQHjFHiwrOsERYvJvTgciP7SEaB1mVmEZ91zi0aXnCxR87uZrw4ovaq-9s1pNugYncHsM3qUz47yJDwZQrwerFK6DGc3xB7EcSQ3uQ7IGFo-Iri8__lKnd2GlfOmp-ZT8OaOnHMSfOeTbOaigG-oz8Y.04tl82yG4MNx8S_pcAI_DohZbYVnSL8ye0CmDVk8oq0&dib_tag=se&keywords=portapilas%2Baa%2B4%2Bpilas&qid=1796847839&sprefix=portapilas%2Baa%2Caps%2C121&sr=8-17&th=1) |
 | Pila recargable 1,2 V NiMH | Ansmann | 5035442 | 20 | Alimentación autónoma (4 por nodo) | Central, Caídas, Inundación, Puerta, Voz | [RS 703-3515](https://es.rs-online.com/web/p/pilas-recargables-aa/7033515) |
