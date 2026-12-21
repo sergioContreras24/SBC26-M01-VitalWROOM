@@ -188,8 +188,6 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | Caídas · MPU6050 | I²C `0x68` o `0x69` (detección automática), SDA `GPIO4`, SCL `GPIO5` e INT `GPIO3` por defecto | [`main/MPU6050/mpu6050.c`](Codigos/SBC26-M01-Fall/main/MPU6050/mpu6050.c), [`main/Kconfig.projbuild`](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild) |
 | Caídas · medida de batería | Entrada analógica `GPIO0` si se habilita. Desactivada por defecto. | [`main/Kconfig.projbuild`](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild) |
 
-Las referencias de Puerta son rutas dentro del proyecto `Door_Node` del ZIP definitivo.
-
 ## 6. Diseño electrónico y conexiones
 
 ### 6.1. Circuito esquemático
