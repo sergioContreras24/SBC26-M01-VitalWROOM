@@ -129,21 +129,17 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ![IBD de Voz](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-voz.svg)
 
-*Figura 5.7. Conexión digital del micrófono Pmod MIC3 a la ESP32-WROOM-32.*
+*Figura 5.7. IBD del Nodo Voz.*
 
 ![IBD de Caídas](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-caidas.svg)
 
-*Figura 5.8. IBD del Nodo Voz.*
+*Figura 5.8. IBD del Nodo Caida.*
 
 ### 5.3. Arquitectura lógica del firmware
 
 ![Arquitectura lógica del firmware](docs/img/VitalWROOM-Diagramas/docs/img/5.3-firmware-general.svg)
 
 *Figura 5.9. Arranque independiente de cada firmware y dependencias de sus módulos de adquisición, procesamiento y comunicación.*
-
-Central mide la temperatura, la humedad y la calidad del aire cada 10 segundos, y la luz y la alimentación cada 2 segundos. Publica el último estado por MQTT en ThingsBoard con un periodo nominal de 15 segundos. Si pierde la conexión con el bróker, conserva hasta 100 registros en RAM y los reenvía al reconectar. Central sincroniza su reloj por SNTP e incluye marcas temporales Unix en milisegundos cuando dispone de una hora válida.
-
-Inundación conserva los cambios pendientes en memoria RTC y programa un despertar a los 30 segundos si queda un cambio por enviar o si la inundación continúa. Caídas toma muestras del MPU6050 a 100 Hz y guarda hasta 16 avisos en NVS hasta recibir la confirmación de publicación MQTT con QoS 1.
 
 [Proyecto editable en Papyrus](docs/img/VitalWROOM-Diagramas/docs/papyrus/VitalWROOM/)
 
