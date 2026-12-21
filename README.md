@@ -712,10 +712,10 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 **Librerías utilizadas**
 
 - **ESP-MQTT y cJSON** para comunicar el estado de la puerta y la batería a ThingsBoard. [`MQTT.c`](Codigos/VWRM-Puerta/main/thingsboard/thingsboard.c)
-- **ESP Wi-Fi** para la red principal y la conexión al punto de acceso de Central. **Cliente HTTP y lwIP** para consultar el buzón. [`WiFi.c`](Codigos/VWRM-Puerta/main/WIFI/WiFi.c), [`mailbox.c`](Codigos/VWRM-Puerta/main/Mailbox/mailbox.c)
-- **Bluedroid (BLE)** para el aprovisionamiento. [`ble.c`](Codigos/VWRM-Puerta/main/BLE/ble.c)
-- **GPIO, ADC, FreeRTOS y ESP Sleep** para leer el contacto, medir la batería y gestionar el sueño profundo. [`door_sensor.c`](Codigos/VWRM-Puerta/main/DoorSensor/door_sensor.c)
-- **NVS, SPIFFS y ESP HTTPS OTA** para inicializar el almacenamiento y actualizar el firmware. [`configuration.c`](Codigos/VWRM-Puerta/main/Configuration/configuration.c), [`OTA.c`](Codigos/Door_Node/main/OTA/OTA.c)
+- **ESP Wi-Fi** para la red principal y la conexión al punto de acceso de Central. **Cliente HTTP y lwIP** para consultar el buzón. [`WiFi.c`](Codigos/VWRM-Puerta/main/wifi/wifi.c), [`mailbox.c`](Codigos/VWRM-Puerta/main/mailbox/mailbox.c)
+- **Bluedroid (BLE)** para el aprovisionamiento. [`ble.c`](Codigos/VWRM-Puerta/main/ble/ble.c)
+- **GPIO, ADC, FreeRTOS y ESP Sleep** para leer el contacto, medir la batería y gestionar el sueño profundo. [`door_sensor.c`](Codigos/VWRM-Puerta/main/door/door.c)
+- **NVS, SPIFFS y ESP HTTPS OTA** para inicializar el almacenamiento y actualizar el firmware. [`configuration.c`](Codigos/VWRM-Puerta/main/Configuration/configuration.c), [`OTA.c`](Codigos/VWRM-Puerta/main/ota/ota.c)
 
 ### 11.3. Nodo Inundación
 
