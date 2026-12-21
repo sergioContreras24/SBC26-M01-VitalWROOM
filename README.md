@@ -720,11 +720,11 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 
 | Alumno | Ideación y mejoras | Código | ThingsBoard | Impresión 3D | Documentación | Grabación y edición de vídeos | Total (h) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Sergio Contreras Álvarez | | | | | | | |
-| Yasser M'harek M'harek | | | | | | | |
-| Diego Pirajno Muñoz | | | | | | | |
-| Jorge Sánchez Campelo | | | | | | | |
-| **Total** | | | | | | | |
+| Sergio Contreras Álvarez | | | | | | | 70|
+| Yasser M'harek M'harek | | | | | | | 67|
+| Diego Pirajno Muñoz | | | | | | | 62|
+| Jorge Sánchez Campelo | | | | | | | 65|
+| **Total** | | | | | | | 264|
 
 #### 10.2.2. Desglose según modalidad y entorno de trabajo
 
