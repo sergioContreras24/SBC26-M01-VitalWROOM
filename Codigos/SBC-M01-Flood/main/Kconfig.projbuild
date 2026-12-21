@@ -1,0 +1,45 @@
+menu "Flood detection node settings (VWRM)"
+
+    config VWRM_SECURITY_PIN
+        string "Security code for Bluetooth and the web portal"
+        default "1234"
+        help
+            Code required to change the Wi-Fi network or token over Bluetooth or through the web portal.
+
+    config VWRM_DEFAULT_WIFI_SSID
+        string "Default primary Wi-Fi network name"
+        default "MiRedWiFi"
+        help
+            Primary Wi-Fi network name saved to flash storage on the first startup.
+
+    config VWRM_DEFAULT_WIFI_PASSWORD
+        string "Default primary Wi-Fi password"
+        default "MiPasswordWiFi"
+        help
+            Primary Wi-Fi network password.
+
+    config VWRM_DEFAULT_TB_TOKEN
+        string "Default ThingsBoard device token"
+        default "TOKEN_THINGSBOARD"
+        help
+            Access token for this device in ThingsBoard.
+
+    config VWRM_TB_BROKER_URI
+        string "ThingsBoard message broker address"
+        default "mqtt://demo.thingsboard.io"
+        help
+            Message broker address, such as mqtt://192.168.1.50 or mqtt://thingsboard.cloud.
+
+    config VWRM_BACKUP_AP_SSID
+        string "Backup access point network name"
+        default "VWRM_Central_AP"
+        help
+            Name of the backup network that the central node creates if the primary Wi-Fi network fails.
+
+    config VWRM_BACKUP_AP_PASSWORD
+        string "Backup access point password"
+        default "12345678"
+        help
+            Password for the backup network.
+
+endmenu
