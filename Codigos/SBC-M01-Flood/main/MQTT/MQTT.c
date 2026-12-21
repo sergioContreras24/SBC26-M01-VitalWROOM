@@ -98,33 +98,6 @@ void start_flood_monitoring(void) {
     ESP_ERROR_CHECK(result == pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
 }
 
-static void process_shared_attributes(const char *json_data) {
-    cJSON *json_root = cJSON_Parse(json_data);
-    if (!json_root) {
-        return;
-    }
-
-    cJSON *shared_attributes = cJSON_GetObjectItem(json_root, "shared");
-    if (!shared_attributes) {
-        shared_attributes = json_root;
-    }
-
-    cJSON *night_start_item = cJSON_GetObjectItem(shared_attributes, "hora_inicio_nocturno");
-    cJSON *night_end_item = cJSON_GetObjectItem(shared_attributes, "hora_fin_nocturno");
-
-    if (night_start_item && cJSON_IsNumber(night_start_item)) {
-        night_start_hour = night_start_item->valueint;
-    }
-
-    if (night_end_item && cJSON_IsNumber(night_end_item)) {
-        night_end_hour = night_end_item->valueint;
-    }
-
-    cJSON_Delete(json_root);
-
-    process_firmware_shared_attributes(json_data);
-}
-
 static void log_broker_error(const esp_mqtt_error_codes_t *error) {
     if (error == NULL) {
         ESP_LOGE(LOG_SOURCE, "MQTT connection error");
@@ -170,7 +143,7 @@ static void mqtt_event_handler(void *handler_arguments, esp_event_base_t event_b
 
         esp_mqtt_client_publish(
             mqtt_client, "v1/devices/me/attributes/request/1",
-            "{\"sharedKeys\":\"hora_inicio_nocturno,hora_fin_nocturno,targetFwUrl,targetFwVer\"}", 0, 1, 0);
+            "{\"sharedKeys\":\"targetFwUrl,targetFwVer\"}", 0, 1, 0);
 
         char firmware_message[64];
         snprintf(firmware_message, sizeof(firmware_message), "{\"currentFwVer\":\"%s\"}", FIRMWARE_VERSION);
@@ -202,7 +175,7 @@ static void mqtt_event_handler(void *handler_arguments, esp_event_base_t event_b
                 memcpy(json_data, event->data, event->data_len);
                 json_data[event->data_len] = '\0';
 
-                process_shared_attributes(json_data);
+                process_firmware_shared_attributes(json_data);
                 free(json_data);
             }
         }
@@ -264,7 +237,6 @@ static int enqueue_water_telemetry(bool water_detected) {
 
     cJSON_AddStringToObject(json_root, "hora_actual", current_time_string);
     cJSON_AddBoolToObject(json_root, "inundacion", water_detected);
-    cJSON_AddBoolToObject(json_root, "horario_nocturno", is_night_time());
     cJSON_AddNumberToObject(json_root, "bateria_pct", battery_percentage);
 
     char *payload = cJSON_PrintUnformatted(json_root);

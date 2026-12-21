@@ -9,6 +9,7 @@
 #include "provisioning.h"
 #include "sdkconfig.h"
 #include "spiffs.h"
+#include "WiFi.h"
 
 #define MAXIMUM_FAILED_ATTEMPTS 5
 #define LOCKOUT_MICROSECONDS (60LL * 1000 * 1000)
@@ -52,7 +53,7 @@ void provisioning_restart_soon(void) {
     }
 }
 
-static provisioning_result_t process_message_locked(char *message_text) {
+static provisioning_result_t process_message_locked(char *message_text, bool received_by_bluetooth) {
     int64_t current_instant_microseconds = esp_timer_get_time();
     if (locked_until_microseconds != 0) {
         if (current_instant_microseconds < locked_until_microseconds) {
@@ -94,6 +95,18 @@ static provisioning_result_t process_message_locked(char *message_text) {
     }
 
     const char *provisioning_key = next_field(&cursor);
+    if (strncmp(ssid, "AP:", 3) == 0) {
+        const char *access_point_name = ssid + 3;
+        size_t key_length = provisioning_key != NULL ? strlen(provisioning_key) : 0;
+        if (!received_by_bluetooth || cursor != NULL || key_length < 8 || key_length > 63 ||
+            strlen(access_point_name) >= MAXIMUM_NETWORK_NAME_LENGTH) {
+            return PROVISIONING_INVALID_FORMAT;
+        }
+        return wifi_store_backup_access_point(access_point_name, provisioning_key)
+                   ? PROVISIONING_OK
+                   : PROVISIONING_STORAGE_ERROR;
+    }
+
     const char *token = next_field(&cursor);
     if (cursor != NULL || strlen(ssid) >= MAXIMUM_NETWORK_NAME_LENGTH ||
         (provisioning_key != NULL && strlen(provisioning_key) >= MAXIMUM_PASSWORD_LENGTH) ||
@@ -106,9 +119,9 @@ static provisioning_result_t process_message_locked(char *message_text) {
                : PROVISIONING_STORAGE_ERROR;
 }
 
-provisioning_result_t provisioning_process_message(char *message_text) {
+provisioning_result_t provisioning_process_message(char *message_text, bool received_by_bluetooth) {
     xSemaphoreTake(mutex, portMAX_DELAY);
-    provisioning_result_t operation_outcome = process_message_locked(message_text);
+    provisioning_result_t operation_outcome = process_message_locked(message_text, received_by_bluetooth);
     xSemaphoreGive(mutex);
     return operation_outcome;
 }
@@ -149,7 +162,7 @@ static esp_err_t configuration_post_handler(httpd_req_t *incoming_request) {
     }
     content_text[length] = '\0';
 
-    provisioning_result_t operation_outcome = provisioning_process_message(content_text);
+    provisioning_result_t operation_outcome = provisioning_process_message(content_text, false);
     const char *text_value = provisioning_result_text(operation_outcome);
     if (operation_outcome == PROVISIONING_OK) {
         esp_err_t reply = httpd_resp_sendstr(incoming_request, text_value);

@@ -8,19 +8,19 @@ menu "Flood detection node settings (VWRM)"
 
     config VWRM_DEFAULT_WIFI_SSID
         string "Default primary Wi-Fi network name"
-        default "MiRedWiFi"
+        default ""
         help
             Primary Wi-Fi network name saved to flash storage on the first startup.
 
     config VWRM_DEFAULT_WIFI_PASSWORD
         string "Default primary Wi-Fi password"
-        default "MiPasswordWiFi"
+        default ""
         help
             Primary Wi-Fi network password.
 
     config VWRM_DEFAULT_TB_TOKEN
         string "Default ThingsBoard device token"
-        default "TOKEN_THINGSBOARD"
+        default ""
         help
             Access token for this device in ThingsBoard.
 
@@ -36,10 +36,5 @@ menu "Flood detection node settings (VWRM)"
         help
             Name of the backup network that the central node creates if the primary Wi-Fi network fails.
 
-    config VWRM_BACKUP_AP_PASSWORD
-        string "Backup access point password"
-        default "12345678"
-        help
-            Password for the backup network.
 
 endmenu

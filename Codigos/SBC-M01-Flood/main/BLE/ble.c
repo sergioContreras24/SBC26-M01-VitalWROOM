@@ -69,7 +69,7 @@ static esp_gatt_status_t process_message(const uint8_t *announcement_bytes, uint
     memcpy(message_text, announcement_bytes, length);
     message_text[length] = '\0';
 
-    provisioning_result_t operation_outcome = provisioning_process_message(message_text);
+    provisioning_result_t operation_outcome = provisioning_process_message(message_text, true);
 
     ESP_LOGI(LOG_SOURCE, "Resultado: %s", provisioning_result_text(operation_outcome));
 

@@ -8,6 +8,7 @@
 #include "esp_wifi.h"
 #include "esp_sntp.h"
 #include "esp_sleep.h"
+#include "nvs.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "WiFi.h"
@@ -17,6 +18,13 @@
 #include "flood_detector.h"
 
 #define MAXIMUM_RETRY_ATTEMPTS 5
+#define BACKUP_WIFI_NAMESPACE "backup_wifi"
+#define BACKUP_WIFI_KEY "credentials"
+
+typedef struct {
+    char ssid[MAXIMUM_NETWORK_NAME_LENGTH];
+    char password[MAXIMUM_PASSWORD_LENGTH];
+} backup_credentials_t;
 
 static const char *LOG_SOURCE = "WIFI";
 static uint8_t attempt_counter;
@@ -47,9 +55,50 @@ static bool wifi_set_station_interface_credentials(const char *ssid, const char 
     return operation_outcome == ESP_OK;
 }
 
+bool wifi_store_backup_access_point(const char *ssid, const char *password) {
+    backup_credentials_t credentials = {0};
+    if (ssid[0] == '\0') {
+        ssid = CONFIG_VWRM_BACKUP_AP_SSID;
+    }
+    size_t ssid_length = strlen(ssid);
+    size_t password_length = strlen(password);
+    if (ssid_length == 0 || ssid_length >= sizeof(credentials.ssid) ||
+        password_length < 8 || password_length > 63) {
+        return false;
+    }
+
+    memcpy(credentials.ssid, ssid, ssid_length);
+    memcpy(credentials.password, password, password_length);
+
+    nvs_handle_t handle;
+    if (nvs_open(BACKUP_WIFI_NAMESPACE, NVS_READWRITE, &handle) != ESP_OK) {
+        return false;
+    }
+    esp_err_t result = nvs_set_blob(handle, BACKUP_WIFI_KEY, &credentials, sizeof(credentials));
+    if (result == ESP_OK) {
+        result = nvs_commit(handle);
+    }
+    nvs_close(handle);
+    return result == ESP_OK;
+}
+
 static bool configure_backup_access_point(void) {
-    if (CONFIG_VWRM_BACKUP_AP_SSID[0] == '\0' ||
-        !wifi_set_station_interface_credentials(CONFIG_VWRM_BACKUP_AP_SSID, CONFIG_VWRM_BACKUP_AP_PASSWORD)) {
+    nvs_handle_t handle;
+    if (nvs_open(BACKUP_WIFI_NAMESPACE, NVS_READONLY, &handle) != ESP_OK) {
+        return false;
+    }
+    backup_credentials_t credentials = {0};
+    size_t length = sizeof(credentials);
+    esp_err_t result = nvs_get_blob(handle, BACKUP_WIFI_KEY, &credentials, &length);
+    nvs_close(handle);
+
+    if (result != ESP_OK || length != sizeof(credentials) || credentials.ssid[0] == '\0' ||
+        strnlen(credentials.ssid, sizeof(credentials.ssid)) == sizeof(credentials.ssid)) {
+        return false;
+    }
+    size_t password_length = strnlen(credentials.password, sizeof(credentials.password));
+    if (password_length < 8 || password_length > 63 ||
+        !wifi_set_station_interface_credentials(credentials.ssid, credentials.password)) {
         return false;
     }
 

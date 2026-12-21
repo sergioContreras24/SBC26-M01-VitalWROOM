@@ -21,9 +21,6 @@ static const char *LOG_SOURCE = "INUNDACION";
 #define BATTERY_MINIMUM_MILLIVOLTS 3300
 #define BATTERY_MAXIMUM_MILLIVOLTS 4200
 
-RTC_DATA_ATTR int night_start_hour = 22;
-RTC_DATA_ATTR int night_end_hour = 7;
-
 static RTC_DATA_ATTR struct {
     uint64_t pending_count;
     bool first_pending_water_state;
@@ -99,27 +96,6 @@ void confirm_pending_water_state(void) {
         flood_state.pending_count--;
     }
     portEXIT_CRITICAL(&flood_state_lock);
-}
-
-bool is_night_time(void) {
-    time_t current_timestamp;
-    struct tm current_time_information;
-
-    time(&current_timestamp);
-    localtime_r(&current_timestamp, &current_time_information);
-
-    if (current_time_information.tm_year < (2024 - 1900)) {
-        ESP_LOGW(LOG_SOURCE, "Reloj no sincronizado aun. Asumiendo modo alerta por seguridad.");
-        return true;
-    }
-
-    int current_hour = current_time_information.tm_hour;
-
-    if (night_start_hour > night_end_hour) {
-        return (current_hour >= night_start_hour || current_hour < night_end_hour);
-    } else {
-        return (current_hour >= night_start_hour && current_hour < night_end_hour);
-    }
 }
 
 uint8_t get_battery_percentage(void) {
