@@ -151,19 +151,19 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 
 | Parámetro | Valor configurado | Referencia |
 | --- | --- | --- |
-| ESP-IDF | 5.3.1 | [`sdkconfig` de Central](Codigos/SBC-M01-Central/sdkconfig), [`sdkconfig.defaults` de Pastillero](Codigos/VWRM-Pastillero/sdkconfig.defaults) y `README.md` de Caídas en el ZIP definitivo |
-| Memoria flash | 4 MB por nodo | [`sdkconfig` de Central](Codigos/SBC-M01-Central/sdkconfig), [`sdkconfig.defaults` de Caídas](Codigos/SBC26-M01-Fall/sdkconfig.defaults) |
-| Firmware | Central y Voz `V1.0.1`, Puerta `V1.0.6`, Inundación `V3`, Pastillero `V2.0.2`, Caídas `V4` | [Central](Codigos/SBC-M01-Central/main/OTA/OTA.h), [Voz](Codigos/SBC26-M01-Voice/main/OTA/OTA.h), Puerta `main/OTA/OTA.h`, [Inundación](Codigos/SBC-M01-Flood/main/OTA/OTA.h), [Pastillero](Codigos/VWRM-Pastillero/main/ota/ota.h), [Caídas](Codigos/SBC26-M01-Fall/CMakeLists.txt) |
+| ESP-IDF | 5.3.1 | [`sdkconfig` de Central](Codigos/SBC-M01-Central/sdkconfig), [`sdkconfig.defaults` de Pastillero](Codigos/VWRM-Pastillero/sdkconfig.defaults)  |
+| Memoria flash | 4 MB por nodo | [`sdkconfig` de Central](Codigos/SBC-M01-Central/sdkconfig), [`sdkconfig.defaults` de Caídas](Codigos/SBC26-M01-Fall/sdkconfig.defaults) ...|
+| Firmware | Central y Voz `V1.0.1`, Puerta `V1.0.6`, Inundación `V3`, Pastillero `V2.0.2`, Caídas `V4` | [Central](Codigos/SBC-M01-Central/main/OTA/OTA.h), [Voz](Codigos/SBC26-M01-Voice/main/OTA/OTA.h), [Puerta](Codigos/VWRM-Puerta/main/ota/ota.h), [Inundación](Codigos/SBC-M01-Flood/main/OTA/OTA.h), [Pastillero](Codigos/VWRM-Pastillero/main/ota/ota.h), [Caídas](Codigos/SBC26-M01-Fall/CMakeLists.txt) |
 | Puerto MQTT | `1883` (TCP) en Central, Puerta, Inundación, Voz y Pastillero. `8883` (TLS) en Caídas. | [`sdkconfig` de Central](Codigos/SBC-M01-Central/sdkconfig), [`main/Kconfig.projbuild` de Caídas](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild) |
 | Central · muestreo | 10 s para temperatura, humedad y calidad del aire. 2 s para luz y alimentación. | [`main/Application/node_manager.c`](Codigos/SBC-M01-Central/main/Application/node_manager.c) |
 | Central · envío periódico de telemetría | 15 s | [`main/MQTT/mqtt.c`](Codigos/SBC-M01-Central/main/MQTT/mqtt.c) |
-| Puerta · despertar por temporizador | 60 min para revisar credenciales. También despierta al abrirse la puerta. | `sdkconfig`, `main/DoorSensor/door_sensor.c` |
+| Puerta · despertar por temporizador | 60 min para revisar credenciales. También despierta al abrirse la puerta. | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) |
 | Inundación · intervalo de despertar | 30 s cuando hay un envío pendiente o sigue el seguimiento de agua | [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
 | Pastillero · plazo para confirmar la toma | 15 min | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
 | Voz · frecuencia de muestreo de audio | 8 kHz | [`main/Voice/voice.c`](Codigos/SBC26-M01-Voice/main/Voice/voice.c) |
 | Caídas · frecuencia de muestreo del MPU6050 | 100 Hz (una muestra cada 10 ms) | [`main/MPU6050/mpu6050.h`](Codigos/SBC26-M01-Fall/main/MPU6050/mpu6050.h) |
 | Particiones OTA · Central | `ota_0` y `ota_1`, 1536 KiB cada una | [`partitions.csv`](Codigos/SBC-M01-Central/partitions.csv) |
-| Particiones OTA · Puerta, Inundación y Pastillero | `ota_0` y `ota_1`, 1856 KiB cada una | Puerta `partitions.csv`, [Inundación](Codigos/SBC-M01-Flood/partitions.csv), [Pastillero](Codigos/VWRM-Pastillero/partitions.csv) |
+| Particiones OTA · Puerta, Inundación y Pastillero | `ota_0` y `ota_1`, 1856 KiB cada una |[Puerta](Codigos/VWRM-Puerta/partitions.csv), [Inundación](Codigos/SBC-M01-Flood/partitions.csv), [Pastillero](Codigos/VWRM-Pastillero/partitions.csv) |
 | Particiones OTA · Voz y Caídas | `ota_0` y `ota_1`, 1792 KiB cada una | [Voz](Codigos/SBC26-M01-Voice/partitions.csv), [Caídas](Codigos/SBC26-M01-Fall/partitions.csv) |
 
 **Sensores, actuadores y entradas de medida**
@@ -175,8 +175,8 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 | Central · LDR | Entrada analógica `GPIO34` | [`main/SENSORS/light_sensor.c`](Codigos/SBC-M01-Central/main/SENSORS/light_sensor.c) |
 | Central · pantalla OLED SSD1306 | I²C `0x3C`, SDA `GPIO21` y SCL `GPIO22` | [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h) |
 | Central · monitor de alimentación | `GPIO32` para la medida de batería y `GPIO35` para detectar alimentación externa | [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h) |
-| Puerta · contacto magnético | Entrada digital `GPIO4`, nivel alto con la puerta abierta | `main/DoorSensor/door_sensor.h`, `main/DoorSensor/door_sensor.c` |
-| Puerta · medida de batería | Entrada analógica `GPIO0` | `main/DoorSensor/door_sensor.c` |
+| Puerta · contacto magnético | Entrada digital `GPIO4`, nivel alto con la puerta abierta | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) , [`main/door/door.h`](Codigos/VWRM-Puerta/main/door/door.h)|
+| Puerta · medida de batería | Entrada analógica `GPIO0` | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) |
 | Inundación · sensor de agua Grove | Entrada digital `GPIO27`, nivel bajo al detectar agua | [`flood_detector.h`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.h), [`flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
 | Inundación · medida de batería | Entrada analógica `GPIO36` | [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
 | Pastillero · servomotor | PWM en `GPIO4` a 50 Hz, pulsos de 610 a 2440 µs | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults), [`main/servo/servo.c`](Codigos/VWRM-Pastillero/main/servo/servo.c) |
