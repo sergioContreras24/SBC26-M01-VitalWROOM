@@ -62,15 +62,3 @@ menu "Voice node settings"
 	endmenu
 
 endmenu
-
-config SECCIONES_BANDEJA
-    int
-    default 30
-
-config HORARIOS_POR_DEFECTO
-    string
-    default "08:00,14:00,21:00"
-
-config DOSIS_POR_DEFECTO
-    string
-    default "1"

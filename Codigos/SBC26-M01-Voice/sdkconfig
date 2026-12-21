@@ -398,9 +398,9 @@ CONFIG_THINGSBOARD_URI="mqtt://mqtt.eu.thingsboard.cloud:1883"
 #
 # Credenciales iniciales (solo primer arranque, opcional)
 #
-CONFIG_WIFI_SSID_INICIAL="iPhone de Sergio"
-CONFIG_WIFI_PASSWORD_INICIAL="12345678"
-CONFIG_TOKEN_INICIAL="Voz"
+CONFIG_WIFI_SSID_INICIAL=""
+CONFIG_WIFI_PASSWORD_INICIAL=""
+CONFIG_TOKEN_INICIAL=""
 CONFIG_PIN_INICIAL_CUIDADOR="1234"
 # end of Credenciales iniciales (solo primer arranque, opcional)
 
@@ -412,10 +412,6 @@ CONFIG_AHORRO_CPU_MAX_MHZ=80
 CONFIG_AHORRO_CPU_MIN_MHZ=40
 # end of Gestion de consumo
 # end of Nodo de voz
-
-CONFIG_SECCIONES_BANDEJA=30
-CONFIG_HORARIOS_POR_DEFECTO="08:00,14:00,21:00"
-CONFIG_DOSIS_POR_DEFECTO="1"
 
 #
 # Compiler options
