@@ -151,42 +151,39 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 
 | Parámetro | Valor configurado | Referencia |
 | --- | --- | --- |
-| ESP-IDF | 5.3.1 | [`sdkconfig` de Central](Codigos/SBC-M01-Central/sdkconfig), [`sdkconfig.defaults` de Pastillero](Codigos/VWRM-Pastillero/sdkconfig.defaults)  |
-| Memoria flash | 4 MB por nodo | [`sdkconfig` de Central](Codigos/SBC-M01-Central/sdkconfig), [`sdkconfig.defaults` de Caídas](Codigos/SBC26-M01-Fall/sdkconfig.defaults) ...|
-| Firmware | Central y Voz `V1.0.1`, Puerta `V1.0.6`, Inundación `V3`, Pastillero `V2.0.2`, Caídas `V4` | [Central](Codigos/SBC-M01-Central/main/OTA/OTA.h), [Voz](Codigos/SBC26-M01-Voice/main/OTA/OTA.h), [Puerta](Codigos/VWRM-Puerta/main/ota/ota.h), [Inundación](Codigos/SBC-M01-Flood/main/OTA/OTA.h), [Pastillero](Codigos/VWRM-Pastillero/main/ota/ota.h), [Caídas](Codigos/SBC26-M01-Fall/CMakeLists.txt) |
-| Puerto MQTT | `1883` (TCP) en Central, Puerta, Inundación, Voz y Pastillero. `8883` (TLS) en Caídas. | [`sdkconfig` de Central](Codigos/SBC-M01-Central/sdkconfig), [`main/Kconfig.projbuild` de Caídas](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild) |
-| Central · muestreo | 10 s para temperatura, humedad y calidad del aire. 2 s para luz y alimentación. | [`main/Application/node_manager.c`](Codigos/SBC-M01-Central/main/Application/node_manager.c) |
-| Central · envío periódico de telemetría | 15 s | [`main/MQTT/mqtt.c`](Codigos/SBC-M01-Central/main/MQTT/mqtt.c) |
+| ESP-IDF | 5.3.1 | [`sdkconfig.defaults` de Central](Codigos/VWRM-Central/sdkconfig.defaults), [`sdkconfig.defaults` de Pastillero](Codigos/VWRM-Pastillero/sdkconfig.defaults)  |
+| Memoria flash | 4 MB por nodo | [`sdkconfig.defaults` de Central](Codigos/VWRM-Central/sdkconfig.defaults), [`sdkconfig.defaults` de Caídas](Codigos/VWRM-Caidas/sdkconfig.defaults) ...|
+| Firmware | Central y Voz `V1.0.1`, Puerta `V1.0.6`, Inundación `V3`, Pastillero `V2.0.2`, Caídas `V4` | [Central](Codigos/VWRM-Central/main/ota/ota.h), [Voz](Codigos/VWRM-Voz/main/ota/ota.h), [Puerta](Codigos/VWRM-Puerta/main/ota/ota.h), [Inundación](Codigos/VWRM-Inundacion/main/ota/ota.h), [Pastillero](Codigos/VWRM-Pastillero/main/ota/ota.h), [Caídas](Codigos/VWRM-Caidas/CMakeLists.txt) |
+| Puerto MQTT | `1883` (TCP) en Central, Puerta, Inundación, Voz y Pastillero. `8883` (TLS) en Caídas. | [`sdkconfig.defaults` de Central](Codigos/VWRM-Central/sdkconfig.defaults), [`main/Kconfig.projbuild` de Caídas](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
+| Central · muestreo | 10 s para temperatura, humedad y calidad del aire. 2 s para luz y alimentación. | [`main/application/node_manager.c`](Codigos/VWRM-Central/main/application/node_manager.c) |
+| Central · envío periódico de telemetría | 15 s | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Central/main/thingsboard/thingsboard.c) |
 | Puerta · despertar por temporizador | 60 min para revisar credenciales. También despierta al abrirse la puerta. | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) |
-| Inundación · intervalo de despertar | 30 s cuando hay un envío pendiente o sigue el seguimiento de agua | [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
+| Inundación · intervalo de despertar | 30 s cuando hay un envío pendiente o sigue el seguimiento de agua | [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
 | Pastillero · plazo para confirmar la toma | 15 min | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
-| Voz · frecuencia de muestreo de audio | 8 kHz | [`main/Voice/voice.c`](Codigos/SBC26-M01-Voice/main/Voice/voice.c) |
-| Caídas · frecuencia de muestreo del MPU6050 | 100 Hz (una muestra cada 10 ms) | [`main/MPU6050/mpu6050.h`](Codigos/SBC26-M01-Fall/main/MPU6050/mpu6050.h) |
-| Particiones OTA · Central | `ota_0` y `ota_1`, 1536 KiB cada una | [`partitions.csv`](Codigos/SBC-M01-Central/partitions.csv) |
-| Particiones OTA · Puerta, Inundación y Pastillero | `ota_0` y `ota_1`, 1856 KiB cada una |[Puerta](Codigos/VWRM-Puerta/partitions.csv), [Inundación](Codigos/SBC-M01-Flood/partitions.csv), [Pastillero](Codigos/VWRM-Pastillero/partitions.csv) |
-| Particiones OTA · Voz y Caídas | `ota_0` y `ota_1`, 1792 KiB cada una | [Voz](Codigos/SBC26-M01-Voice/partitions.csv), [Caídas](Codigos/SBC26-M01-Fall/partitions.csv) |
+| Voz · frecuencia de muestreo de audio | 8 kHz | [`main/voice/voice.c`](Codigos/VWRM-Voz/main/voice/voice.c) |
+| Caídas · frecuencia de muestreo del MPU6050 | 100 Hz (una muestra cada 10 ms) | [`main/mpu6050/mpu6050.h`](Codigos/VWRM-Caidas/main/mpu6050/mpu6050.h) |
+| Particiones OTA · Central | `ota_0` y `ota_1`, 1536 KiB cada una | [`partitions.csv`](Codigos/VWRM-Central/partitions.csv) |
+| Particiones OTA · Puerta, Inundación y Pastillero | `ota_0` y `ota_1`, 1856 KiB cada una |[Puerta](Codigos/VWRM-Puerta/partitions.csv), [Inundación](Codigos/VWRM-Inundacion/partitions.csv), [Pastillero](Codigos/VWRM-Pastillero/partitions.csv) |
+| Particiones OTA · Voz y Caídas | `ota_0` y `ota_1`, 1792 KiB cada una | [Voz](Codigos/VWRM-Voz/partitions.csv), [Caídas](Codigos/VWRM-Caidas/partitions.csv) |
 
 **Sensores, actuadores y entradas de medida**
 
 | Parámetro | Valor configurado | Referencia |
 | --- | --- | --- |
-| Central · Pmod HYGRO | I²C `0x40`, SDA `GPIO21` y SCL `GPIO22` | [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h) |
-| Central · iAQ-Core | I²C `0x5A`, SDA `GPIO21` y SCL `GPIO22` | [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h) |
-| Central · LDR | Entrada analógica `GPIO34` | [`main/SENSORS/light_sensor.c`](Codigos/SBC-M01-Central/main/SENSORS/light_sensor.c) |
-| Central · pantalla OLED SSD1306 | I²C `0x3C`, SDA `GPIO21` y SCL `GPIO22` | [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h) |
-| Central · monitor de alimentación | `GPIO32` para la medida de batería y `GPIO35` para detectar alimentación externa | [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h) |
+| Central · Pmod HYGRO | I²C `0x40`, SDA `GPIO21` y SCL `GPIO22` | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
+| Central · iAQ-Core | I²C `0x5A`, SDA `GPIO21` y SCL `GPIO22` | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
+| Central · LDR | Entrada analógica `GPIO34` | [`main/sensors/light_sensor.c`](Codigos/VWRM-Central/main/sensors/light_sensor.c) |
+| Central · pantalla OLED SSD1306 | I²C `0x3C`, SDA `GPIO21` y SCL `GPIO22` | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
+| Central · monitor de alimentación | `GPIO32` para la medida de batería y `GPIO35` para detectar alimentación externa | [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
 | Puerta · contacto magnético | Entrada digital `GPIO4`, nivel alto con la puerta abierta | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) , [`main/door/door.h`](Codigos/VWRM-Puerta/main/door/door.h)|
 | Puerta · medida de batería | Entrada analógica `GPIO0` | [`main/door/door.c`](Codigos/VWRM-Puerta/main/door/door.c) |
-| Inundación · sensor de agua Grove | Entrada digital `GPIO27`, nivel bajo al detectar agua | [`flood_detector.h`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.h), [`flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
-| Inundación · medida de batería | Entrada analógica `GPIO36` | [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
-| Pastillero · servomotor | PWM en `GPIO4` a 50 Hz, pulsos de 610 a 2440 µs | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults), [`main/servo/servo.c`](Codigos/VWRM-Pastillero/main/servo/servo.c) |
-| Pastillero · pantalla OLED SSD1306 | I²C `0x3C`, SDA `GPIO5` y SCL `GPIO6` | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults), [`components/ssd1306/ssd1306.h`](Codigos/VWRM-Pastillero/components/ssd1306/ssd1306.h) |
-| Pastillero · LED de estado | Salida digital `GPIO7` | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
+| Inundación · sensor de agua Grove | Entrada digital `GPIO27`, nivel bajo al detectar agua | [`flood_detector.h`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.h), [`flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
+| Inundación · medida de batería | Entrada analógica `GPIO36` | [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
 | Pastillero · pulsador de confirmación | Entrada digital `GPIO9`, activa a nivel bajo | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults), [`main/button/button.c`](Codigos/VWRM-Pastillero/main/button/button.c) |
 | Pastillero · medida de batería | Entrada analógica `GPIO0` | [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
-| Voz · micrófono Pmod MIC3 | CS `GPIO27`, reloj `GPIO18` y datos `GPIO19` | [`main/Voice/voice.c`](Codigos/SBC26-M01-Voice/main/Voice/voice.c) |
-| Caídas · MPU6050 | I²C `0x68` o `0x69` (detección automática), SDA `GPIO4`, SCL `GPIO5` e INT `GPIO3` por defecto | [`main/MPU6050/mpu6050.c`](Codigos/SBC26-M01-Fall/main/MPU6050/mpu6050.c), [`main/Kconfig.projbuild`](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild) |
-| Caídas · medida de batería | Entrada analógica `GPIO0` si se habilita. Desactivada por defecto. | [`main/Kconfig.projbuild`](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild) |
+| Voz · micrófono Pmod MIC3 | CS `GPIO27`, reloj `GPIO18` y datos `GPIO19` | [`main/voice/voice.c`](Codigos/VWRM-Voz/main/voice/voice.c) |
+| Caídas · MPU6050 | I²C `0x68` o `0x69` (detección automática), SDA `GPIO4`, SCL `GPIO5` e INT `GPIO3` por defecto | [`main/mpu6050/mpu6050.c`](Codigos/VWRM-Caidas/main/mpu6050/mpu6050.c), [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
+| Caídas · medida de batería | Entrada analógica `GPIO0` si se habilita. Desactivada por defecto. | [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
 
 ## 6. Diseño electrónico y conexiones
 
@@ -330,40 +327,40 @@ Las referencias de Central, Caídas, Inundación, Voz y Pastillero enlazan a los
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
-| Sensores | Mide temperatura, humedad, calidad del aire, luz y alimentación. Actualiza la OLED. | [`main/Application/node_manager.c`](Codigos/SBC-M01-Central/main/Application/node_manager.c), [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h) |
-| Red / comunicaciones entre nodos | Modo estación y SoftAP. Aloja el buzón compartido y sirve actualizaciones de credenciales a Puerta y Pastillero. | [`main/WIFI/wifi.c`](Codigos/SBC-M01-Central/main/WIFI/wifi.c) |
-| IoT | Publica datos ambientales, luz y alimentación. Recibe atributos y RPC de ThingsBoard. | [`main/MQTT/mqtt.c`](Codigos/SBC-M01-Central/main/MQTT/mqtt.c) |
+| Sensores | Mide temperatura, humedad, calidad del aire, luz y alimentación. Actualiza la OLED. | [`main/application/node_manager.c`](Codigos/VWRM-Central/main/application/node_manager.c), [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h) |
+| Red / comunicaciones entre nodos | Modo estación y SoftAP. Aloja el buzón compartido y sirve actualizaciones de credenciales a los cinco satélites. | [`main/wifi/wifi.c`](Codigos/VWRM-Central/main/wifi/wifi.c) |
+| IoT | Publica datos ambientales, luz y alimentación. Recibe atributos y RPC de ThingsBoard. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Central/main/thingsboard/thingsboard.c) |
 | Paneles y reglas | Sus medidas se pueden consultar en la plataforma de monitorización. | [Figura 8.2](docs/img/thingsboard-historicos.png), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
-| Access Point | SoftAP y portal web de configuración del nodo central y los satélites. | [`main/WIFI/wifi.c`](Codigos/SBC-M01-Central/main/WIFI/wifi.c) |
+| Access Point | SoftAP y portal web de configuración del nodo central y los satélites. | [`main/wifi/wifi.c`](Codigos/VWRM-Central/main/wifi/wifi.c) |
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
-| OTA | Comprueba versión y URL al conectar y mediante RPC. También tiene una comprobación diaria. | [`main/Application/node_manager.c`](Codigos/SBC-M01-Central/main/Application/node_manager.c), [`main/OTA/OTA.c`](Codigos/SBC-M01-Central/main/OTA/OTA.c) |
-| Bajo consumo | Perfil de CPU según fuente y atenuación o apagado de OLED en oscuridad sin avisos. | [`main/SENSORS/power_monitor.c`](Codigos/SBC-M01-Central/main/SENSORS/power_monitor.c), [`main/DISPLAY/OLED.c`](Codigos/SBC-M01-Central/main/DISPLAY/OLED.c) |
+| OTA | Comprueba versión y URL al conectar y mediante RPC. También tiene una comprobación diaria. | [`main/application/node_manager.c`](Codigos/VWRM-Central/main/application/node_manager.c), [`main/ota/ota.c`](Codigos/VWRM-Central/main/ota/ota.c) |
+| Bajo consumo | Perfil de CPU según fuente y atenuación o apagado de OLED en oscuridad sin avisos. | [`main/sensors/power_monitor.c`](Codigos/VWRM-Central/main/sensors/power_monitor.c), [`main/display/oled.c`](Codigos/VWRM-Central/main/display/oled.c) |
 
 #### 8.0.2. Nodo Caídas (ESP32-C3 SuperMini)
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
-| Sensores | MPU6050 por I²C. Adquiere aceleración y giro a 100 Hz. La medida de batería es opcional, desactivada por defecto. | [`main/MPU6050/mpu6050.h`](Codigos/SBC26-M01-Fall/main/MPU6050/mpu6050.h), [`main/FallDetection/fall_detector.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_detector.c), [`main/Kconfig.projbuild`](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild) |
-| Red / comunicaciones entre nodos | Wi‑Fi en modo estación. Los avisos salen por ThingsBoard. Se almacenan en NVS mientras esperan el acuse MQTT. | [`main/WiFi/WiFi.c`](Codigos/SBC26-M01-Fall/main/WiFi/WiFi.c), [`main/FallDetection/fall_alerts.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_alerts.c) |
-| IoT | MQTT sobre TLS. Publica el identificador de evento, el pico de impacto y la quietud con QoS 1. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Fall/main/MQTT/MQTT.c) |
-| Paneles y reglas | La telemetría `caida_confirmada` permite asociar una alarma en ThingsBoard. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Fall/main/MQTT/MQTT.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
-| Access Point | Cliente Wi‑Fi. Al obtener IP, puede recibir configuración por el endpoint local `POST /config`. | [`main/WiFi/WiFi.c`](Codigos/SBC26-M01-Fall/main/WiFi/WiFi.c), [`main/Provisioning/provisioning.c`](Codigos/SBC26-M01-Fall/main/Provisioning/provisioning.c) |
+| Sensores | MPU6050 por I²C. Adquiere aceleración y giro a 100 Hz. La medida de batería es opcional, desactivada por defecto. | [`main/mpu6050/mpu6050.h`](Codigos/VWRM-Caidas/main/mpu6050/mpu6050.h), [`main/fall_detection/fall_detector.c`](Codigos/VWRM-Caidas/main/fall_detection/fall_detector.c), [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild) |
+| Red / comunicaciones entre nodos | Wi‑Fi en modo estación. Los avisos salen por ThingsBoard. Se almacenan en NVS mientras esperan el acuse MQTT. | [`main/wifi/wifi.c`](Codigos/VWRM-Caidas/main/wifi/wifi.c), [`main/fall_detection/fall_alerts.c`](Codigos/VWRM-Caidas/main/fall_detection/fall_alerts.c) |
+| IoT | MQTT sobre TLS. Publica el identificador de evento, el pico de impacto y la quietud con QoS 1. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Caidas/main/thingsboard/thingsboard.c) |
+| Paneles y reglas | La telemetría `caida_confirmada` permite asociar una alarma en ThingsBoard. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Caidas/main/thingsboard/thingsboard.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
+| Access Point | Cliente Wi‑Fi. Al obtener IP, recibe credenciales por Bluetooth o desde el buzón del Nodo Central. | [`main/wifi/wifi.c`](Codigos/VWRM-Caidas/main/wifi/wifi.c), [`main/mailbox/mailbox.c`](Codigos/VWRM-Caidas/main/mailbox/mailbox.c) |
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
-| OTA | Descarga HTTPS, validación de la imagen y comprobación del MPU6050 antes de confirmar el arranque. | [`main/OTA/OTA.c`](Codigos/SBC26-M01-Fall/main/OTA/OTA.c) |
-| Bajo consumo | Sueño ligero automático, escalado de CPU e interrupción de movimiento del MPU6050. | [`main/PowerManagement/power_management.c`](Codigos/SBC26-M01-Fall/main/PowerManagement/power_management.c), [`main/FallDetection/fall_detector.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_detector.c) |
+| OTA | Descarga HTTPS, validación de la imagen y comprobación del MPU6050 antes de confirmar el arranque. | [`main/ota/ota.c`](Codigos/VWRM-Caidas/main/ota/ota.c) |
+| Bajo consumo | Sueño ligero automático, escalado de CPU e interrupción de movimiento del MPU6050. | [`main/power_management/power_management.c`](Codigos/VWRM-Caidas/main/power_management/power_management.c), [`main/fall_detection/fall_detector.c`](Codigos/VWRM-Caidas/main/fall_detection/fall_detector.c) |
 
 #### 8.0.3. Nodo Inundación (ESP32-WROOM-32)
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
-| Sensores | Sensor Grove en GPIO27 y batería por ADC. Detecta transiciones entre seco y mojado. | [`main/FloodDetection/flood_detector.h`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.h), [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
-| Red / comunicaciones entre nodos | Modo estación. Mantiene cambios pendientes en RTC para reintentarlos cuando vuelva a disponer de conexión. | [`main/WIFI/WiFi.c`](Codigos/SBC-M01-Flood/main/WIFI/WiFi.c), [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
-| IoT | Publica por MQTT el estado del agua y de batería. Confirma los cambios al recibir el acuse MQTT. | [`main/MQTT/MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c) |
-| Paneles y reglas | El estado se publica en el campo `inundacion` para su uso en paneles y reglas. | [`main/MQTT/MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
-| Access Point | Cliente de la red principal o de un AP alternativo configurado. Puede levantar el endpoint de aprovisionamiento local al obtener IP. | [`main/WIFI/WiFi.c`](Codigos/SBC-M01-Flood/main/WIFI/WiFi.c), [`main/Provisioning/provisioning.c`](Codigos/SBC-M01-Flood/main/Provisioning/provisioning.c) |
+| Sensores | Sensor Grove en GPIO27 y batería por ADC. Detecta transiciones entre seco y mojado. | [`main/flood_detection/flood_detector.h`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.h), [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
+| Red / comunicaciones entre nodos | Modo estación. Mantiene cambios pendientes en RTC para reintentarlos cuando vuelva a disponer de conexión. | [`main/wifi/wifi.c`](Codigos/VWRM-Inundacion/main/wifi/wifi.c), [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
+| IoT | Publica por MQTT el estado del agua y de batería. Confirma los cambios al recibir el acuse MQTT. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Inundacion/main/thingsboard/thingsboard.c) |
+| Paneles y reglas | El estado se publica en el campo `inundacion` para su uso en paneles y reglas. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Inundacion/main/thingsboard/thingsboard.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
+| Access Point | Cliente de la red principal o de un AP alternativo configurado. Recibe credenciales por Bluetooth o desde el buzón del Nodo Central. | [`main/wifi/wifi.c`](Codigos/VWRM-Inundacion/main/wifi/wifi.c), [`main/mailbox/mailbox.c`](Codigos/VWRM-Inundacion/main/mailbox/mailbox.c) |
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
-| OTA | Procesa automáticamente versión y URL compartidas al conectarse o al recibir una actualización de atributos. | [`main/MQTT/MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c), [`main/OTA/OTA.c`](Codigos/SBC-M01-Flood/main/OTA/OTA.c) |
-| Bajo consumo | Sueño profundo con despertar por GPIO27 en seco y temporizador de 30 s si queda un cambio pendiente o sigue el seguimiento de agua. | [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
+| OTA | Procesa automáticamente versión y URL compartidas al conectarse o al recibir una actualización de atributos. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Inundacion/main/thingsboard/thingsboard.c), [`main/ota/ota.c`](Codigos/VWRM-Inundacion/main/ota/ota.c) |
+| Bajo consumo | Sueño profundo con despertar por GPIO27 en seco, temporizador de 30 s si queda un cambio pendiente o sigue el seguimiento de agua y despertar periódico para consultar el buzón del Central. | [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c) |
 
 #### 8.0.4. Nodo Puerta (ESP32-C3 SuperMini)
 
@@ -384,14 +381,14 @@ Carpeta `Door_Node` del ZIP definitivo.
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
-| Sensores | Captura audio digital con Pmod MIC3. El reconocimiento se ejecuta en el nodo. | [`main/Voice/voice.c`](Codigos/SBC26-M01-Voice/main/Voice/voice.c), [`main/Voice/voice_recognition.c`](Codigos/SBC26-M01-Voice/main/Voice/voice_recognition.c) |
-| Red / comunicaciones entre nodos | Wi‑Fi en modo estación. Los eventos de voz se envían a través de ThingsBoard. | [`main/WiFi/WiFi.c`](Codigos/SBC26-M01-Voice/main/WiFi/WiFi.c), [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c) |
-| IoT | Publica por MQTT eventos de ayuda y recordatorio y telemetría de Wi‑Fi. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c) |
-| Paneles y reglas | Los campos `evento` y `peticion_ayuda` están disponibles en ThingsBoard para monitorización y reglas. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
-| Access Point | Cliente Wi‑Fi. Ofrece un endpoint de configuración local al obtener IP. | [`main/WiFi/WiFi.c`](Codigos/SBC26-M01-Voice/main/WiFi/WiFi.c), [`main/Provisioning/provisioning.c`](Codigos/SBC26-M01-Voice/main/Provisioning/provisioning.c) |
+| Sensores | Captura audio digital con Pmod MIC3. El reconocimiento se ejecuta en el nodo. | [`main/voice/voice.c`](Codigos/VWRM-Voz/main/voice/voice.c), [`main/voice/voice_recognition.c`](Codigos/VWRM-Voz/main/voice/voice_recognition.c) |
+| Red / comunicaciones entre nodos | Wi‑Fi en modo estación. Los eventos de voz se envían a través de ThingsBoard. | [`main/wifi/wifi.c`](Codigos/VWRM-Voz/main/wifi/wifi.c), [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Voz/main/thingsboard/thingsboard.c) |
+| IoT | Publica por MQTT eventos de ayuda y recordatorio y telemetría de Wi‑Fi. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Voz/main/thingsboard/thingsboard.c) |
+| Paneles y reglas | Los campos `evento` y `peticion_ayuda` están disponibles en ThingsBoard para monitorización y reglas. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Voz/main/thingsboard/thingsboard.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
+| Access Point | Cliente Wi‑Fi. Recibe credenciales por Bluetooth o desde el buzón del Nodo Central. | [`main/wifi/wifi.c`](Codigos/VWRM-Voz/main/wifi/wifi.c), [`main/mailbox/mailbox.c`](Codigos/VWRM-Voz/main/mailbox/mailbox.c) |
 | Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
-| OTA | Lee versión y URL de ThingsBoard. La instalación puede aplazarse mientras haya una toma pendiente. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c), [`main/OTA/OTA.c`](Codigos/SBC26-M01-Voice/main/OTA/OTA.c) |
-| Bajo consumo | CPU entre 40 y 80 MHz, sueño ligero automático cuando el sistema puede entrar en reposo y ahorro de radio Wi‑Fi. | [`main/PowerManagement/power_management.c`](Codigos/SBC26-M01-Voice/main/PowerManagement/power_management.c), [`sdkconfig`](Codigos/SBC26-M01-Voice/sdkconfig) |
+| OTA | Lee versión y URL de ThingsBoard. La instalación puede aplazarse mientras haya una toma pendiente. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Voz/main/thingsboard/thingsboard.c), [`main/ota/ota.c`](Codigos/VWRM-Voz/main/ota/ota.c) |
+| Bajo consumo | CPU entre 40 y 80 MHz, sueño ligero automático cuando el sistema puede entrar en reposo y ahorro de radio Wi‑Fi. | [`main/power_management/power_management.c`](Codigos/VWRM-Voz/main/power_management/power_management.c), [`sdkconfig.defaults`](Codigos/VWRM-Voz/sdkconfig.defaults) |
 
 #### 8.0.6. Nodo Pastillero (ESP32-C3 SuperMini)
 
@@ -410,7 +407,8 @@ Carpeta `Door_Node` del ZIP definitivo.
 
 Central funciona en modo **AP + estación**. Su SoftAP se llama `VWRM_Central_AP` por defecto y permite abrir el portal de configuración del Central desde el navegador en `192.168.4.1`. También se puede acceder a su portal si el navegador y Central están en la misma red Wi‑Fi.
 
-El portal permite ajustar la conexión Wi‑Fi y el acceso a ThingsBoard de Central y dejar pendientes los parámetros de los satélites compatibles. Puerta y Pastillero recuperan sus credenciales en el buzón HTTP de Central y confirman cuando las han guardado. Los satélites dormidos recogen la configuración cuando despiertan y vuelven a establecer una conexión. Si falla el router, Puerta y Pastillero pueden conectarse al SoftAP de Central para consultar el buzón. La comunicación MQTT con la nube utiliza la red principal.
+El portal permite ajustar la conexión Wi‑Fi y el acceso a ThingsBoard de Central y dejar pendientes los parámetros de los satélites compatibles. Los cinco satélites recuperan sus credenciales en el buzón HTTP de Central y confirman cuando las han guardado. Los satélites dormidos recogen la configuración cuando despiertan y vuelven a establecer una conexión. Si falla el router, los satélites pueden conectarse al SoftAP de Central para consultar el buzón. La comunicación MQTT con la nube utiliza la red principal.
+
 
 El aprovisionamiento inicial puede hacerse por BLE con los módulos de cada nodo. En Central, BLE sirve además para dejar credenciales de satélites en el mismo buzón.
 
@@ -489,7 +487,8 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 
 **Política de actualización.** Solicita los atributos de ThingsBoard y descarga si la versión objetivo es distinta y la URL es válida. El firmware contiene una comprobación del estado de la imagen al iniciar. El `sdkconfig` entregado no habilita el rollback del bootloader.
 
-**Evidencia en el código.** [`main/OTA/OTA.c`](Codigos/SBC-M01-Central/main/OTA/OTA.c), [`main/MQTT/mqtt.c`](Codigos/SBC-M01-Central/main/MQTT/mqtt.c), [`partitions.csv`](Codigos/SBC-M01-Central/partitions.csv).
+**Evidencia en el código.** [`main/ota/ota.c`](Codigos/VWRM-Central/main/ota/ota.c), [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Central/main/thingsboard/thingsboard.c), [`partitions.csv`](Codigos/VWRM-Central/partitions.csv).
+
 
 #### 8.4.2. Nodo Caídas (ESP32-C3 SuperMini)
 
@@ -507,7 +506,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 
 **Política de actualización.** Exige HTTPS y comprueba el nombre del proyecto y la versión de la imagen antes de instalar. A los 20 s del arranque comprueba que el MPU6050 funciona para confirmar la imagen. Si falla la validación, revierte a la versión anterior.
 
-**Evidencia en el código.** [`main/OTA/OTA.c`](Codigos/SBC26-M01-Fall/main/OTA/OTA.c), [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Fall/main/MQTT/MQTT.c), [`partitions.csv`](Codigos/SBC26-M01-Fall/partitions.csv).
+**Evidencia en el código.** [`main/ota/ota.c`](Codigos/VWRM-Caidas/main/ota/ota.c), [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Caidas/main/thingsboard/thingsboard.c), [`partitions.csv`](Codigos/VWRM-Caidas/partitions.csv).
 
 #### 8.4.3. Nodo Inundación (ESP32-WROOM-32)
 
@@ -525,7 +524,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 
 **Política de actualización.** Cuando el nodo está despierto, descarga la versión distinta que indiquen los atributos. La tarea que supervisa el agua aplaza su entrada en sueño profundo mientras hay una actualización activa. El `sdkconfig` entregado no habilita el rollback del bootloader.
 
-**Evidencia en el código.** [`main/OTA/OTA.c`](Codigos/SBC-M01-Flood/main/OTA/OTA.c), [`main/MQTT/MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c), [`partitions.csv`](Codigos/SBC-M01-Flood/partitions.csv).
+**Evidencia en el código.** [`main/ota/ota.c`](Codigos/VWRM-Inundacion/main/ota/ota.c), [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Inundacion/main/thingsboard/thingsboard.c), [`partitions.csv`](Codigos/VWRM-Inundacion/partitions.csv).
 
 #### 8.4.4. Nodo Puerta (ESP32-C3 SuperMini)
 
@@ -561,7 +560,7 @@ ThingsBoard comunica la versión objetivo y la URL del binario mediante atributo
 
 **Política de actualización.** Aplaza la OTA si hay una toma pendiente. La configuración habilita rollback y programa la confirmación de la nueva imagen a los 20 s del arranque.
 
-**Evidencia en el código.** [`main/OTA/OTA.c`](Codigos/SBC26-M01-Voice/main/OTA/OTA.c), [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c), [`partitions.csv`](Codigos/SBC26-M01-Voice/partitions.csv).
+**Evidencia en el código.** [`main/ota/ota.c`](Codigos/VWRM-Voz/main/ota/ota.c), [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Voz/main/thingsboard/thingsboard.c), [`partitions.csv`](Codigos/VWRM-Voz/partitions.csv).
 
 #### 8.4.6. Nodo Pastillero (ESP32-C3 SuperMini)
 
@@ -589,19 +588,21 @@ Los tiempos indicados son valores configurados en el firmware entregado.
 
 En red eléctrica, la CPU trabaja entre 80 y 160 MHz. Con batería se limita a 80 MHz y el sueño ligero solo se habilita si el SoftAP está inactivo. Si la luz baja del 10 %, la OLED se atenúa a los 30 s y se apaga a los 10 min si no hay avisos. En batería también puede atenuarse sin esperar a que oscurezca.
 
-**Evidencia en el código.** [`main/SENSORS/power_monitor.c`](Codigos/SBC-M01-Central/main/SENSORS/power_monitor.c), [`main/DISPLAY/OLED.c`](Codigos/SBC-M01-Central/main/DISPLAY/OLED.c), [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h).
+**Evidencia en el código.** [`main/sensors/power_monitor.c`](Codigos/VWRM-Central/main/sensors/power_monitor.c), [`main/display/oled.c`](Codigos/VWRM-Central/main/display/oled.c), [`main/initialization/initialization.h`](Codigos/VWRM-Central/main/initialization/initialization.h).
+
 
 #### 8.5.2. Nodo Caídas (ESP32-C3 SuperMini)
 
 CPU entre 40 y 80 MHz y sueño ligero automático cuando las tareas y la radio lo permiten. El MPU6050 sigue muestreando a 100 Hz y despierta al procesador por su interrupción de movimiento. En captura activa se consulta la FIFO cada 50 ms. El firmware conserva la consola al detectar conexión USB con un ordenador.
 
-**Evidencia en el código.** [`main/PowerManagement/power_management.c`](Codigos/SBC26-M01-Fall/main/PowerManagement/power_management.c), [`main/FallDetection/fall_detector.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_detector.c), [`main/Kconfig.projbuild`](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild).
+**Evidencia en el código.** [`main/power_management/power_management.c`](Codigos/VWRM-Caidas/main/power_management/power_management.c), [`main/fall_detection/fall_detector.c`](Codigos/VWRM-Caidas/main/fall_detection/fall_detector.c), [`main/Kconfig.projbuild`](Codigos/VWRM-Caidas/main/Kconfig.projbuild).
+
 
 #### 8.5.3. Nodo Inundación (ESP32-WROOM-32)
 
 En reposo entra en sueño profundo. Con el sensor seco puede despertar al recibir una señal de agua en GPIO27. Si hay agua, seguimiento pendiente o cambios pendientes de publicar, activa un temporizador de 30 s. La memoria RTC conserva el estado entre despertares.
 
-**Evidencia en el código.** [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c).
+**Evidencia en el código.** [`main/flood_detection/flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c).
 
 #### 8.5.4. Nodo Puerta (ESP32-C3 SuperMini)
 
@@ -613,7 +614,7 @@ Espera a que la puerta se cierre y a que termine una sesión BLE activa antes de
 
 Aplica escalado de CPU entre 40 y 80 MHz, sueño ligero automático cuando es posible y ahorro de radio Wi‑Fi. Durante la actualización OTA se inhibe temporalmente el sueño ligero.
 
-**Evidencia en el código.** [`main/PowerManagement/power_management.c`](Codigos/SBC26-M01-Voice/main/PowerManagement/power_management.c), [`main/OTA/OTA.c`](Codigos/SBC26-M01-Voice/main/OTA/OTA.c), [`sdkconfig`](Codigos/SBC26-M01-Voice/sdkconfig).
+**Evidencia en el código.** [`main/power_management/power_management.c`](Codigos/VWRM-Voz/main/power_management/power_management.c), [`main/ota/ota.c`](Codigos/VWRM-Voz/main/ota/ota.c), [`sdkconfig.defaults`](Codigos/VWRM-Voz/sdkconfig.defaults).
 
 #### 8.5.6. Nodo Pastillero (ESP32-C3 SuperMini)
 
@@ -699,41 +700,42 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 
 **Librerías utilizadas**
 
-- **ESP-MQTT y cJSON** para telemetría, atributos y comandos de ThingsBoard. [`mqtt.c`](Codigos/SBC-M01-Central/main/MQTT/mqtt.c)
-- **ESP Wi-Fi, servidor HTTP y lwIP** para la conexión al router, el punto de acceso y el portal con el buzón de credenciales. [`wifi.c`](Codigos/SBC-M01-Central/main/WIFI/wifi.c)
-- **Bluedroid (BLE)** para el aprovisionamiento. [`BLE.c`](Codigos/SBC-M01-Central/main/BLE/BLE.c)
-- **Controlador I²C y SSD1306** para los sensores ambientales y la pantalla OLED. **ADC** para luz y alimentación. [`configuration.c`](Codigos/SBC-M01-Central/main/configuration/configuration.c), [`OLED.c`](Codigos/SBC-M01-Central/main/DISPLAY/OLED.c), [`light_sensor.c`](Codigos/SBC-M01-Central/main/SENSORS/light_sensor.c), [`power_monitor.c`](Codigos/SBC-M01-Central/main/SENSORS/power_monitor.c)
-- **FreeRTOS** para las tareas del nodo, **NVS y SPIFFS** para la inicialización de la memoria persistente y **ESP HTTPS OTA** para actualizar el firmware. [`node_manager.c`](Codigos/SBC-M01-Central/main/Application/node_manager.c), [`configuration.c`](Codigos/SBC-M01-Central/main/configuration/configuration.c), [`OTA.c`](Codigos/SBC-M01-Central/main/OTA/OTA.c)
+- **ESP-MQTT y cJSON** para telemetría, atributos y comandos de ThingsBoard. [`thingsboard.c`](Codigos/VWRM-Central/main/thingsboard/thingsboard.c)
+- **ESP Wi-Fi, servidor HTTP y lwIP** para la conexión al router, el punto de acceso y el portal con el buzón de credenciales. [`wifi.c`](Codigos/VWRM-Central/main/wifi/wifi.c)
+- **Bluedroid (BLE)** para el aprovisionamiento. [`ble.c`](Codigos/VWRM-Central/main/ble/ble.c)
+- **Controlador I²C y SSD1306** para los sensores ambientales y la pantalla OLED. **ADC** para luz y alimentación. [`configuration.c`](Codigos/VWRM-Central/main/initialization/initialization.c), [`oled.c`](Codigos/VWRM-Central/main/display/oled.c), [`light_sensor.c`](Codigos/VWRM-Central/main/sensors/light_sensor.c), [`power_monitor.c`](Codigos/VWRM-Central/main/sensors/power_monitor.c)
+- **FreeRTOS** para las tareas del nodo, **NVS y SPIFFS** para la inicialización de la memoria persistente y **ESP HTTPS OTA** para actualizar el firmware. [`node_manager.c`](Codigos/VWRM-Central/main/application/node_manager.c), [`configuration.c`](Codigos/VWRM-Central/main/initialization/initialization.c), [`ota.c`](Codigos/VWRM-Central/main/ota/ota.c)
 
 ### 11.2. Nodo Puerta
 
 **Librerías utilizadas**
 
-- **ESP-MQTT y cJSON** para comunicar el estado de la puerta y la batería a ThingsBoard. [`MQTT.c`](Codigos/VWRM-Puerta/main/thingsboard/thingsboard.c)
-- **ESP Wi-Fi** para la red principal y la conexión al punto de acceso de Central. **Cliente HTTP y lwIP** para consultar el buzón. [`WiFi.c`](Codigos/VWRM-Puerta/main/wifi/wifi.c), [`mailbox.c`](Codigos/VWRM-Puerta/main/mailbox/mailbox.c)
+- **ESP-MQTT y cJSON** para comunicar el estado de la puerta y la batería a ThingsBoard. [`thingsboard.c`](Codigos/VWRM-Puerta/main/thingsboard/thingsboard.c)
+- **ESP Wi-Fi** para la red principal y la conexión al punto de acceso de Central. **Cliente HTTP y lwIP** para consultar el buzón. [`wifi.c`](Codigos/VWRM-Puerta/main/wifi/wifi.c), [`mailbox.c`](Codigos/VWRM-Puerta/main/mailbox/mailbox.c)
 - **Bluedroid (BLE)** para el aprovisionamiento. [`ble.c`](Codigos/VWRM-Puerta/main/ble/ble.c)
-- **GPIO, ADC, FreeRTOS y ESP Sleep** para leer el contacto, medir la batería y gestionar el sueño profundo. [`door_sensor.c`](Codigos/VWRM-Puerta/main/door/door.c)
-- **NVS, SPIFFS y ESP HTTPS OTA** para inicializar el almacenamiento y actualizar el firmware. [`configuration.c`](Codigos/VWRM-Puerta/main/Configuration/configuration.c), [`OTA.c`](Codigos/VWRM-Puerta/main/ota/ota.c)
+- **GPIO, ADC, FreeRTOS y ESP Sleep** para leer el contacto, medir la batería y gestionar el sueño profundo. [`door.c`](Codigos/VWRM-Puerta/main/door/door.c)
+- **NVS, SPIFFS y ESP HTTPS OTA** para inicializar el almacenamiento y actualizar el firmware. [`configuration.c`](Codigos/VWRM-Puerta/main/initialization/initialization.c), [`ota.c`](Codigos/VWRM-Puerta/main/ota/ota.c)
 
 ### 11.3. Nodo Inundación
 
 **Librerías utilizadas**
 
-- **ESP-MQTT y cJSON** para publicar el estado del sensor de agua y la batería. [`MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c)
-- **ESP Wi-Fi, Bluedroid (BLE) y servidor HTTP** para la conexión de red y el aprovisionamiento. [`WiFi.c`](Codigos/SBC-M01-Flood/main/WIFI/WiFi.c), [`ble.c`](Codigos/SBC-M01-Flood/main/BLE/ble.c), [`provisioning.c`](Codigos/SBC-M01-Flood/main/Provisioning/provisioning.c)
-- **GPIO, RTC IO, ADC, FreeRTOS y ESP Sleep** para leer el sensor, medir la batería y programar el despertar del nodo. [`flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c)
-- **NVS y SPIFFS** para guardar la configuración de respaldo y montar el sistema de archivos. [`WiFi.c`](Codigos/SBC-M01-Flood/main/WIFI/WiFi.c), [`configuration.c`](Codigos/SBC-M01-Flood/main/Configuration/configuration.c)
-- **ESP HTTPS OTA** para actualizar el firmware. [`OTA.c`](Codigos/SBC-M01-Flood/main/OTA/OTA.c)
+- **ESP-MQTT y cJSON** para publicar el estado del sensor de agua y la batería. [`thingsboard.c`](Codigos/VWRM-Inundacion/main/thingsboard/thingsboard.c)
+- **ESP Wi-Fi, Bluedroid (BLE) y cliente HTTP** para la conexión de red y el buzón del Nodo Central. [`wifi.c`](Codigos/VWRM-Inundacion/main/wifi/wifi.c), [`ble.c`](Codigos/VWRM-Inundacion/main/ble/ble.c), [`mailbox.c`](Codigos/VWRM-Inundacion/main/mailbox/mailbox.c)
+- **GPIO, RTC IO, ADC, FreeRTOS y ESP Sleep** para leer el sensor, medir la batería y programar el despertar del nodo. [`flood_detector.c`](Codigos/VWRM-Inundacion/main/flood_detection/flood_detector.c)
+- **NVS y SPIFFS** para montar el sistema de archivos y guardar las credenciales y el PIN. [`wifi.c`](Codigos/VWRM-Inundacion/main/wifi/wifi.c), [`configuration.c`](Codigos/VWRM-Inundacion/main/initialization/initialization.c)
+- **ESP HTTPS OTA** para actualizar el firmware. [`ota.c`](Codigos/VWRM-Inundacion/main/ota/ota.c)
+
 
 ### 11.4. Nodo Voz
 
 **Librerías utilizadas**
 
-- **Controlador I²S y FreeRTOS** para capturar audio del Pmod MIC3 y pasar los eventos entre tareas. **Módulo de reconocimiento de voz del proyecto** para clasificar los comandos. [`voice.c`](Codigos/SBC26-M01-Voice/main/Voice/voice.c), [`voice_recognition.c`](Codigos/SBC26-M01-Voice/main/Voice/voice_recognition.c)
-- **ESP-MQTT y cJSON** para enviar los eventos de voz a ThingsBoard. [`MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c)
-- **ESP Wi-Fi, Bluedroid (BLE) y servidor HTTP** para la conexión de red y el aprovisionamiento. [`WiFi.c`](Codigos/SBC26-M01-Voice/main/WiFi/WiFi.c), [`ble.c`](Codigos/SBC26-M01-Voice/main/BLE/ble.c), [`provisioning.c`](Codigos/SBC26-M01-Voice/main/Provisioning/provisioning.c)
-- **NVS y SPIFFS** para guardar los datos de reconocimiento y montar el sistema de archivos. [`voice.c`](Codigos/SBC26-M01-Voice/main/Voice/voice.c), [`configuration.c`](Codigos/SBC26-M01-Voice/main/Configuration/configuration.c)
-- **ESP HTTPS OTA** para actualizar el firmware. [`OTA.c`](Codigos/SBC26-M01-Voice/main/OTA/OTA.c)
+- **Controlador I²S y FreeRTOS** para capturar audio del Pmod MIC3 y pasar los eventos entre tareas. **Módulo de reconocimiento de voz del proyecto** para clasificar los comandos. [`voice.c`](Codigos/VWRM-Voz/main/voice/voice.c), [`voice_recognition.c`](Codigos/VWRM-Voz/main/voice/voice_recognition.c)
+- **ESP-MQTT y cJSON** para enviar los eventos de voz a ThingsBoard. [`thingsboard.c`](Codigos/VWRM-Voz/main/thingsboard/thingsboard.c)
+- **ESP Wi-Fi, Bluedroid (BLE) y cliente HTTP** para la conexión de red y el buzón del Nodo Central. [`wifi.c`](Codigos/VWRM-Voz/main/wifi/wifi.c), [`ble.c`](Codigos/VWRM-Voz/main/ble/ble.c), [`mailbox.c`](Codigos/VWRM-Voz/main/mailbox/mailbox.c)
+- **NVS y SPIFFS** para guardar los datos de reconocimiento y montar el sistema de archivos. [`voice.c`](Codigos/VWRM-Voz/main/voice/voice.c), [`configuration.c`](Codigos/VWRM-Voz/main/initialization/initialization.c)
+- **ESP HTTPS OTA** para actualizar el firmware. [`ota.c`](Codigos/VWRM-Voz/main/ota/ota.c)
 
 ### 11.5. Nodo Pastillero
 
@@ -749,8 +751,8 @@ En este apartado recogemos las posibles mejoras planteadas por el grupo **SBC26-
 
 **Librerías utilizadas**
 
-- **Controlador I²C y controlador MPU6050 del proyecto** para adquirir aceleración y giro. **GPIO y FreeRTOS** para gestionar la interrupción del sensor y las tareas de detección. [`mpu6050.c`](Codigos/SBC26-M01-Fall/main/MPU6050/mpu6050.c), [`fall_detector.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_detector.c)
-- **ESP-MQTT, cJSON y Mbed TLS** para enviar alertas a ThingsBoard por MQTT sobre TLS. [`MQTT.c`](Codigos/SBC26-M01-Fall/main/MQTT/MQTT.c), [`main/CMakeLists.txt`](Codigos/SBC26-M01-Fall/main/CMakeLists.txt)
-- **ESP Wi-Fi, Bluedroid (BLE) y servidor HTTP** para la conexión de red y el aprovisionamiento. [`WiFi.c`](Codigos/SBC26-M01-Fall/main/WiFi/WiFi.c), [`ble.c`](Codigos/SBC26-M01-Fall/main/BLE/ble.c), [`provisioning.c`](Codigos/SBC26-M01-Fall/main/Provisioning/provisioning.c)
-- **NVS y SPIFFS** para conservar alertas pendientes y montar el sistema de archivos. [`fall_alerts.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_alerts.c), [`configuration.c`](Codigos/SBC26-M01-Fall/main/Configuration/configuration.c)
-- **ADC** para la medición opcional de batería y **ESP HTTPS OTA** para actualizar el firmware. [`battery.c`](Codigos/SBC26-M01-Fall/main/Battery/battery.c), [`OTA.c`](Codigos/SBC26-M01-Fall/main/OTA/OTA.c)
+- **Controlador I²C y controlador MPU6050 del proyecto** para adquirir aceleración y giro. **GPIO y FreeRTOS** para gestionar la interrupción del sensor y las tareas de detección. [`mpu6050.c`](Codigos/VWRM-Caidas/main/mpu6050/mpu6050.c), [`fall_detector.c`](Codigos/VWRM-Caidas/main/fall_detection/fall_detector.c)
+- **ESP-MQTT, cJSON y Mbed TLS** para enviar alertas a ThingsBoard por MQTT sobre TLS. [`thingsboard.c`](Codigos/VWRM-Caidas/main/thingsboard/thingsboard.c), [`main/CMakeLists.txt`](Codigos/VWRM-Caidas/main/CMakeLists.txt)
+- **ESP Wi-Fi, Bluedroid (BLE) y cliente HTTP** para la conexión de red y el buzón del Nodo Central. [`wifi.c`](Codigos/VWRM-Caidas/main/wifi/wifi.c), [`ble.c`](Codigos/VWRM-Caidas/main/ble/ble.c), [`mailbox.c`](Codigos/VWRM-Caidas/main/mailbox/mailbox.c)
+- **NVS y SPIFFS** para conservar alertas pendientes y montar el sistema de archivos. [`fall_alerts.c`](Codigos/VWRM-Caidas/main/fall_detection/fall_alerts.c), [`configuration.c`](Codigos/VWRM-Caidas/main/initialization/initialization.c)
+- **ADC** para la medición opcional de batería y **ESP HTTPS OTA** para actualizar el firmware. [`battery.c`](Codigos/VWRM-Caidas/main/battery/battery.c), [`ota.c`](Codigos/VWRM-Caidas/main/ota/ota.c)
