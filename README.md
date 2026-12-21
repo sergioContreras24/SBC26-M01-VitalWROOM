@@ -272,235 +272,314 @@ Inundación conserva los cambios pendientes en memoria RTC y programa un despert
 
 | Funcionalidad | ¿Implementado? | Descripción / evidencia |
 | :--- | :---: | :--- |
-| Sensores | Sí | Pmod HYGRO, iAQ-Core C, LDR, MPU6050, sensor de agua Grove, sensor magnético y Pmod MIC3 |
-| Actuadores | Sí | Servomotor y LED en el nodo pastillero (además de pantallas OLED en central y pastillero) |
-| Plataforma IoT | | |
-| ↳ Paneles de monitorización de datos | | |
-| ↳ Alarmas y reglas | | |
-| Punto de acceso para configurar Wi-Fi y/u otros parámetros | | Página web en el nodo central para cambio de credenciales (detallar si funciona como AP y resto de parámetros) |
-| Telegram unidireccional | | |
-| Telegram bidireccional | | |
-| Bluetooth | Sí | Introducción y actualización de credenciales en el nodo central (incluyendo nodos dormidos) |
-| Actualización remota de firmware (OTA) | | |
-| Estrategias de ahorro de consumo | Sí | Nodos con modo dormido / reposo (detallar técnica y tiempos) |
+| Sensores | Sí | Pmod HYGRO, iAQ-Core y LDR en Central, MPU6050 en Caídas, Grove Water Sensor en Inundación, contacto magnético en Puerta y Pmod MIC3 en Voz. Se incluye medición de batería según el nodo. |
+| Actuadores | Sí | Servo y LED de estado en el Pastillero. Las pantallas OLED de Central y Pastillero proporcionan información local. |
+| Plataforma IoT | Sí | Los seis nodos intercambian telemetría y parámetros con ThingsBoard por MQTT. |
+| ↳ Paneles de monitorización de datos | Sí | Panel principal, históricos, estado de Wi‑Fi, baterías y alarmas. Evidencias en el apartado 8.2. |
+| ↳ Alarmas y reglas | Sí | Cadenas de reglas para alarmas leves y graves en ThingsBoard. Evidencias en el apartado 8.2. |
+| Punto de acceso para configurar Wi‑Fi u otros parámetros | Sí | Central mantiene un SoftAP y un portal web para configurar su conexión y dejar credenciales pendientes para los nodos compatibles. Véase el apartado 8.1. |
+| Telegram unidireccional | Pendiente de acreditar | Las capturas del menú y la información del bot se incluyen en el apartado 8.3. Falta evidenciar un aviso automático. |
+| Telegram bidireccional | Pendiente de acreditar | El apartado 8.3 incluye la interfaz del bot. Falta verificar con las capturas disponibles una petición del usuario y su respuesta asociada. |
+| Bluetooth | Sí | Aprovisionamiento por BLE. Central también puede recibir y dejar en cola las credenciales de un satélite para que las consulte al conectarse. |
+| Actualización remota de firmware (OTA) | Sí | Cliente OTA en los seis firmwares. En el apartado 8.4 se distingue el mecanismo de activación que implementa cada nodo y el estado del rollback. |
+| Estrategias de ahorro de consumo | Sí | Sueño profundo en Puerta e Inundación, sueño ligero cuando se cumplen las condiciones de cada nodo, y gestión de CPU, radio o actuadores según el caso. Véase el apartado 8.5. |
 
 ### 8.0. Trazabilidad de los retos en el código fuente
 
-#### 8.0.1. Nodo central (ESP32-WROOM-32)
+Las referencias de Central, Caídas, Inundación, Voz y Pastillero enlazan a los archivos de `Codigos/`. Las referencias de Puerta indican las rutas de su proyecto en el ZIP definitivo, pendiente de subir al repositorio.
+
+#### 8.0.1. Nodo Central (ESP32-WROOM-32)
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
-| Sensores | | |
-| Red / comunicaciones entre nodos | | |
-| IoT | | |
-| Paneles y reglas | | |
-| Access Point | | |
-| Telegram uni/bidireccional | | |
-| OTA | | |
-| Bajo consumo | | |
+| Sensores | Mide temperatura, humedad, calidad del aire, luz y alimentación. Actualiza la OLED. | [`main/Application/node_manager.c`](Codigos/SBC-M01-Central/main/Application/node_manager.c), [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h) |
+| Red / comunicaciones entre nodos | Modo estación y SoftAP. Aloja el buzón compartido y sirve actualizaciones de credenciales a Puerta y Pastillero. | [`main/WIFI/wifi.c`](Codigos/SBC-M01-Central/main/WIFI/wifi.c) |
+| IoT | Publica datos ambientales, luz y alimentación. Recibe atributos y RPC de ThingsBoard. | [`main/MQTT/mqtt.c`](Codigos/SBC-M01-Central/main/MQTT/mqtt.c) |
+| Paneles y reglas | Sus medidas se pueden consultar en la plataforma de monitorización. | [Figura 8.2](docs/img/thingsboard-historicos.png), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
+| Access Point | SoftAP y portal web de configuración del nodo central y los satélites. | [`main/WIFI/wifi.c`](Codigos/SBC-M01-Central/main/WIFI/wifi.c) |
+| Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
+| OTA | Comprueba versión y URL al conectar y mediante RPC. También tiene una comprobación diaria. | [`main/Application/node_manager.c`](Codigos/SBC-M01-Central/main/Application/node_manager.c), [`main/OTA/OTA.c`](Codigos/SBC-M01-Central/main/OTA/OTA.c) |
+| Bajo consumo | Perfil de CPU según fuente y atenuación o apagado de OLED en oscuridad sin avisos. | [`main/SENSORS/power_monitor.c`](Codigos/SBC-M01-Central/main/SENSORS/power_monitor.c), [`main/DISPLAY/OLED.c`](Codigos/SBC-M01-Central/main/DISPLAY/OLED.c) |
 
-#### 8.0.2. Nodo caídas (ESP32-C3 SuperMini)
-
-| Funcionalidad | Implementación documentada | Evidencia |
-| :--- | :--- | :--- |
-| Sensores | | |
-| Red / comunicaciones entre nodos | | |
-| IoT | | |
-| Paneles y reglas | | |
-| Access Point | | |
-| Telegram uni/bidireccional | | |
-| OTA | | |
-| Bajo consumo | | |
-
-#### 8.0.3. Nodo inundación (ESP32-WROOM-32)
+#### 8.0.2. Nodo Caídas (ESP32-C3 SuperMini)
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
-| Sensores | | |
-| Red / comunicaciones entre nodos | | |
-| IoT | | |
-| Paneles y reglas | | |
-| Access Point | | |
-| Telegram uni/bidireccional | | |
-| OTA | | |
-| Bajo consumo | | |
+| Sensores | MPU6050 por I²C. Adquiere aceleración y giro a 100 Hz. La medida de batería es opcional, desactivada por defecto. | [`main/MPU6050/mpu6050.h`](Codigos/SBC26-M01-Fall/main/MPU6050/mpu6050.h), [`main/FallDetection/fall_detector.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_detector.c), [`main/Kconfig.projbuild`](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild) |
+| Red / comunicaciones entre nodos | Wi‑Fi en modo estación. Los avisos salen por ThingsBoard. Se almacenan en NVS mientras esperan el acuse MQTT. | [`main/WiFi/WiFi.c`](Codigos/SBC26-M01-Fall/main/WiFi/WiFi.c), [`main/FallDetection/fall_alerts.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_alerts.c) |
+| IoT | MQTT sobre TLS. Publica el identificador de evento, el pico de impacto y la quietud con QoS 1. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Fall/main/MQTT/MQTT.c) |
+| Paneles y reglas | La telemetría `caida_confirmada` permite asociar una alarma en ThingsBoard. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Fall/main/MQTT/MQTT.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
+| Access Point | Cliente Wi‑Fi. Al obtener IP, puede recibir configuración por el endpoint local `POST /config`. | [`main/WiFi/WiFi.c`](Codigos/SBC26-M01-Fall/main/WiFi/WiFi.c), [`main/Provisioning/provisioning.c`](Codigos/SBC26-M01-Fall/main/Provisioning/provisioning.c) |
+| Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
+| OTA | Descarga HTTPS, validación de la imagen y comprobación del MPU6050 antes de confirmar el arranque. | [`main/OTA/OTA.c`](Codigos/SBC26-M01-Fall/main/OTA/OTA.c) |
+| Bajo consumo | Sueño ligero automático, escalado de CPU e interrupción de movimiento del MPU6050. | [`main/PowerManagement/power_management.c`](Codigos/SBC26-M01-Fall/main/PowerManagement/power_management.c), [`main/FallDetection/fall_detector.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_detector.c) |
 
-#### 8.0.4. Nodo puerta (ESP32-C3 SuperMini)
-
-| Funcionalidad | Implementación documentada | Evidencia |
-| :--- | :--- | :--- |
-| Sensores | | |
-| Red / comunicaciones entre nodos | | |
-| IoT | | |
-| Paneles y reglas | | |
-| Access Point | | |
-| Telegram uni/bidireccional | | |
-| OTA | | |
-| Bajo consumo | | |
-
-#### 8.0.5. Nodo voz (ESP32-WROOM-32)
+#### 8.0.3. Nodo Inundación (ESP32-WROOM-32)
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
-| Sensores | | |
-| Red / comunicaciones entre nodos | | |
-| IoT | | |
-| Paneles y reglas | | |
-| Access Point | | |
-| Telegram uni/bidireccional | | |
-| OTA | | |
-| Bajo consumo | | |
+| Sensores | Sensor Grove en GPIO27 y batería por ADC. Detecta transiciones entre seco y mojado. | [`main/FloodDetection/flood_detector.h`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.h), [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
+| Red / comunicaciones entre nodos | Modo estación. Mantiene cambios pendientes en RTC para reintentarlos cuando vuelva a disponer de conexión. | [`main/WIFI/WiFi.c`](Codigos/SBC-M01-Flood/main/WIFI/WiFi.c), [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
+| IoT | Publica por MQTT el estado del agua y de batería. Confirma los cambios al recibir el acuse MQTT. | [`main/MQTT/MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c) |
+| Paneles y reglas | El estado se publica en el campo `inundacion` para su uso en paneles y reglas. | [`main/MQTT/MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
+| Access Point | Cliente de la red principal o de un AP alternativo configurado. Puede levantar el endpoint de aprovisionamiento local al obtener IP. | [`main/WIFI/WiFi.c`](Codigos/SBC-M01-Flood/main/WIFI/WiFi.c), [`main/Provisioning/provisioning.c`](Codigos/SBC-M01-Flood/main/Provisioning/provisioning.c) |
+| Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
+| OTA | Procesa automáticamente versión y URL compartidas al conectarse o al recibir una actualización de atributos. | [`main/MQTT/MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c), [`main/OTA/OTA.c`](Codigos/SBC-M01-Flood/main/OTA/OTA.c) |
+| Bajo consumo | Sueño profundo con despertar por GPIO27 en seco y temporizador de 30 s si queda un cambio pendiente o sigue el seguimiento de agua. | [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c) |
 
-#### 8.0.6. Nodo pastillero (ESP32-C3 SuperMini)
+#### 8.0.4. Nodo Puerta (ESP32-C3 SuperMini)
+
+Carpeta `Door_Node` del ZIP definitivo.
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | :--- | :--- | :--- |
-| Sensores | | |
-| Red / comunicaciones entre nodos |[Cliente del buzón de la Central (UDP + HTTP)](Codigos/VWRM-Pastillero/main/mailbox/mailbox.c), [WiFi y AP de respaldo de la Central](Codigos/VWRM-Pastillero/main/wifi/wifi.c) | |
-| IoT |[Cliente MQTT, telemetría, atributos y RPC](Codigos/VWRM-Pastillero/main/thingsboard/thingsboard.c), [hora por SNTP](Codigos/VWRM-Pastillero/main/wifi/wifi.c)| |
-| Paneles y reglas | | |
-| Access Point | | |
-| Telegram uni/bidireccional | | |
-| OTA |[Cliente OTA con rollback](Codigos/VWRM-Pastillero/main/ota/ota.c), [particiones](Codigos/VWRM-Pastillero/partitions.csv), [certificado](Codigos/VWRM-Pastillero/main/server_certs/ca_cert.pem), [rollback habilitado](Codigos/VWRM-Pastillero/sdkconfig.defaults)| |
-| Bajo consumo |[Modem sleep WiFi](Codigos/VWRM-Pastillero/main/wifi/wifi.c), [apagado automático del Bluetooth](Codigos/VWRM-Pastillero/main/ble/ble.c), [servo sin señal en reposo](Codigos/VWRM-Pastillero/main/servo/servo.c) | |
+| Sensores | Contacto magnético en GPIO4 y medición de batería por ADC. | `main/DoorSensor/door_sensor.h`, `main/DoorSensor/door_sensor.c` |
+| Red / comunicaciones entre nodos | Consulta y confirma credenciales en el buzón de Central. Con el router caído intenta el SoftAP de Central en modo estación. | `main/WIFI/WiFi.c`, `main/Mailbox/mailbox.c` |
+| IoT | Arranca MQTT por la red principal y publica apertura, franja nocturna y batería. | `main/MQTT/MQTT.c` |
+| Paneles y reglas | El estado `puerta` y la marca `horario_nocturno` están disponibles para las reglas de ThingsBoard. | `main/MQTT/MQTT.c`, [Figura 8.6](docs/img/thingsboard-alarmas.png) |
+| Access Point | Utiliza como cliente el SoftAP de Central. El servidor de configuración local opcional de Puerta está desactivado en el ZIP. | `main/WIFI/WiFi.c`, `sdkconfig` |
+| Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
+| OTA | Usa atributos propios del nodo y responde al RPC `start_ota` cuando MQTT está conectado. | `main/MQTT/MQTT.c`, `main/OTA/OTA.c` |
+| Bajo consumo | Sueño profundo al cerrar, con despertar por apertura o cada 60 min para revisar credenciales. | `main/DoorSensor/door_sensor.c`, `sdkconfig` |
+
+#### 8.0.5. Nodo Voz (ESP32-WROOM-32)
+
+| Funcionalidad | Implementación documentada | Evidencia |
+| :--- | :--- | :--- |
+| Sensores | Captura audio digital con Pmod MIC3. El reconocimiento se ejecuta en el nodo. | [`main/Voice/voice.c`](Codigos/SBC26-M01-Voice/main/Voice/voice.c), [`main/Voice/voice_recognition.c`](Codigos/SBC26-M01-Voice/main/Voice/voice_recognition.c) |
+| Red / comunicaciones entre nodos | Wi‑Fi en modo estación. Los eventos de voz se envían a través de ThingsBoard. | [`main/WiFi/WiFi.c`](Codigos/SBC26-M01-Voice/main/WiFi/WiFi.c), [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c) |
+| IoT | Publica por MQTT eventos de ayuda y recordatorio y telemetría de Wi‑Fi. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c) |
+| Paneles y reglas | Los campos `evento` y `peticion_ayuda` están disponibles en ThingsBoard para monitorización y reglas. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c), [Figura 8.6](docs/img/thingsboard-alarmas.png) |
+| Access Point | Cliente Wi‑Fi. Ofrece un endpoint de configuración local al obtener IP. | [`main/WiFi/WiFi.c`](Codigos/SBC26-M01-Voice/main/WiFi/WiFi.c), [`main/Provisioning/provisioning.c`](Codigos/SBC26-M01-Voice/main/Provisioning/provisioning.c) |
+| Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
+| OTA | Lee versión y URL de ThingsBoard. La instalación puede aplazarse mientras haya una toma pendiente. | [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c), [`main/OTA/OTA.c`](Codigos/SBC26-M01-Voice/main/OTA/OTA.c) |
+| Bajo consumo | CPU entre 40 y 80 MHz, sueño ligero automático cuando el sistema puede entrar en reposo y ahorro de radio Wi‑Fi. | [`main/PowerManagement/power_management.c`](Codigos/SBC26-M01-Voice/main/PowerManagement/power_management.c), [`sdkconfig`](Codigos/SBC26-M01-Voice/sdkconfig) |
+
+#### 8.0.6. Nodo Pastillero (ESP32-C3 SuperMini)
+
+| Funcionalidad | Implementación documentada | Evidencia |
+| :--- | :--- | :--- |
+| Sensores y actuadores | Pulsador de confirmación y medida de batería. El servo dispensa y la OLED y el LED indican el estado. | [`main/button/button.c`](Codigos/VWRM-Pastillero/main/button/button.c), [`main/battery/battery.c`](Codigos/VWRM-Pastillero/main/battery/battery.c), [`main/pill_dispenser/pill_dispenser.c`](Codigos/VWRM-Pastillero/main/pill_dispenser/pill_dispenser.c) |
+| Red / comunicaciones entre nodos | Cliente del buzón de Central mediante descubrimiento UDP y consulta HTTP. Usa su AP de respaldo si falla la red principal. | [`main/mailbox/mailbox.c`](Codigos/VWRM-Pastillero/main/mailbox/mailbox.c), [`main/wifi/wifi.c`](Codigos/VWRM-Pastillero/main/wifi/wifi.c) |
+| IoT | MQTT para telemetría, atributos y RPC. Sincroniza su hora por SNTP. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Pastillero/main/thingsboard/thingsboard.c), [`main/wifi/wifi.c`](Codigos/VWRM-Pastillero/main/wifi/wifi.c) |
+| Paneles y reglas | La plataforma puede mostrar tomas, dosis, batería y estado. El código recibe RPC como `dispensar` y `confirmar`. | [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Pastillero/main/thingsboard/thingsboard.c), [Figura 8.7](docs/img/thingsboard-comunicacion-bidireccional.png) |
+| Access Point | Estación en la red principal o en el SoftAP de Central. El aprovisionamiento local también puede hacerse por BLE. | [`main/wifi/wifi.c`](Codigos/VWRM-Pastillero/main/wifi/wifi.c), [`main/ble/ble.c`](Codigos/VWRM-Pastillero/main/ble/ble.c) |
+| Telegram uni/bidireccional | Integración externa al firmware del nodo. Evidencias en el apartado 8.3. | [Figura 8.10](docs/img/telegram-menu.jpeg), [Figura 8.11](docs/img/telegram-info.jpeg) |
+| OTA | Cliente OTA con particiones alternas, certificado y rollback configurado. | [`main/ota/ota.c`](Codigos/VWRM-Pastillero/main/ota/ota.c), [`partitions.csv`](Codigos/VWRM-Pastillero/partitions.csv), [`main/server_certs/ca_cert.pem`](Codigos/VWRM-Pastillero/main/server_certs/ca_cert.pem), [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults) |
+| Bajo consumo | Ahorro de radio Wi‑Fi, apagado automático de BLE y PWM del servo a cero en reposo. | [`main/wifi/wifi.c`](Codigos/VWRM-Pastillero/main/wifi/wifi.c), [`main/ble/ble.c`](Codigos/VWRM-Pastillero/main/ble/ble.c), [`main/servo/servo.c`](Codigos/VWRM-Pastillero/main/servo/servo.c) |
 
 ### 8.1. Punto de acceso y configuración
 
+Central funciona en modo **AP + estación**. Su SoftAP se llama `VWRM_Central_AP` por defecto y permite abrir el portal de configuración del Central desde el navegador en `192.168.4.1`. También se puede acceder a su portal si el navegador y Central están en la misma red Wi‑Fi.
+
+El portal permite ajustar la conexión Wi‑Fi y el acceso a ThingsBoard de Central y dejar pendientes los parámetros de los satélites compatibles. Puerta y Pastillero recuperan sus credenciales en el buzón HTTP de Central y confirman cuando las han guardado. Los satélites dormidos recogen la configuración cuando despiertan y vuelven a establecer una conexión. Si falla el router, Puerta y Pastillero pueden conectarse al SoftAP de Central para consultar el buzón. La comunicación MQTT con la nube utiliza la red principal.
+
+El aprovisionamiento inicial puede hacerse por BLE con los módulos de cada nodo. En Central, BLE sirve además para dejar credenciales de satélites en el mismo buzón.
+
 ### 8.2. Plataforma IoT: paneles y reglas
-![Thingsboard pantalla inicio](docs/img/thingsboard-inicio.png)
 
-![Thingsboard pantalla históricos](docs/img/thingsboard-historicos.png)
+Los nodos publican en ThingsBoard medidas y eventos por MQTT. Los paneles permiten consultar valores actuales e históricos, conectividad, estado de batería y alarmas. Las cadenas de reglas de la plataforma procesan los datos para generar avisos leves y graves. Cuando el firmware del nodo ofrece una operación remota, los controles de ThingsBoard pueden enviarle una orden mediante RPC.
 
-![Thingsboard pantalla WiFi](docs/img/thingsboard-wifi.png)
+![Vista de inicio del panel de monitorización en ThingsBoard.](docs/img/thingsboard-inicio.png)
 
-![Thingsboard pantalla OTA](docs/img/thingsboard-ota.png)
+*Figura 8.1. Vista de inicio del panel de monitorización en ThingsBoard.*
 
-![Thingsboard pantalla beterias](docs/img/thingsboard-baterias.png)
+![Consulta de las series históricas de telemetría.](docs/img/thingsboard-historicos.png)
 
-![Thingsboard pantalla alarmas](docs/img/thingsboard-alarmas.png)
+*Figura 8.2. Consulta de las series históricas de telemetría.*
 
-![Thingsboard pantalla comunicación bidireccional](docs/img/thingsboard-comunicacion-bidireccional.png)
+![Vista de diagnóstico de la conectividad Wi‑Fi de los nodos.](docs/img/thingsboard-wifi.png)
 
-![Thingsboard rule chain alarmas leves](docs/img/reglas-alarmas-leves.png)
+*Figura 8.3. Vista de diagnóstico de la conectividad Wi‑Fi de los nodos.*
 
-![Thingsboard rule chain alarmas graves](docs/img/reglas-alarmas-graves.png)
+![Panel de gestión de actualizaciones remotas de firmware.](docs/img/thingsboard-ota.png)
+
+*Figura 8.4. Panel de gestión de actualizaciones remotas de firmware.*
+
+![Vista del estado de las baterías.](docs/img/thingsboard-baterias.png)
+
+*Figura 8.5. Vista del estado de las baterías.*
+
+![Panel de alarmas de ThingsBoard.](docs/img/thingsboard-alarmas.png)
+
+*Figura 8.6. Panel de alarmas de ThingsBoard.*
+
+![Controles de comunicación bidireccional de la plataforma.](docs/img/thingsboard-comunicacion-bidireccional.png)
+
+*Figura 8.7. Controles de comunicación bidireccional de la plataforma.*
+
+![Cadena de reglas para alarmas leves.](docs/img/reglas-alarmas-leves.png)
+
+*Figura 8.8. Cadena de reglas para alarmas leves.*
+
+![Cadena de reglas para alarmas graves.](docs/img/reglas-alarmas-graves.png)
+
+*Figura 8.9. Cadena de reglas para alarmas graves.*
 
 ### 8.3. Telegram
-![Telegram menú](docs/img/telegram-menu.jpeg)
 
-![Telegram info](docs/img/telegram-info.jpeg)
+Telegram se documenta como una integración externa a los firmwares. Las evidencias disponibles muestran el menú y la vista de información del bot. Para atribuir al sistema avisos automáticos o comunicación bidireccional se necesita una evidencia del mensaje recibido por un evento o del comando seguido de su respuesta, respectivamente.
+
+![Menú del bot de Telegram.](docs/img/telegram-menu.jpeg)
+
+*Figura 8.10. Menú del bot de Telegram.*
+
+![Vista de información del bot de Telegram.](docs/img/telegram-info.jpeg)
+
+*Figura 8.11. Vista de información del bot de Telegram.*
 
 ### 8.4. Actualización remota del firmware (OTA)
 
-#### 8.4.1. Nodo central (ESP32-WROOM-32)
+ThingsBoard comunica la versión objetivo y la URL del binario mediante atributos compartidos. El nodo descarga el binario desde GitLab ETSISI por HTTPS y lo instala en una de las dos particiones OTA alternas. Los enlaces son los indicados en la documentación de la entrega. La recepción de atributos, la disponibilidad de RPC y la validación tras reiniciar dependen del nodo.
+
+#### 8.4.1. Nodo Central (ESP32-WROOM-32)
 
 | Característica | Implementación |
 | :--- | :--- |
-| Plataforma de alojamiento del binario | GitLab ETSISI (referenciado mediante enlace desde ThingsBoard) |
-| URL o repositorio del firmware | https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/central/app-template.bin  |
-| Protocolo de descarga |  |
-| Actualización automática periódica |  |
-| Frecuencia u horario de comprobación |  |
-| Actualización automática por evento |  |
+| Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
+| URL o repositorio del firmware | [Binario de Central](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/central/app-template.bin) |
+| Protocolo de descarga | HTTPS para la URL documentada. |
+| Actualización automática periódica | Sí |
+| Frecuencia u horario de comprobación | Cada día a las 23:59, hora local, con reloj válido y conexión MQTT. |
+| Actualización automática por evento | Al conectar a MQTT o al recibir atributos de destino actualizados. |
 | Actualización manual por el usuario | Sí |
-| Mecanismo de activación manual | Botón RPC en ThingsBoard y actualización del parámetro `target_version` |
-| Control de versiones | Comparación entre la versión actual y `target_version` (actualiza si son distintas) |
+| Mecanismo de activación manual | RPC `start_ota` para solicitar los atributos. También se pueden actualizar la versión y la URL en ThingsBoard. |
+| Control de versiones | Compara la versión instalada con `targetFwVer` y usa `targetFwUrl` para descargar si corresponde. |
 
-**Política de actualización:**
+**Política de actualización.** Solicita los atributos de ThingsBoard y descarga si la versión objetivo es distinta y la URL es válida. El firmware contiene una comprobación del estado de la imagen al iniciar. El `sdkconfig` entregado no habilita el rollback del bootloader.
 
-#### 8.4.2. Nodo caídas (ESP32-C3 SuperMini)
+**Evidencia en el código.** [`main/OTA/OTA.c`](Codigos/SBC-M01-Central/main/OTA/OTA.c), [`main/MQTT/mqtt.c`](Codigos/SBC-M01-Central/main/MQTT/mqtt.c), [`partitions.csv`](Codigos/SBC-M01-Central/partitions.csv).
+
+#### 8.4.2. Nodo Caídas (ESP32-C3 SuperMini)
 
 | Característica | Implementación |
 | :--- | :--- |
-| Plataforma de alojamiento del binario | GitLab ETSISI (referenciado mediante enlace desde ThingsBoard) |
-| URL o repositorio del firmware | https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/caida/app-template.bin  |
-| Protocolo de descarga |  |
-| Actualización automática periódica |  |
-| Frecuencia u horario de comprobación |  |
-| Actualización automática por evento |  |
+| Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
+| URL o repositorio del firmware | [Binario de Caídas](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/caida/app-template.bin) |
+| Protocolo de descarga | HTTPS para la URL documentada. |
+| Actualización automática periódica | No |
+| Frecuencia u horario de comprobación | Al establecer la sesión MQTT. |
+| Actualización automática por evento | Al conectar a MQTT o al recibir atributos de destino actualizados. |
 | Actualización manual por el usuario | Sí |
-| Mecanismo de activación manual | Botón RPC en ThingsBoard y actualización del parámetro `target_version` |
-| Control de versiones | Comparación entre la versión actual y `target_version` (actualiza si son distintas) |
+| Mecanismo de activación manual | RPC `actualizar` para solicitar los atributos. También se pueden actualizar la versión y la URL en ThingsBoard. |
+| Control de versiones | Compara la versión instalada con `targetFwVer` y usa `targetFwUrl` para descargar si corresponde. |
 
-**Política de actualización:**
+**Política de actualización.** Exige HTTPS y comprueba el nombre del proyecto y la versión de la imagen antes de instalar. A los 20 s del arranque comprueba que el MPU6050 funciona para confirmar la imagen. Si falla la validación, revierte a la versión anterior.
 
-#### 8.4.3. Nodo inundación (ESP32-WROOM-32)
+**Evidencia en el código.** [`main/OTA/OTA.c`](Codigos/SBC26-M01-Fall/main/OTA/OTA.c), [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Fall/main/MQTT/MQTT.c), [`partitions.csv`](Codigos/SBC26-M01-Fall/partitions.csv).
+
+#### 8.4.3. Nodo Inundación (ESP32-WROOM-32)
 
 | Característica | Implementación |
 | :--- | :--- |
-| Plataforma de alojamiento del binario | GitLab ETSISI (referenciado mediante enlace desde ThingsBoard) |
-| URL o repositorio del firmware | https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/inundacion/app-template.bin |
-| Protocolo de descarga |  |
-| Actualización automática periódica |  |
-| Frecuencia u horario de comprobación |  |
-| Actualización automática por evento |  |
+| Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
+| URL o repositorio del firmware | [Binario de Inundación](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/inundacion/app-template.bin) |
+| Protocolo de descarga | HTTPS para la URL documentada. |
+| Actualización automática periódica | No |
+| Frecuencia u horario de comprobación | Cuando conecta a MQTT durante su ciclo activo. |
+| Actualización automática por evento | Al conectar a MQTT o al recibir atributos de destino actualizados. |
 | Actualización manual por el usuario | Sí |
-| Mecanismo de activación manual | Botón RPC en ThingsBoard y actualización del parámetro `target_version` |
-| Control de versiones | Comparación entre la versión actual y `target_version` (actualiza si son distintas) |
+| Mecanismo de activación manual | Cambiar la versión y la URL en ThingsBoard. El nodo aplica los atributos cuando se conecta durante su ciclo activo. |
+| Control de versiones | Compara la versión instalada con `targetFwVer` y usa `targetFwUrl` para descargar si corresponde. |
 
-**Política de actualización:**
+**Política de actualización.** Cuando el nodo está despierto, descarga la versión distinta que indiquen los atributos. La tarea que supervisa el agua aplaza su entrada en sueño profundo mientras hay una actualización activa. El `sdkconfig` entregado no habilita el rollback del bootloader.
 
-#### 8.4.4. Nodo puerta (ESP32-C3 SuperMini)
+**Evidencia en el código.** [`main/OTA/OTA.c`](Codigos/SBC-M01-Flood/main/OTA/OTA.c), [`main/MQTT/MQTT.c`](Codigos/SBC-M01-Flood/main/MQTT/MQTT.c), [`partitions.csv`](Codigos/SBC-M01-Flood/partitions.csv).
+
+#### 8.4.4. Nodo Puerta (ESP32-C3 SuperMini)
 
 | Característica | Implementación |
 | :--- | :--- |
-| Plataforma de alojamiento del binario | GitLab ETSISI (referenciado mediante enlace desde ThingsBoard) |
-| URL o repositorio del firmware | https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/puerta/app-template.bin  |
-| Protocolo de descarga |  |
-| Actualización automática periódica |  |
-| Frecuencia u horario de comprobación |  |
-| Actualización automática por evento |  |
+| Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
+| URL o repositorio del firmware | [Binario de Puerta](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/puerta/app-template.bin) |
+| Protocolo de descarga | HTTPS para la URL documentada. |
+| Actualización automática periódica | No |
+| Frecuencia u horario de comprobación | Al conectar a MQTT en la red principal durante el ciclo activo. |
+| Actualización automática por evento | Al conectar a MQTT por la red principal o al recibir atributos de destino actualizados. |
 | Actualización manual por el usuario | Sí |
-| Mecanismo de activación manual | Botón RPC en ThingsBoard y actualización del parámetro `target_version` |
-| Control de versiones | Comparación entre la versión actual y `target_version` (actualiza si son distintas) |
+| Mecanismo de activación manual | RPC `start_ota` para solicitar los atributos. También se pueden actualizar la versión y la URL en ThingsBoard. |
+| Control de versiones | Compara la versión instalada con `targetFwVer_puerta` y usa `targetFwUrl_puerta` para descargar si corresponde. |
 
-**Política de actualización:**
+**Política de actualización.** Solo puede consultar los atributos cuando alcanza ThingsBoard por la red principal. El temporizador de 60 min corresponde al despertar de Puerta, que también puede activarse al abrirla. El `sdkconfig` entregado no habilita el rollback del bootloader.
 
-#### 8.4.5. Nodo voz (ESP32-WROOM-32)
+**Evidencia en el código.** `main/OTA/OTA.c`, `main/MQTT/MQTT.c`, `partitions.csv`.
+
+#### 8.4.5. Nodo Voz (ESP32-WROOM-32)
 
 | Característica | Implementación |
 | :--- | :--- |
-| Plataforma de alojamiento del binario | GitLab ETSISI (referenciado mediante enlace desde ThingsBoard) |
-| URL o repositorio del firmware | https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/voz/app-template.bin  |
-| Protocolo de descarga |  |
-| Actualización automática periódica |  |
-| Frecuencia u horario de comprobación |  |
-| Actualización automática por evento |  |
+| Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
+| URL o repositorio del firmware | [Binario de Voz](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/voz/app-template.bin) |
+| Protocolo de descarga | HTTPS para la URL documentada. |
+| Actualización automática periódica | No |
+| Frecuencia u horario de comprobación | Al establecer la sesión MQTT. Si una toma impide la OTA, reevalúa a los 30 s. |
+| Actualización automática por evento | Al conectar a MQTT o al recibir atributos de destino actualizados. |
 | Actualización manual por el usuario | Sí |
-| Mecanismo de activación manual | Botón RPC en ThingsBoard y actualización del parámetro `target_version` |
-| Control de versiones | Comparación entre la versión actual y `target_version` (actualiza si son distintas) |
+| Mecanismo de activación manual | RPC `actualizar` o `start_ota` para solicitar los atributos. También se pueden actualizar la versión y la URL en ThingsBoard. |
+| Control de versiones | Compara la versión instalada con `targetFwVer` y usa `targetFwUrl` para descargar si corresponde. |
 
-**Política de actualización:**
+**Política de actualización.** Aplaza la OTA si hay una toma pendiente. La configuración habilita rollback y programa la confirmación de la nueva imagen a los 20 s del arranque.
 
-#### 8.4.6. Nodo pastillero (ESP32-C3 SuperMini)
+**Evidencia en el código.** [`main/OTA/OTA.c`](Codigos/SBC26-M01-Voice/main/OTA/OTA.c), [`main/MQTT/MQTT.c`](Codigos/SBC26-M01-Voice/main/MQTT/MQTT.c), [`partitions.csv`](Codigos/SBC26-M01-Voice/partitions.csv).
+
+#### 8.4.6. Nodo Pastillero (ESP32-C3 SuperMini)
 
 | Característica | Implementación |
 | :--- | :--- |
-| Plataforma de alojamiento del binario | GitLab ETSISI (referenciado mediante enlace desde ThingsBoard) |
-| URL o repositorio del firmware | https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/pastillero/app-template.bin  |
-| Protocolo de descarga |  |
-| Actualización automática periódica |  |
-| Frecuencia u horario de comprobación |  |
-| Actualización automática por evento |  |
+| Plataforma de alojamiento del binario | GitLab ETSISI, con URL compartida por ThingsBoard. |
+| URL o repositorio del firmware | [Binario de Pastillero](https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/-/raw/main/pastillero/app-template.bin) |
+| Protocolo de descarga | HTTPS para la URL documentada. |
+| Actualización automática periódica | No |
+| Frecuencia u horario de comprobación | Al establecer la sesión MQTT en la red principal. |
+| Actualización automática por evento | Al conectar a MQTT o al recibir atributos de destino actualizados. |
 | Actualización manual por el usuario | Sí |
-| Mecanismo de activación manual | Botón RPC en ThingsBoard y actualización del parámetro `target_version` |
-| Control de versiones | Comparación entre la versión actual y `target_version` (actualiza si son distintas) |
+| Mecanismo de activación manual | RPC `actualizar` o `start_ota` para solicitar los atributos. También se pueden actualizar la versión y la URL en ThingsBoard. |
+| Control de versiones | Compara la versión instalada con `targetFwVer` y usa `targetFwUrl` para descargar si corresponde. |
 
-**Política de actualización:**
+**Política de actualización.** Si el dispensador está ocupado con una toma, se pospone la instalación hasta otra solicitud o recepción de los atributos. La OLED muestra avance o error. El rollback está habilitado y la confirmación se programa a los 20 s del arranque.
+
+**Evidencia en el código.** [`main/ota/ota.c`](Codigos/VWRM-Pastillero/main/ota/ota.c), [`main/thingsboard/thingsboard.c`](Codigos/VWRM-Pastillero/main/thingsboard/thingsboard.c), [`partitions.csv`](Codigos/VWRM-Pastillero/partitions.csv).
 
 ### 8.5. Política de ahorro energético
 
-#### 8.5.1. Nodo central (ESP32-WROOM-32)
+Los tiempos indicados son valores configurados en el firmware entregado. 
 
-#### 8.5.2. Nodo caídas (ESP32-C3 SuperMini)
+#### 8.5.1. Nodo Central (ESP32-WROOM-32)
 
-#### 8.5.3. Nodo inundación (ESP32-WROOM-32)
+En red eléctrica, la CPU trabaja entre 80 y 160 MHz. Con batería se limita a 80 MHz y el sueño ligero solo se habilita si el SoftAP está inactivo. Si la luz baja del 10 %, la OLED se atenúa a los 30 s y se apaga a los 10 min si no hay avisos. En batería también puede atenuarse sin esperar a que oscurezca.
 
-#### 8.5.4. Nodo puerta (ESP32-C3 SuperMini)
+**Evidencia en el código.** [`main/SENSORS/power_monitor.c`](Codigos/SBC-M01-Central/main/SENSORS/power_monitor.c), [`main/DISPLAY/OLED.c`](Codigos/SBC-M01-Central/main/DISPLAY/OLED.c), [`main/configuration/configuration.h`](Codigos/SBC-M01-Central/main/configuration/configuration.h).
 
-#### 8.5.5. Nodo voz (ESP32-WROOM-32)
+#### 8.5.2. Nodo Caídas (ESP32-C3 SuperMini)
 
-#### 8.5.6. Nodo pastillero (ESP32-C3 SuperMini)
+CPU entre 40 y 80 MHz y sueño ligero automático cuando las tareas y la radio lo permiten. El MPU6050 sigue muestreando a 100 Hz y despierta al procesador por su interrupción de movimiento. En captura activa se consulta la FIFO cada 50 ms. El firmware conserva la consola al detectar conexión USB con un ordenador.
+
+**Evidencia en el código.** [`main/PowerManagement/power_management.c`](Codigos/SBC26-M01-Fall/main/PowerManagement/power_management.c), [`main/FallDetection/fall_detector.c`](Codigos/SBC26-M01-Fall/main/FallDetection/fall_detector.c), [`main/Kconfig.projbuild`](Codigos/SBC26-M01-Fall/main/Kconfig.projbuild).
+
+#### 8.5.3. Nodo Inundación (ESP32-WROOM-32)
+
+En reposo entra en sueño profundo. Con el sensor seco puede despertar al recibir una señal de agua en GPIO27. Si hay agua, seguimiento pendiente o cambios pendientes de publicar, activa un temporizador de 30 s. La memoria RTC conserva el estado entre despertares.
+
+**Evidencia en el código.** [`main/FloodDetection/flood_detector.c`](Codigos/SBC-M01-Flood/main/FloodDetection/flood_detector.c).
+
+#### 8.5.4. Nodo Puerta (ESP32-C3 SuperMini)
+
+Espera a que la puerta se cierre y a que termine una sesión BLE activa antes de volver a sueño profundo. Despierta al abrirse el contacto o, con el valor entregado, al llegar el temporizador de 60 min para revisar credenciales.
+
+**Evidencia en el código.** `main/DoorSensor/door_sensor.c`, `sdkconfig`.
+
+#### 8.5.5. Nodo Voz (ESP32-WROOM-32)
+
+Aplica escalado de CPU entre 40 y 80 MHz, sueño ligero automático cuando es posible y ahorro de radio Wi‑Fi. Durante la actualización OTA se inhibe temporalmente el sueño ligero.
+
+**Evidencia en el código.** [`main/PowerManagement/power_management.c`](Codigos/SBC26-M01-Voice/main/PowerManagement/power_management.c), [`main/OTA/OTA.c`](Codigos/SBC26-M01-Voice/main/OTA/OTA.c), [`sdkconfig`](Codigos/SBC26-M01-Voice/sdkconfig).
+
+#### 8.5.6. Nodo Pastillero (ESP32-C3 SuperMini)
+
+Mantiene el reloj y la programación de tomas. Usa ahorro de radio `WIFI_PS_MIN_MODEM` y, con la red principal disponible y el teléfono desconectado, apaga BLE tras 5 min. Puede reactivarlo mediante una pulsación de 3 s o al perder la red principal. Tras mover el mecanismo, deja la señal PWM del servo a cero.
+
+**Evidencia en el código.** [`main/wifi/wifi.c`](Codigos/VWRM-Pastillero/main/wifi/wifi.c), [`main/ble/ble.c`](Codigos/VWRM-Pastillero/main/ble/ble.c), [`main/servo/servo.c`](Codigos/VWRM-Pastillero/main/servo/servo.c), [`sdkconfig.defaults`](Codigos/VWRM-Pastillero/sdkconfig.defaults).
+
 
 ## 9. Limitaciones y aspectos de mejora
 
