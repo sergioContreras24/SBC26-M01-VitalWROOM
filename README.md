@@ -99,9 +99,53 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ### 5.1. Diagrama de definición de bloques (BDD)
 
+![BDD integrado de Vital WROOM](docs/img/VitalWROOM-Diagramas/docs/img/5.1-bdd-integrado.svg)
+
+*Figura 5.1. Composición de Vital WROOM en seis nodos, con sus placas, periféricos y módulos de firmware.*
+
 ### 5.2. Diagrama de bloques internos (IBD)
 
+![IBD general de Vital WROOM](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-sistema.svg)
+
+*Figura 5.2. Conexiones Wi‑Fi de los seis nodos, comunicación MQTT con ThingsBoard y acceso de Puerta y Pastillero al buzón HTTP de Central.*
+
+#### IBD de cada nodo
+
+![IBD de Central](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-central.svg)
+
+*Figura 5.3. Bus I²C compartido por la OLED, el Pmod HYGRO y el iAQ-Core, y entradas analógicas de luz y alimentación.*
+
+![IBD de Puerta](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-puerta.svg)
+
+*Figura 5.4. Conexión del contacto magnético a GPIO4 y medición de batería por ADC.*
+
+![IBD de Inundación](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-inundacion.svg)
+
+*Figura 5.5. Conexión del sensor de agua Grove a GPIO27 y medición de batería en GPIO36.*
+
+![IBD de Pastillero](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-pastillero.svg)
+
+*Figura 5.6. Conexiones del servo, la OLED, el LED de estado, el pulsador y la medición de batería.*
+
+![IBD de Voz](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-voz.svg)
+
+*Figura 5.7. Conexión digital del micrófono Pmod MIC3 a la ESP32-WROOM-32.*
+
+![IBD de Caídas](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-caidas.svg)
+
+*Figura 5.8. Bus I²C e interrupción del MPU6050, con medición de batería opcional.*
+
 ### 5.3. Arquitectura lógica del firmware
+
+![Arquitectura lógica del firmware](docs/img/VitalWROOM-Diagramas/docs/img/5.3-firmware-general.svg)
+
+*Figura 5.9. Arranque independiente de cada firmware y dependencias de sus módulos de adquisición, procesamiento y comunicación.*
+
+Central mide la temperatura, la humedad y la calidad del aire cada 10 segundos, y la luz y la alimentación cada 2 segundos. Publica el último estado por MQTT en ThingsBoard con un periodo nominal de 15 segundos. Si pierde la conexión con el bróker, conserva hasta 100 registros en RAM y los reenvía al reconectar. Central sincroniza su reloj por SNTP e incluye marcas temporales Unix en milisegundos cuando dispone de una hora válida.
+
+Inundación conserva los cambios pendientes en memoria RTC y programa un despertar a los 30 segundos si queda un cambio por enviar o si la inundación continúa. Caídas toma muestras del MPU6050 a 100 Hz y guarda hasta 16 avisos en NVS hasta recibir la confirmación de publicación MQTT con QoS 1.
+
+[Proyecto editable en Papyrus](docs/img/VitalWROOM-Diagramas/docs/papyrus/VitalWROOM/)
 
 ### 5.4. Parámetros técnicos del firmware
 
