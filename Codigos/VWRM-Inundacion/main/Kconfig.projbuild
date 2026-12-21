@@ -1,0 +1,29 @@
+menu "Flood node configuration"
+
+    config INITIAL_CAREGIVER_PIN
+        string "Initial caregiver PIN (first boot only)"
+        default "1234"
+        help
+            It is stored in SPIFFS only if no PIN exists yet. Change it afterwards through
+            Bluetooth with PIN;NEWPIN:new_pin. It is not compared with any constant in the firmware.
+
+    config BACKUP_ACCESS_POINT_SSID
+        string "Default SSID of the Central backup access point"
+        default "VWRM_Central_AP"
+        help
+            The password is never part of the firmware: it is stored in SPIFFS
+            through Bluetooth (PIN;AP;ssid;password).
+
+    config MAILBOX_WAKE_INTERVAL_MIN
+        int "Minutes between wake-ups to check the Central mailbox"
+        range 5 1440
+        default 60
+        help
+            Besides waking when water is detected, the node wakes periodically, checks if the Central
+            left new credentials for it.
+
+    config THINGSBOARD_URI
+        string "ThingsBoard MQTT broker URI"
+        default "mqtt://mqtt.eu.thingsboard.cloud:1883"
+
+endmenu
