@@ -101,31 +101,31 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ![BDD integrado de Vital WROOM](docs/img/VitalWROOM-Diagramas/docs/img/5.1-bdd-integrado.svg)
 
-*Figura 5.1. Composición de Vital WROOM en seis nodos, con sus placas, periféricos y módulos de firmware.*
+*Figura 5.1. BDD de Vital-WROOM.*
 
 ### 5.2. Diagrama de bloques internos (IBD)
 
 ![IBD general de Vital WROOM](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-sistema.svg)
 
-*Figura 5.2. Conexiones Wi‑Fi de los seis nodos, comunicación MQTT con ThingsBoard y acceso de Puerta y Pastillero al buzón HTTP de Central.*
+*Figura 5.2. IBD de Vital-WROOM.*
 
 #### IBD de cada nodo
 
 ![IBD de Central](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-central.svg)
 
-*Figura 5.3. Bus I²C compartido por la OLED, el Pmod HYGRO y el iAQ-Core, y entradas analógicas de luz y alimentación.*
+*Figura 5.3.IBD del Nodo Central.*
 
 ![IBD de Puerta](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-puerta.svg)
 
-*Figura 5.4. Conexión del contacto magnético a GPIO4 y medición de batería por ADC.*
+*Figura 5.4. IBD del Nodo Puerta.*
 
 ![IBD de Inundación](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-inundacion.svg)
 
-*Figura 5.5. Conexión del sensor de agua Grove a GPIO27 y medición de batería en GPIO36.*
+*Figura 5.5. IBD del Nodo Inundación.*
 
 ![IBD de Pastillero](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-pastillero.svg)
 
-*Figura 5.6. Conexiones del servo, la OLED, el LED de estado, el pulsador y la medición de batería.*
+*Figura 5.6. IBD del Nodo Pastillero.*
 
 ![IBD de Voz](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-voz.svg)
 
@@ -133,7 +133,7 @@ En el plano técnico, tampoco quisimos quedarnos únicamente en el desarrollo de
 
 ![IBD de Caídas](docs/img/VitalWROOM-Diagramas/docs/img/5.2-ibd-caidas.svg)
 
-*Figura 5.8. Bus I²C e interrupción del MPU6050, con medición de batería opcional.*
+*Figura 5.8. IBD del Nodo Voz.*
 
 ### 5.3. Arquitectura lógica del firmware
 
